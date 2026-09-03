@@ -5,8 +5,8 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
     app: {
       title: 'Aura',
       subtitle: 'Sound and meditation',
-      tagline: 'Procedural soundscapes and quiet practice, in the browser.',
-      description: 'In-browser procedural audio with binaural beats, harmonic drones, and meditation guidance.',
+      tagline: 'Soundscapes and quiet practice, in the browser.',
+      description: 'Soundscapes and quiet practice in the browser — binaural beats, drones, and guided sessions.',
       zenTheravadaButton: 'Meditation (Z)',
       zenButtonShort: 'Sit (Z)',
       treeVisualizerButton: 'Bodhi tree (T)',
@@ -353,7 +353,7 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
       chimesOff: 'Chimes off',
       zenTradition: 'Zen Shikantaza (只管打坐)',
       myanmarTradition: 'Myanmar Vipassanā (Mahāsi)',
-      comparativeBridge: 'Comparative Synthesis',
+      comparativeBridge: 'A comparison',
       zenPillar: 'Zen Non-Dual Presence',
       myanmarPillar: 'Theravada Discernment',
       breathingRhythm: 'Breathing Pacer',
@@ -588,7 +588,7 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
             scripture: '“Note each mental and physical event at the exact moment it occurs.” — Mahāsi Sayadaw',
           },
           comparativeAnalysis: {
-            title: 'Comparative Synthesis',
+            title: 'A comparison',
             coreSynthesis: 'Zen centers on resting in present awareness, while Myanmar Theravada methodically observes individual sensory moments.',
             differences: [
               'Zen minimizes verbal labeling to rest in stillness.',
@@ -618,7 +618,7 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
             scripture: '“Mind and matter are continuous causal processes arising and dissolving.” — Ledi Sayadaw',
           },
           comparativeAnalysis: {
-            title: 'Comparative Synthesis',
+            title: 'A comparison',
             coreSynthesis: 'Zen cuts through discursive logic through paradox; Abhidhamma disassembles mental processes through detailed observation.',
             differences: [
               'Zen emphasizes immediate intuitive response.',
@@ -648,7 +648,7 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
             scripture: '“The four foundations of mindfulness are the direct path to clarity.” — Satipaṭṭhāna Sutta',
           },
           comparativeAnalysis: {
-            title: 'Comparative Synthesis',
+            title: 'A comparison',
             coreSynthesis: 'Zen maintained contemplative practice through monastic directness, while Myanmar preserved textual and practical traditions for global practice.',
             differences: [
               'Zen emphasizes unmediated experience beyond text.',

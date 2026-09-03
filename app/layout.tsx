@@ -13,16 +13,16 @@ const siteUrl = process.env.APP_URL
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Aura — Generative Sound & Meditation',
-  description: 'In-browser procedural sound engine with binaural beats, harmonic drones, and meditation guidance.',
+  description: 'Soundscapes and quiet practice in the browser — binaural beats, drones, and guided sessions.',
   openGraph: {
     title: 'Aura — Generative Sound & Meditation',
-    description: 'In-browser procedural sound engine with binaural beats, harmonic drones, and meditation guidance.',
+    description: 'Soundscapes and quiet practice in the browser — binaural beats, drones, and guided sessions.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Aura — Generative Sound & Meditation',
-    description: 'In-browser procedural sound engine with binaural beats, harmonic drones, and meditation guidance.',
+    description: 'Soundscapes and quiet practice in the browser — binaural beats, drones, and guided sessions.',
   },
 };
 

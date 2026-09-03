@@ -41,10 +41,10 @@ function SceneTransmission({ index, isBurmese }: SceneProps) {
             <button
               onClick={() => setReplayKey(k => k + 1)}
               className="px-2 py-1 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-[9px] text-zinc-700 dark:text-zinc-300 flex items-center gap-1 transition-colors"
-              title="Re-ink SVG animation"
+              title="Replay animation"
             >
               <RotateCw className="w-2.5 h-2.5" />
-              <span>RE-INK</span>
+              <span>Replay</span>
             </button>
           </div>
         </div>
@@ -219,10 +219,10 @@ function ScenePreservation({ index, isBurmese }: SceneProps) {
             <button
               onClick={() => setReplayKey(k => k + 1)}
               className="px-2 py-1 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-[9px] text-zinc-700 dark:text-zinc-300 flex items-center gap-1 transition-colors"
-              title="Re-ink SVG animation"
+              title="Replay animation"
             >
               <RotateCw className="w-2.5 h-2.5" />
-              <span>RE-INK</span>
+              <span>Replay</span>
             </button>
           </div>
         </div>
@@ -437,18 +437,18 @@ function SceneSynthesis({ index, isBurmese }: SceneProps) {
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 bg-emerald-600 dark:bg-emerald-400" />
             <span className="font-bold tracking-widest text-black dark:text-white uppercase">
-              FIG. 03 · BIOMORPHIC & DSP SYNTHESIS SCHEMATIC
+              FIG. 03 · Sound meeting practice
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-zinc-500 hidden sm:inline">ZERO-LATENCY · 44.1 kHz DSP</span>
+            <span className="text-zinc-500 hidden sm:inline">Live on this device</span>
             <button
               onClick={() => setReplayKey(k => k + 1)}
               className="px-2 py-1 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-[9px] text-zinc-700 dark:text-zinc-300 flex items-center gap-1 transition-colors"
-              title="Re-ink SVG animation"
+              title="Replay animation"
             >
               <RotateCw className="w-2.5 h-2.5" />
-              <span>RE-INK</span>
+              <span>Replay</span>
             </button>
           </div>
         </div>
@@ -460,10 +460,10 @@ function SceneSynthesis({ index, isBurmese }: SceneProps) {
 
           {/* Coordinate Crosshairs */}
           <div className="absolute top-3 left-3 font-mono text-[8px] text-zinc-400">
-            [COSINE CARRIER: 432 Hz, NYQUIST: 22.05 kHz]
+            [432 Hz]
           </div>
           <div className="absolute bottom-3 right-3 font-mono text-[8px] text-zinc-400">
-            [BIOMORPHIC DSP SYNTHESIS]
+            [Sound in real time]
           </div>
 
           <svg
@@ -602,19 +602,19 @@ function SceneSynthesis({ index, isBurmese }: SceneProps) {
         {/* Editorial Text Caption */}
         <div className="mt-6 pt-6 border-t border-black/10 dark:border-white/10 space-y-2">
           <div className="flex items-center gap-2 font-mono text-[10px] text-zinc-500 uppercase tracking-widest">
-            <span>PROCEDURAL SYNTHESIS</span>
+            <span>Made as you listen</span>
             <span>·</span>
-            <span>44.1 kHz NATIVE DSP</span>
+            <span>On this device</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-serif italic text-black dark:text-white font-medium">
             {isBurmese
-              ? 'ရှေးခေတ် စိတ်လေ့ကျင့်မှုနည်းပညာနှင့် သင်္ချာနည်းကျ အသံစနစ် ပေါင်းစပ်မှု'
-              : 'The Synthesis: Ancient Mindware & Real-Time DSP'}
+              ? 'တရားရှုမှတ်မှုနှင့် အသံကို အတူတကွ'
+              : 'Practice and sound, together'}
           </h3>
           <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-light leading-relaxed">
             {isBurmese
-              ? 'ဗောဓိပင်ရိပ်၏ အေးချမ်းမှုနှင့် ရှေးဟောင်း သမာဓိ၊ ဝိပဿနာ တရားတော်များကို သုည-ကြာချိန် (Zero-Latency) ရှိသော သင်္ချာဆိုင်ရာ Web Audio DSP စနစ်ဖြင့် အချိန်နှင့်တစ်ပြေးညီ ပေါင်းစပ်ဖန်တီးထားခြင်း။'
-              : 'Ancient technologies of mind, executed through zero-latency mathematical procedural audio. The organic Bodhi arbor morphs directly into real-time Fourier synthesis, pink noise percolation, and circadian binaural entrainment.'}
+              ? 'ဗောဓိပင်ရိပ်၊ သမာဓိနှင့် ဝိပဿနာကို ဤစက်ပေါ်တွင် တိုက်ရိုက်ထွက်သော အသံနှင့် ပေါင်းစပ်ထားသည်။'
+              : 'Quiet practice drawn in a Bodhi leaf, then as live sound on this device — noise, tone, and a day-night rhythm you can hear.'}
           </p>
         </div>
       </div>
@@ -656,10 +656,10 @@ export function HistoryTimeline() {
     },
     {
       epoch: isBurmese ? 'ယနေ့ခေတ် ၂၀၂၆' : 'PRESENT · 2026',
-      tag: 'SYNTHESIS',
-      lineage: 'AURA DSP ENGINE',
-      geo: 'BROWSER FLT32 [0ms]',
-      canon: 'PROCEDURAL HARMONICS',
+      tag: 'TODAY',
+      lineage: 'AURA',
+      geo: 'IN THE BROWSER',
+      canon: 'LIVE SOUND',
       component: SceneSynthesis,
     },
   ];

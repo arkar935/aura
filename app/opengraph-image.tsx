@@ -71,7 +71,7 @@ export default function OpenGraphImage() {
               fontFamily: 'system-ui, sans-serif',
             }}
           >
-            Procedural sound and meditation, in the browser.
+            Soundscapes and quiet practice, in the browser.
           </div>
         </div>
       </div>

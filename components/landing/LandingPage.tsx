@@ -246,7 +246,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             <div className="lg:col-span-7 flex flex-col justify-between space-y-6 sm:space-y-8">
               <div className="space-y-4 min-w-0">
                 <p className="text-sm text-zinc-500">
-                  {isBurmese ? 'Browser ထဲတွင် တိုက်ရိုက်ထုတ်သော အသံ' : 'Procedural sound, in the browser'}
+                  {isBurmese ? 'Browser ထဲတွင် တိုက်ရိုက်ထုတ်သော အသံ' : 'Sound in the browser'}
                 </p>
 
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-black dark:text-white font-medium leading-[1.15] tracking-tight overflow-wrap-anywhere">
@@ -592,7 +592,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
       {/* ========================================================================= */}
       {/* SECTION C: THE ARCHITECTURAL SPEC MATRIX                                   */}
       {/* ========================================================================= */}
-      <section id="dsp-architecture" className="w-full border-b border-black/10 dark:border-white/10 bg-white/60 dark:bg-[#070709]/60">
+      <section id="sound-architecture" className="w-full border-b border-black/10 dark:border-white/10 bg-white/60 dark:bg-[#070709]/60">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-black/10 dark:border-white/10 gap-4">
             <div>
@@ -610,7 +610,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
 
           {/* Matrix Grid (6 items) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-black/10 dark:border-white/10">
-            {/* 01: Native Web Audio DSP */}
+            {/* 01: Sound made in this browser */}
             <div className="p-6 border-r border-b border-black/10 dark:border-white/10 bg-transparent hover:bg-black/[0.015] dark:hover:bg-white/[0.015] transition-colors flex flex-col justify-between space-y-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between font-mono text-xs">
@@ -618,12 +618,12 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   <Radio className="w-4 h-4 text-zinc-500" />
                 </div>
                 <h3 className="text-lg font-serif italic text-black dark:text-white font-semibold">
-                  {isBurmese ? 'Web Audio DSP အသံဖန်တီးမှု' : 'Native Web Audio DSP'}
+                  {isBurmese ? 'ဤ browser တွင် တိုက်ရိုက် ဖန်တီးသော အသံ' : 'Sound made in this browser'}
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
-                    ? 'Brownian (1/f²), Pink (1/f) နှင့် Sub-bass drone များကို သင်္ချာညီမျှခြင်းဖြင့် တိုက်ရိုက် ထုတ်လုပ်ပေးခြင်း။'
-                    : 'Procedural synthesis without audio files. Brownian and pink noise, built as you listen.'}
+                    ? 'အသံဖိုင်မလို။ Brownian နှင့် pink noise ကို နားထောင်နေစဉ် ထုတ်လုပ်သည်။'
+                    : 'No audio files. Brownian and pink noise, built as you listen.'}
                 </p>
               </div>
               <div className="font-mono text-[10px] text-zinc-500 pt-2 border-t border-black/5 dark:border-white/5">
@@ -639,7 +639,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   <Activity className="w-4 h-4 text-sky-500" />
                 </div>
                 <h3 className="text-lg font-serif italic text-black dark:text-white font-semibold">
-                  {isBurmese ? 'အချိန်နှင့်တပြေးညီ ကြိမ်နှုန်းပြကွက်' : 'Logarithmic FFT Spectrum'}
+                  {isBurmese ? 'အချိန်နှင့်တပြေးညီ ကြိမ်နှုန်းပြကွက်' : 'Spectrum'}
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
@@ -694,7 +694,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
               </div>
             </div>
 
-            {/* 05: 3D Bodhi Arbor (R3F) */}
+            {/* 05: 3D Bodhi tree (R3F) */}
             <div className="p-6 border-r border-b border-black/10 dark:border-white/10 bg-transparent hover:bg-black/[0.015] dark:hover:bg-white/[0.015] transition-colors flex flex-col justify-between space-y-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between font-mono text-xs">
@@ -702,12 +702,12 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   <TreeDeciduous className="w-4 h-4 text-emerald-600" />
                 </div>
                 <h3 className="text-lg font-serif italic text-black dark:text-white font-semibold">
-                  {isBurmese ? '၃D ဗောဓိပင် တိုးတက်မှု' : '3D Bodhi Arbor'}
+                  {isBurmese ? '၃D ဗောဓိပင် တိုးတက်မှု' : '3D Bodhi tree'}
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
-                    ? 'တရားရှုမှတ်မှု မိနစ်များအလိုက် ကြီးထွားလာသော Three.js အလင်းသင်္ချာ သစ်ပင်။'
-                    : 'Procedural fractal arbor rendered with React Three Fiber, evolving with meditation consistency.'}
+                    ? 'တရားရှုမှတ်မှု မိနစ်များအလိုက် ကြီးထွားလာသော ဗောဓိပင်။'
+                    : 'A 3D Bodhi tree that grows with how often you sit.'}
                 </p>
               </div>
               <div className="font-mono text-[10px] text-zinc-500 pt-2 border-t border-black/5 dark:border-white/5">

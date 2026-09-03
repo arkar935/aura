@@ -37,7 +37,7 @@ Use **EN** / **မြန်မာ** in the header. The choice is stored in the b
 
 ## What you can do
 
-### Procedural audio
+### How sound is made
 
 Sound is synthesized on the device: brown and pink noise, harmonic drones, filters, and optional weather-like textures. There are no MP3 beds to download. Headphones help, especially for binaural material.
 
