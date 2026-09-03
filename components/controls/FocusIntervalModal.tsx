@@ -65,7 +65,7 @@ export function FocusIntervalModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={overlaySheet.transition}
-          className="relative w-full max-w-2xl bg-white dark:bg-[#0c0c0e] border border-black/15 dark:border-white/15 shadow-2xl z-10 flex flex-col max-h-[90vh] overflow-hidden rounded-xs text-[#0a0a0a] dark:text-[#f4f4f5] font-sans"
+          className="relative w-full max-w-2xl bg-white dark:bg-[#0c0c0e] border border-black/15 dark:border-white/15 shadow-2xl z-10 flex flex-col max-h-[90vh] max-h-[90dvh] overflow-hidden rounded-xs text-[#0a0a0a] dark:text-[#f4f4f5] font-sans"
         >
           {/* Header */}
           <div className="p-4 sm:p-5 border-b border-black/10 dark:border-white/10 flex items-center justify-between bg-zinc-50/50 dark:bg-zinc-950/50">

@@ -160,7 +160,7 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={overlayFade.transition}
-            className="w-full max-w-4xl max-h-[90vh] bg-white dark:bg-[#0c0c0c] border border-black/15 dark:border-white/15 shadow-2xl flex flex-col overflow-hidden text-black dark:text-white"
+            className="w-full max-w-4xl max-h-[90vh] max-h-[90dvh] bg-white dark:bg-[#0c0c0c] border border-black/15 dark:border-white/15 shadow-2xl flex flex-col overflow-hidden text-black dark:text-white"
           >
             {/* Header */}
             <div className="p-4 sm:p-5 border-b border-black/10 dark:border-white/10 flex items-center justify-between bg-zinc-50 dark:bg-black">

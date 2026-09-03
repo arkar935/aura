@@ -78,7 +78,7 @@ export function CircadianSettingsModal({
 
           <motion.div
             {...overlaySheet}
-            className="relative w-full max-w-xl bg-white dark:bg-[#070709] border-t sm:border border-black/10 dark:border-white/20 p-5 sm:p-8 shadow-2xl text-[#0a0a0a] dark:text-white z-10 rounded-t-2xl sm:rounded-none max-h-[88vh] overflow-y-auto"
+            className="relative w-full max-w-xl bg-white dark:bg-[#070709] border-t sm:border border-black/10 dark:border-white/20 p-5 sm:p-8 shadow-2xl text-[#0a0a0a] dark:text-white z-10 rounded-t-2xl sm:rounded-none max-h-[88vh] max-h-[88dvh] overflow-y-auto"
           >
           {/* Mobile Sheet Drag Handle */}
           <div className="w-12 h-1 bg-zinc-300 dark:bg-zinc-700 mx-auto mb-4 sm:hidden rounded-full" />

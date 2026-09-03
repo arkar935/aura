@@ -229,7 +229,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
     <motion.div
       key="meditation-overlay"
       {...overlayFade}
-      className={`fixed inset-0 z-50 flex flex-col bg-[#F9F9F8] text-[#0A0A0A] dark:bg-[#050505] dark:text-[#ededed] select-none overflow-hidden ${isBurmese ? 'font-burmese' : ''}`}
+      className={`fixed inset-0 z-50 flex flex-col bg-[#F9F9F8] text-[#0A0A0A] dark:bg-[#050505] dark:text-[#ededed] select-none overflow-hidden pb-[env(safe-area-inset-bottom)] ${isBurmese ? 'font-burmese' : ''}`}
     >
       {/* Top Architectural Navigation Bar */}
       <header className="relative z-20 w-full px-4 sm:px-8 pb-3.5 flex items-center justify-between gap-2 border-b border-black/10 dark:border-white/10 bg-white/90 dark:bg-[#070709]/90 backdrop-blur-md pt-[max(0.875rem,env(safe-area-inset-top))]">
@@ -247,7 +247,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
             )}
           </div>
 
-          <div className="hidden xl:flex items-center gap-1 overflow-x-auto max-w-[28vw]">
+          <div className="hidden md:flex items-center gap-1 overflow-x-auto max-w-[28vw]">
             {modules.map(mod => {
               const modLoc = t.meditation.modules.find(m => m.id === mod.id);
               const displayTitle = modLoc ? modLoc.title.split(':')[0] : mod.title.split(':')[0];
@@ -270,6 +270,10 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
         </div>
 
         {/* Center: Practice / Study View Switcher */}
+        <select value={currentModule.id} onChange={e => selectModule(e.target.value)} className="md:hidden min-h-[36px] max-w-[6.5rem] px-2 border border-black/10 dark:border-white/10 bg-white dark:bg-black text-xs text-black dark:text-white" aria-label={t.meditation.startFiveMin}>
+          {modules.map(mod => <option key={mod.id} value={mod.id}>{(t.meditation.modules.find(m => m.id === mod.id) || mod).title.split(':')[0]}</option>)}
+        </select>
+
         <div className="flex items-center gap-px bg-zinc-200 dark:bg-white/10 border border-zinc-200 dark:border-white/10 text-sm">
           <button
             onClick={() => setViewMode('practice')}
@@ -383,7 +387,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
           /* ============================================================
              PRACTICE MODE: Asymmetrical Editorial Meditation Studio
              ============================================================ */
-          <div className="flex-1 flex flex-col justify-between w-full h-full max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-6 overflow-y-auto sm:overflow-hidden">
+          <div className="flex-1 flex flex-col justify-between w-full h-full max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-6 overflow-y-auto max-h-[calc(100dvh-5rem)]">
             {/* Top Segmented Progress Rail */}
             <div className="w-full flex flex-col gap-2 border-b border-black/10 dark:border-white/10 pb-3 sm:pb-4">
               <div className="flex items-center justify-between text-sm">
@@ -441,12 +445,12 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
             </div>
 
             {/* Asymmetrical Studio Spread: Left Anchor (Meta) + Right Focus (Text) */}
-            <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center my-4 sm:my-6">
+            <div className="flex-1 grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 gap-6 sm:gap-8 items-center my-4 sm:my-6">
               {/* Lineage comparison lives in Study — keep first sit on the instruction. */}
-              <div className="hidden lg:col-span-4 flex-col gap-3 sm:gap-4 text-left border-l-2 border-black/15 dark:border-white/15 pl-4 sm:pl-6 order-2 lg:order-1">
+              <div className="flex md:col-span-5 lg:col-span-4 flex-col gap-3 sm:gap-4 text-left border-l-2 border-black/15 dark:border-white/15 pl-4 sm:pl-6 order-2 lg:order-1">
                 <div>
                   <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-500 block mb-1">
-                    [TRADITION LINEAGE]
+                    {isBurmese ? 'အစဉ်အလာ' : 'Tradition'}
                   </span>
                   <div className="inline-block px-2.5 py-1 bg-zinc-100 dark:bg-zinc-900 border border-black/10 dark:border-white/10 text-xs font-mono text-black dark:text-white tracking-wider uppercase font-semibold">
                     {localizedStep.traditionLabel}
@@ -456,7 +460,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                 {currentStep.paliOrJapaneseTerm && (
                   <div>
                     <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-500 block mb-1">
-                      [ETYMOLOGICAL TERM]
+                      {isBurmese ? 'ဝေါဟာရ' : 'Term'}
                     </span>
                     <div className="p-3 bg-zinc-50 dark:bg-[#08080a] border border-black/10 dark:border-white/10 font-mono">
                       <div className="text-base font-serif italic text-black dark:text-white">
@@ -610,7 +614,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
               </div>
 
               {/* Right Column (8 cols): Primary Editorial Typography */}
-              <div className="lg:col-span-12 flex flex-col justify-center text-left order-1">
+              <div className="md:col-span-7 lg:col-span-8 flex flex-col justify-center text-left order-1">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`${currentModule.id}-${currentStep.id}`}

@@ -22,7 +22,7 @@ export function ShortcutsModal({ isOpen, onClose }: ShortcutsModalProps) {
 
           <motion.div
             {...overlaySheet}
-            className="relative w-full max-w-md bg-white dark:bg-[#070709] border-t sm:border border-black/10 dark:border-white/20 p-5 sm:p-6 shadow-2xl text-[#0a0a0a] dark:text-white z-10 rounded-t-2xl sm:rounded-none max-h-[85vh] overflow-y-auto"
+            className="relative w-full max-w-md bg-white dark:bg-[#070709] border-t sm:border border-black/10 dark:border-white/20 p-5 sm:p-6 shadow-2xl text-[#0a0a0a] dark:text-white z-10 rounded-t-2xl sm:rounded-none max-h-[85vh] max-h-[85dvh] overflow-y-auto"
           >
             {/* Mobile Sheet Drag Handle */}
             <div className="w-12 h-1 bg-zinc-300 dark:bg-zinc-700 mx-auto mb-4 sm:hidden rounded-full" />
@@ -51,7 +51,7 @@ export function ShortcutsModal({ isOpen, onClose }: ShortcutsModalProps) {
             </div>
 
             {/* Matrix list */}
-            <div className="mt-4 divide-y divide-black/5 dark:divide-white/5 text-sm max-h-[50vh] overflow-y-auto pr-1">
+            <div className="mt-4 divide-y divide-black/5 dark:divide-white/5 text-sm max-h-[50vh] max-h-[50dvh] overflow-y-auto pr-1">
               {t.shortcuts.list.map(s => (
                 <div key={s.key} className="py-2.5 flex items-center justify-between gap-4">
                   <span className="text-zinc-600 dark:text-zinc-400">{s.desc}</span>

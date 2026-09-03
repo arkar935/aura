@@ -9,7 +9,7 @@ function StudioLoading() {
   const { t, isBurmese } = useLanguage();
   return (
     <div
-      className={`relative min-h-screen w-full bg-[#fafafa] dark:bg-[#050505] text-[#0a0a0a] dark:text-white flex flex-col items-center justify-center px-6 ${
+      className={`relative min-h-screen min-h-[100dvh] w-full bg-[#fafafa] dark:bg-[#050505] text-[#0a0a0a] dark:text-white flex flex-col items-center justify-center px-6 ${
         isBurmese ? 'font-burmese' : ''
       }`}
       role="status"
@@ -43,7 +43,7 @@ export default function Home() {
   const [currentView, setCurrentView] = useState<'landing' | 'app'>('landing');
 
   return (
-    <main className="w-full min-h-screen overflow-x-clip bg-[#F9F9F8] dark:bg-[#070709] transition-colors duration-200">
+    <main className="w-full min-h-screen min-h-[100dvh] overflow-x-clip bg-[#F9F9F8] dark:bg-[#070709] transition-colors duration-200">
       {currentView === 'landing' ? (
         <LandingPage onLaunchEngine={() => setCurrentView('app')} />
       ) : (

@@ -261,7 +261,7 @@ export function AudioMixerDrawer({
           <motion.div
             {...overlaySheet}
             id="audio-mixer-panel"
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#070709] border-t sm:border border-black/10 dark:border-white/15 p-5 sm:p-7 shadow-2xl text-[#0a0a0a] dark:text-white z-10 rounded-t-2xl sm:rounded-none"
+            className="relative w-full max-w-2xl md:max-w-3xl max-h-[90vh] max-h-[90dvh] overflow-y-auto bg-white dark:bg-[#070709] border-t sm:border border-black/10 dark:border-white/15 p-5 sm:p-7 md:p-8 shadow-2xl text-[#0a0a0a] dark:text-white z-10 rounded-t-2xl sm:rounded-none"
           >
             <div className="w-12 h-1 bg-zinc-300 dark:bg-zinc-700 mx-auto mb-4 sm:hidden rounded-full" />
 

@@ -256,9 +256,9 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
       {/* ========================================================================= */}
       <section className="relative w-full border-b border-black/10 dark:border-white/10 overflow-hidden">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-stretch">
             {/* Left Flank (60% / 7 cols) */}
-            <div className="lg:col-span-7 flex flex-col justify-between space-y-6 sm:space-y-8">
+            <div className="md:col-span-7 lg:col-span-7 flex flex-col justify-between space-y-6 sm:space-y-8">
               <div className="space-y-4 min-w-0">
                 <p className="text-sm text-zinc-500">
                   {isBurmese ? 'Browser ထဲတွင် တိုက်ရိုက်ထုတ်သော အသံ' : 'Sound in the browser'}
@@ -332,8 +332,8 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             </div>
 
             {/* Right Flank (40% / 5 cols): Interactive Canvas Preview */}
-            <div className="lg:col-span-5 flex flex-col justify-between border border-black/10 dark:border-white/10 bg-white dark:bg-[#070709] p-2">
-              <div className="relative w-full h-[280px] sm:h-[340px] lg:h-full min-h-[280px] overflow-hidden">
+            <div className="md:col-span-5 lg:col-span-5 flex flex-col justify-between border border-black/10 dark:border-white/10 bg-white dark:bg-[#070709] p-2">
+              <div className="relative w-full h-[280px] sm:h-[340px] md:h-[360px] lg:h-full min-h-[280px] overflow-hidden">
                 <InteractiveHeroCanvas isDark={isDark} />
               </div>
               <div className="p-2.5 border-t border-black/10 dark:border-white/10 font-mono text-[10px] text-zinc-500 flex items-center justify-between bg-zinc-50 dark:bg-black/40">
@@ -450,7 +450,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
           </div>
 
           {/* 5 Procedural Mode Audition Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 font-mono">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 font-mono">
             {[
               {
                 id: 'focus' as const,

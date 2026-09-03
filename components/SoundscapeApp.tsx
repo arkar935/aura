@@ -186,7 +186,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
     : t.chrome.interval;
 
   return (
-    <div className={`relative min-h-screen w-full bg-[#F9F9F8] text-[#0a0a0a] dark:bg-[#050505] dark:text-[#ededed] flex flex-col justify-between overflow-x-clip select-none transition-colors duration-200 pb-20 md:pb-0 ${isBurmese ? 'font-burmese' : ''}`}>
+    <div className={`relative min-h-screen min-h-[100dvh] w-full bg-[#F9F9F8] text-[#0a0a0a] dark:bg-[#050505] dark:text-[#ededed] flex flex-col justify-between overflow-x-clip select-none transition-colors duration-200 pb-20 md:pb-0 ${isBurmese ? 'font-burmese' : ''}`}>
       {/* Background Visualizer Stage — never steal Play / Mode / Mixer taps */}
       <div className={`absolute inset-0 z-0 overflow-hidden ${is3DTreeActive ? 'pointer-events-none md:pointer-events-auto' : 'pointer-events-none'}`}>
         {is3DTreeActive ? (
@@ -276,7 +276,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
               className="overflow-hidden border-t border-black/10 dark:border-white/10 bg-white dark:bg-[#070709]"
               aria-label={t.chrome.moreMenu}
             >
-              <div className="px-3 sm:px-6 py-3 space-y-4 max-h-[min(70vh,32rem)] overflow-y-auto">
+              <div className="px-3 sm:px-6 py-3 space-y-4 max-h-[min(70vh,32rem)] max-h-[min(70dvh,32rem)] overflow-y-auto">
                 <div>
                   <p className="text-[11px] font-medium tracking-wide text-zinc-500 px-0.5 mb-1.5">{t.chrome.groupSit}</p>
                   <div className="grid grid-cols-2 gap-2">
