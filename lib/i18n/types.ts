@@ -299,6 +299,7 @@ export interface TranslationDictionary {
     studyTab: string;
     startFiveMin: string;
     sitFiveHint: string;
+    beforeSit: string;
     sitStarted: string;
     remaining: string;
     sessionLength: string;

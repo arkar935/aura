@@ -583,7 +583,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
               </div>
 
               {!state.isPlaying && (
-                <div className="p-4 border border-black/10 dark:border-white/10 bg-white/80 dark:bg-black/40 max-w-lg">
+                <div className="p-4 border border-black/10 dark:border-white/10 bg-white/90 dark:bg-black/80 backdrop-blur-md supports-[backdrop-filter]:bg-white/80 dark:supports-[backdrop-filter]:bg-black/70 shadow-sm max-w-lg">
                   <p className="text-sm font-medium text-black dark:text-white">{t.chrome.idleTitle}</p>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">{t.chrome.idleHint}</p>
                 </div>
@@ -611,7 +611,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
 
                 <button
                   onClick={() => meditationPacer.openSession()}
-                  className={`tap-target px-4 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-sm text-zinc-800 dark:text-zinc-200 font-medium transition-colors inline-flex items-center gap-2 ${
+                  className={`tap-target px-4 bg-white/90 hover:bg-white dark:bg-black/80 dark:hover:bg-black backdrop-blur-md supports-[backdrop-filter]:bg-white/80 dark:supports-[backdrop-filter]:bg-black/70 border border-black/15 dark:border-white/15 shadow-sm text-sm text-zinc-800 dark:text-zinc-200 font-medium transition-colors inline-flex items-center gap-2 ${
                     state.isPlaying ? 'hidden md:inline-flex opacity-60' : ''
                   }`}
                 >

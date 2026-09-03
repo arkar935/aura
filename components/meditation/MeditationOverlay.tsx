@@ -232,48 +232,27 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
       className={`fixed inset-0 z-50 flex flex-col bg-[#F9F9F8] text-[#0A0A0A] dark:bg-[#050505] dark:text-[#ededed] select-none overflow-hidden pb-[env(safe-area-inset-bottom)] ${isBurmese ? 'font-burmese' : ''}`}
     >
       {/* Top Architectural Navigation Bar */}
-      <header className="relative z-20 w-full px-4 sm:px-8 pb-3.5 flex items-center justify-between gap-2 border-b border-black/10 dark:border-white/10 bg-white/90 dark:bg-[#070709]/90 backdrop-blur-md pt-[max(0.875rem,env(safe-area-inset-top))]">
-        {/* Left: Module Index Stepper */}
-        <div className="flex items-center gap-2 sm:gap-4">
+      <header className="relative z-20 w-full px-4 sm:px-8 pb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-black/10 dark:border-white/10 bg-white/90 dark:bg-[#070709]/90 backdrop-blur-md pt-[max(0.875rem,env(safe-area-inset-top))]">
+        {/* Left: title + remaining — shrinks so Close never leaves the viewport */}
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           <div className="flex items-center gap-2 px-2.5 py-1 min-w-0">
             <Compass className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400 shrink-0" />
             <span className="text-sm font-medium text-black dark:text-white truncate">
               {localizedModule.title}
             </span>
             {viewMode === 'practice' && hasBegun && (
-              <span className="text-sm tabular-nums text-zinc-500 shrink-0">
+              <span className="hidden lg:inline text-sm tabular-nums text-zinc-500 shrink-0">
                 {t.meditation.remaining} {formatTime(remainingSeconds)}
               </span>
             )}
           </div>
 
-          <div className="hidden md:flex items-center gap-1 overflow-x-auto max-w-[28vw]">
-            {modules.map(mod => {
-              const modLoc = t.meditation.modules.find(m => m.id === mod.id);
-              const displayTitle = modLoc ? modLoc.title.split(':')[0] : mod.title.split(':')[0];
-              const isSelected = mod.id === currentModule.id;
-              return (
-                <button
-                  key={mod.id}
-                  onClick={() => selectModule(mod.id)}
-                  className={`px-3 py-1 text-xs font-mono tracking-wider transition-colors ${
-                    isSelected
-                      ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
-                      : 'bg-white text-zinc-600 hover:text-black dark:bg-black dark:text-zinc-400 dark:hover:text-white'
-                  }`}
-                >
-                  {displayTitle}
-                </button>
-              );
-            })}
-          </div>
+          <select value={currentModule.id} onChange={e => selectModule(e.target.value)} className="xl:hidden min-h-[36px] max-w-[6.5rem] shrink-0 px-2 border border-black/10 dark:border-white/10 bg-white dark:bg-black text-xs text-black dark:text-white" aria-label={t.meditation.startFiveMin}>
+            {modules.map(mod => <option key={mod.id} value={mod.id}>{(t.meditation.modules.find(m => m.id === mod.id) || mod).title.split(':')[0]}</option>)}
+          </select>
         </div>
 
-        {/* Center: Practice / Study View Switcher */}
-        <select value={currentModule.id} onChange={e => selectModule(e.target.value)} className="md:hidden min-h-[36px] max-w-[6.5rem] px-2 border border-black/10 dark:border-white/10 bg-white dark:bg-black text-xs text-black dark:text-white" aria-label={t.meditation.startFiveMin}>
-          {modules.map(mod => <option key={mod.id} value={mod.id}>{(t.meditation.modules.find(m => m.id === mod.id) || mod).title.split(':')[0]}</option>)}
-        </select>
-
+        <div className="flex items-center gap-2 shrink-0">
         <div className="flex items-center gap-px bg-zinc-200 dark:bg-white/10 border border-zinc-200 dark:border-white/10 text-sm">
           <button
             onClick={() => setViewMode('practice')}
@@ -284,7 +263,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
             }`}
           >
             <Headphones className="w-3.5 h-3.5" />
-            <span>{t.meditation.practiceTab}</span>
+            <span className="hidden sm:inline">{t.meditation.practiceTab}</span>
           </button>
           <button
             onClick={() => setViewMode('study')}
@@ -295,12 +274,10 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
-            <span>{t.meditation.studyTab}</span>
+            <span className="hidden sm:inline">{t.meditation.studyTab}</span>
           </button>
         </div>
 
-        {/* Right: Vocal Guide, Audio Chimes & Close */}
-        <div className="flex items-center gap-2">
           {/* Voice Over Toggle */}
           <button
             onClick={voice.toggleVoiceEnabled}
@@ -331,24 +308,70 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
             <span className="hidden sm:inline">{soundChimesEnabled ? t.meditation.chimesOn : t.meditation.chimesOff}</span>
           </button>
 
-          {/* Close */}
+          {/* Close — shrink-0 so it can never be pushed off-screen */}
           <button
             onClick={() => {
               voice.stopSpeaking();
               closeSession();
             }}
             title={t.meditation.closeModal}
-            className="tap-target p-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors flex items-center justify-center"
+            className="tap-target p-2 shrink-0 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors flex items-center justify-center"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
+
+        {/* Sit strip on its own row from xl up — narrower widths use the select + in-body chips */}
+        <div className="hidden xl:flex items-center gap-1 overflow-x-auto w-full min-w-0">
+          {modules.map(mod => {
+            const modLoc = t.meditation.modules.find(m => m.id === mod.id);
+            const displayTitle = modLoc ? modLoc.title.split(':')[0] : mod.title.split(':')[0];
+            const isSelected = mod.id === currentModule.id;
+            return (
+              <button
+                key={mod.id}
+                onClick={() => selectModule(mod.id)}
+                className={`px-3 py-1 text-xs font-mono tracking-wider transition-colors shrink-0 ${
+                  isSelected
+                    ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
+                    : 'bg-white text-zinc-600 hover:text-black dark:bg-black dark:text-zinc-400 dark:hover:text-white'
+                }`}
+              >
+                {displayTitle}
+              </button>
+            );
+          })}
+        </div>
       </header>
 
       {/* Main Structural Layout */}
-      <div className="relative flex-1 flex flex-col justify-between overflow-hidden">
+      <div className="relative flex-1 min-h-0 flex flex-col justify-between overflow-hidden">
         {viewMode === 'practice' && !hasBegun ? (
-          <div className="flex-1 flex flex-col items-center justify-center px-6 text-center max-w-md mx-auto space-y-5">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+          <div className="min-h-full flex flex-col items-center justify-center px-6 py-8 text-center max-w-md mx-auto space-y-5">
+            {/* Calm preview of the breath ring — same pacer, same reduced-motion rules */}
+            <div
+              className="relative flex items-center justify-center shrink-0"
+              style={{ width: breathFeel.size, height: breathFeel.size }}
+              aria-hidden="true"
+            >
+              <div
+                className="absolute rounded-full border border-black/25 dark:border-white/25 bg-black/10 dark:bg-white/10"
+                style={{
+                  inset: 6,
+                  transform: reduceMotion ? 'none' : `scale(${breathScale})`,
+                  opacity: reduceMotion
+                    ? 0.6
+                    : breathingPhase === 'rest'
+                    ? 0.3
+                    : breathingPhase === 'hold'
+                    ? 0.85
+                    : 0.65,
+                  transition: breathTransition,
+                }}
+              />
+              <div className="absolute rounded-full border border-black/10 dark:border-white/10" style={{ inset: 0, opacity: 0.45 }} />
+            </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-black dark:text-white font-medium">
               {t.meditation.startFiveMin}
             </h2>
@@ -375,6 +398,64 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                 );
               })}
             </div>
+            {/* Pre-sit settings: length, voice, chimes — quiet and centred */}
+            <div className="w-full max-w-xs space-y-3">
+              <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-500 block">
+                {t.meditation.beforeSit}
+              </span>
+
+              <div>
+                <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-500 block mb-1.5 text-left">
+                  {t.meditation.sessionLength}
+                </span>
+                <div className="grid grid-cols-4 gap-1 p-1 bg-zinc-100 dark:bg-black border border-black/10 dark:border-white/10 text-[10px] font-mono">
+                  {[
+                    { label: t.meditation.openSit, value: null as number | null },
+                    { label: `5 ${t.common.minutes}`, value: 5 },
+                    { label: `10 ${t.common.minutes}`, value: 10 },
+                    { label: `20 ${t.common.minutes}`, value: 20 },
+                  ].map(opt => (
+                    <button
+                      key={String(opt.value)}
+                      onClick={() => setTargetSessionMinutes(opt.value)}
+                      className={`tap-target py-1 text-center transition-colors uppercase font-medium ${
+                        targetSessionMinutes === opt.value
+                          ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  onClick={voice.toggleVoiceEnabled}
+                  className={`tap-target px-2 py-1 border text-[10px] font-mono uppercase transition-colors flex items-center justify-center gap-1.5 ${
+                    voice.voiceEnabled
+                      ? 'bg-zinc-200 text-black border-black/20 dark:bg-zinc-800 dark:border-white/20 dark:text-white'
+                      : 'bg-white text-zinc-500 border-black/10 dark:bg-black dark:border-white/10 dark:text-zinc-500'
+                  }`}
+                >
+                  {voice.voiceEnabled ? <Mic className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> : <MicOff className="w-3 h-3" />}
+                  <span>{voice.voiceEnabled ? t.meditation.voiceOn : t.meditation.voiceOff}</span>
+                </button>
+                <button
+                  onClick={toggleSoundChimes}
+                  className={`tap-target px-2 py-1 border text-[10px] font-mono uppercase transition-colors flex items-center justify-center gap-1.5 ${
+                    soundChimesEnabled
+                      ? 'bg-zinc-200 text-black border-black/20 dark:bg-zinc-800 dark:border-white/20 dark:text-white'
+                      : 'bg-white text-zinc-500 border-black/10 dark:bg-black dark:border-white/10 dark:text-zinc-500'
+                  }`}
+                >
+                  {soundChimesEnabled ? <Bell className="w-3 h-3" /> : <BellOff className="w-3 h-3" />}
+                  <span>{soundChimesEnabled ? t.meditation.chimesOn : t.meditation.chimesOff}</span>
+                </button>
+              </div>
+            </div>
+
             <button
               onClick={() => beginSit()}
               className="tap-target px-8 bg-black text-white dark:bg-white dark:text-black font-semibold text-base inline-flex items-center gap-2 border border-black dark:border-white"
@@ -383,11 +464,12 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
               <span>{t.meditation.startFiveMin}</span>
             </button>
           </div>
+          </div>
         ) : viewMode === 'practice' ? (
           /* ============================================================
              PRACTICE MODE: Asymmetrical Editorial Meditation Studio
              ============================================================ */
-          <div className="flex-1 flex flex-col justify-between w-full h-full max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-6 overflow-y-auto max-h-[calc(100dvh-5rem)]">
+          <div className="flex-1 min-h-0 flex flex-col justify-between w-full max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-6 overflow-y-auto overscroll-contain">
             {/* Top Segmented Progress Rail */}
             <div className="w-full flex flex-col gap-2 border-b border-black/10 dark:border-white/10 pb-3 sm:pb-4">
               <div className="flex items-center justify-between text-sm">
@@ -445,7 +527,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
             </div>
 
             {/* Asymmetrical Studio Spread: Left Anchor (Meta) + Right Focus (Text) */}
-            <div className="flex-1 grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 gap-6 sm:gap-8 items-center my-4 sm:my-6">
+            <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 gap-6 sm:gap-8 items-start lg:items-center my-4 sm:my-6">
               {/* Lineage comparison lives in Study — keep first sit on the instruction. */}
               <div className="flex md:col-span-5 lg:col-span-4 flex-col gap-3 sm:gap-4 text-left border-l-2 border-black/15 dark:border-white/15 pl-4 sm:pl-6 order-2 lg:order-1">
                 <div>
