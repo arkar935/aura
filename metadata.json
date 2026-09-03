@@ -1,0 +1,6 @@
+{
+  "name": "Aura — Generative Sound & Meditation",
+  "description": "In-browser procedural sound engine with binaural beats, harmonic drones, and meditation guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

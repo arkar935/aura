@@ -1,0 +1,1053 @@
+'use client';
+
+import React, { useState, useRef } from 'react';
+import { motion, type Transition } from 'motion/react';
+import { RotateCw, Sparkles, Bell, Volume2, Compass, Layers, Eye, Wind, Sun, Activity, Zap } from 'lucide-react';
+
+interface AnimationProps {
+  className?: string;
+  id?: string;
+  onInteract?: (type: string) => void;
+}
+
+// Architectural SVG ink draw transitions matching HistoryTimeline
+const inkDrawTransition = {
+  duration: 2.2,
+  ease: [0.16, 1, 0.3, 1] as const,
+};
+
+const breathOscillation: Transition = {
+  duration: 4,
+  ease: [0.4, 0, 0.2, 1],
+  repeat: Infinity,
+  repeatType: 'reverse',
+};
+
+const pulseGlow: Transition = {
+  duration: 4,
+  ease: [0.4, 0, 0.2, 1],
+  repeat: Infinity,
+  repeatType: 'reverse',
+};
+
+/* =========================================================================
+   STAGE 01: FOUNDATIONAL BREATH & MONKEY MIND SETTLING
+   Style: Architectural Calligraphic Ink Study (Seated Shikantaza, Breath Axis,
+   Settling Ensō, Calming Wave Carrier, Coordinate Crosshairs)
+   ========================================================================= */
+export function CartoonSettlingMonk({ className = 'w-full', id = 'ink-stage-01', onInteract }: AnimationProps) {
+  const [replayKey, setReplayKey] = useState(0);
+  const [interactiveRipple, setInteractiveRipple] = useState(false);
+
+  const handleReInk = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setReplayKey(k => k + 1);
+    onInteract?.('reink');
+  };
+
+  const handleCanvasClick = () => {
+    setInteractiveRipple(true);
+    onInteract?.('pop-thought');
+    setTimeout(() => setInteractiveRipple(false), 2000);
+  };
+
+  return (
+    <div
+      id={id}
+      className={`relative border border-black/10 dark:border-white/10 bg-white dark:bg-[#0A0A0D] p-3 sm:p-4 space-y-3 transition-colors ${className}`}
+    >
+      {/* Architectural Header Bar */}
+      <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 bg-black dark:bg-white" />
+          <span className="font-bold tracking-widest text-black dark:text-white uppercase">
+            FIG. 01 · SETTLING FOUNDATION
+          </span>
+          <span className="text-zinc-500 hidden sm:inline">| ĀNĀPĀNA & SHIKANTAZA</span>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <span className="text-[9px] text-zinc-500 hidden md:inline font-mono">[8.5 Hz ALPHA]</span>
+          <button
+            onClick={handleReInk}
+            className="px-2 py-0.5 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-700 dark:text-zinc-300 flex items-center gap-1 transition-colors cursor-pointer"
+            title="Re-ink SVG animation"
+          >
+            <RotateCw className="w-2.5 h-2.5" />
+            <span>RE-INK</span>
+          </button>
+        </div>
+      </div>
+
+      {/* SVG Calligraphic Ink Canvas */}
+      <div
+        onClick={handleCanvasClick}
+        className="w-full aspect-[16/9] max-h-[260px] flex items-center justify-center relative overflow-hidden bg-[#FDFDFD] dark:bg-[#070709] border border-black/5 dark:border-white/5 cursor-pointer group"
+      >
+        {/* Subtle Architectural Blueprint Grid Pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
+
+        {/* Technical Coordinate Crosshairs */}
+        <div className="absolute top-2 left-2.5 font-mono text-[8px] text-zinc-400 select-none">
+          [AXIS: SAGITTAL 90° · POSTURE STABILITY]
+        </div>
+        <div className="absolute bottom-2 right-2.5 font-mono text-[8px] text-zinc-400 select-none">
+          [RESTLESS MIND → EXPIRATION STILLNESS]
+        </div>
+
+        <svg
+          key={replayKey}
+          viewBox="0 0 460 220"
+          className="w-full h-full stroke-black dark:stroke-white fill-none text-black dark:text-white select-none"
+          style={{ strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' }}
+        >
+          {/* 1. Ground Datum Line */}
+          <motion.path
+            d="M 40 185 L 420 185"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.25 }}
+            transition={{ duration: 1.2, ease: 'easeOut' }}
+            strokeDasharray="4 4"
+          />
+
+          {/* 2. Zafu & Lotus Base (Fine Ink Lines) */}
+          <motion.path
+            d="M 170 185 C 190 178, 270 178, 290 185"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.8 }}
+            transition={{ ...inkDrawTransition, delay: 0.2 }}
+            style={{ strokeWidth: 2 }}
+          />
+          <motion.path
+            d="M 185 180 C 205 174, 255 174, 275 180"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.4 }}
+            transition={{ ...inkDrawTransition, delay: 0.3 }}
+            strokeDasharray="2 2"
+          />
+
+          {/* 3. Seated Monk Silhouette (Calligraphic India Ink Brush Profile) */}
+          {/* Robe and Back Line */}
+          <motion.path
+            d="M 285 185 C 275 160, 265 140, 258 120 C 252 100, 254 90, 246 76 C 240 68, 232 64, 222 66 C 212 68, 206 78, 208 90 C 202 104, 192 120, 182 140 C 172 160, 168 175, 165 185 Z"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ ...inkDrawTransition, delay: 0.4 }}
+            style={{ strokeWidth: 1.8 }}
+          />
+
+          {/* Head & Peaceful Chin Silhouette */}
+          <motion.path
+            d="M 226 66 C 220 58, 212 60, 208 68 C 204 76, 208 84, 214 88"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.9 }}
+            transition={{ ...inkDrawTransition, delay: 0.6 }}
+          />
+
+          {/* Gaze Vector Angle (45 degrees down) */}
+          <motion.path
+            d="M 210 76 L 140 146"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.35 }}
+            transition={{ duration: 1.6, delay: 1.0 }}
+            strokeDasharray="3 3"
+          />
+
+          {/* Cosmic Mudra Hands at Dantian */}
+          <motion.path
+            d="M 210 152 C 220 148, 240 148, 250 152 C 245 158, 215 158, 210 152 Z"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.8 }}
+            transition={{ ...inkDrawTransition, delay: 0.8 }}
+          />
+
+          {/* 4. The Settling Monkey Mind Ensō Arc (From erratic to smooth circle) */}
+          <motion.path
+            d="M 330 65 C 380 50, 410 90, 395 135 C 380 170, 340 180, 310 165 C 285 150, 280 110, 305 85 C 325 65, 360 60, 385 75"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.7 }}
+            transition={{ duration: 2.5, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            style={{ strokeWidth: 2 }}
+          />
+
+          {/* Erratic thought turbulence fading into harmonic wave */}
+          <motion.path
+            d="M 60 70 Q 75 40, 90 70 T 120 70 T 150 70"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.4 }}
+            transition={{ duration: 1.8, delay: 0.9 }}
+            strokeDasharray="2 3"
+          />
+
+          {/* 5. Living Diaphragmatic Breath Sine Wave */}
+          <motion.g
+            animate={{
+              y: [0, -3, 0],
+              opacity: [0.4, 0.9, 0.4],
+            }}
+            transition={breathOscillation}
+          >
+            {/* Smooth breath sine wave passing through nose */}
+            <path
+              d="M 120 76 Q 160 56, 200 76 T 240 76"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              strokeDasharray="3 2"
+              opacity="0.6"
+            />
+            <circle cx="205" cy="76" r="2.5" fill="currentColor" opacity="0.8" />
+          </motion.g>
+
+          {/* Interactive Click Ripple Effect */}
+          {interactiveRipple && (
+            <motion.circle
+              cx="230"
+              cy="120"
+              r="60"
+              initial={{ r: 10, opacity: 0.9 }}
+              animate={{ r: 90, opacity: 0 }}
+              transition={{ duration: 1.2, ease: 'easeOut' }}
+              stroke="#D97706"
+              strokeWidth="1.5"
+            />
+          )}
+        </svg>
+
+        {/* Floating Telemetry Badge */}
+        <div className="absolute bottom-2 left-2.5 flex items-center gap-1.5 px-2 py-0.5 bg-white/90 dark:bg-black/90 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-600 dark:text-zinc-300">
+          <span className="playing-dot w-1.5 h-1.5" />
+          <span>STAGE 01 · FOUNDATIONAL SETTLING</span>
+        </div>
+
+        <div className="absolute top-2 right-2.5 text-[8px] font-mono text-zinc-400 group-hover:text-black dark:group-hover:text-white transition-colors">
+          CLICK TO PULSE ✦
+        </div>
+      </div>
+
+      {/* Editorial Telemetry Footer */}
+      <div className="pt-2 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[9px] font-mono text-zinc-500">
+        <div className="flex items-center gap-2">
+          <span>PARAM: 4.5s DIAPHRAGMATIC CYCLE</span>
+          <span className="text-zinc-300 dark:text-zinc-700">·</span>
+          <span>POSTURE: VERTICAL SPINAL AXIS</span>
+        </div>
+        <span className="text-zinc-400">PLATE 01/05</span>
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   STAGE 02: OBJECTLESS OBSERVATION & THOUGHT DISSIPATION
+   Style: Architectural Calligraphic Ink Study (Radar Awareness, Dispersing Ink
+   Nodes, Non-Grasping Observation Horizon, Stream of Consciousness)
+   ========================================================================= */
+export function CartoonObservingMonk({ className = 'w-full', id = 'ink-stage-02', onInteract }: AnimationProps) {
+  const [replayKey, setReplayKey] = useState(0);
+
+  const handleReInk = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setReplayKey(k => k + 1);
+    onInteract?.('reink');
+  };
+
+  return (
+    <div
+      id={id}
+      className={`relative border border-black/10 dark:border-white/10 bg-white dark:bg-[#0A0A0D] p-3 sm:p-4 space-y-3 transition-colors ${className}`}
+    >
+      {/* Architectural Header Bar */}
+      <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 bg-sky-600 dark:bg-sky-400" />
+          <span className="font-bold tracking-widest text-black dark:text-white uppercase">
+            FIG. 02 · OBJECTLESS OBSERVATION
+          </span>
+          <span className="text-zinc-500 hidden sm:inline">| HISHIRYŌ & NOTICING</span>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <span className="text-[9px] text-zinc-500 hidden md:inline font-mono">[VEDANĀNUPASSANĀ]</span>
+          <button
+            onClick={handleReInk}
+            className="px-2 py-0.5 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-700 dark:text-zinc-300 flex items-center gap-1 transition-colors cursor-pointer"
+            title="Re-ink SVG animation"
+          >
+            <RotateCw className="w-2.5 h-2.5" />
+            <span>RE-INK</span>
+          </button>
+        </div>
+      </div>
+
+      {/* SVG Calligraphic Ink Canvas */}
+      <div
+        onClick={() => onInteract?.('noted')}
+        className="w-full aspect-[16/9] max-h-[260px] flex items-center justify-center relative overflow-hidden bg-[#FDFDFD] dark:bg-[#070709] border border-black/5 dark:border-white/5 cursor-pointer group"
+      >
+        {/* Subtle Architectural Blueprint Grid Pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
+
+        {/* Technical Coordinate Crosshairs */}
+        <div className="absolute top-2 left-2.5 font-mono text-[8px] text-zinc-400 select-none">
+          [PERIPHERAL AWARENESS 360° · ZERO ATTACHMENT]
+        </div>
+        <div className="absolute bottom-2 right-2.5 font-mono text-[8px] text-zinc-400 select-none">
+          [ARISING & PASSING OF PHENOMENA]
+        </div>
+
+        <svg
+          key={replayKey}
+          viewBox="0 0 460 220"
+          className="w-full h-full stroke-black dark:stroke-white fill-none text-black dark:text-white select-none"
+          style={{ strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' }}
+        >
+          {/* 1. Base Concentric Awareness Radar Ripples */}
+          <motion.ellipse
+            cx="230"
+            cy="145"
+            rx="140"
+            ry="45"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.2 }}
+            transition={{ duration: 1.6 }}
+            strokeDasharray="4 4"
+          />
+          <motion.ellipse
+            cx="230"
+            cy="145"
+            rx="85"
+            ry="28"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.4 }}
+            transition={{ duration: 1.4, delay: 0.2 }}
+          />
+
+          {/* 2. Seated Observer Centered (Stillness Axis) */}
+          <motion.path
+            d="M 230 55 C 224 55, 220 60, 220 68 C 220 78, 240 78, 240 68 C 240 60, 236 55, 230 55 Z"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ ...inkDrawTransition, delay: 0.3 }}
+          />
+          <motion.path
+            d="M 230 78 L 230 145 M 195 145 C 205 130, 255 130, 265 145 Z"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.9 }}
+            transition={{ ...inkDrawTransition, delay: 0.4 }}
+            style={{ strokeWidth: 1.8 }}
+          />
+
+          {/* 3. Dynamic Stream of Sensation Vectors (Drifting Without Grasping) */}
+          {/* Thought stream 1: Left to right upper wave */}
+          <motion.path
+            d="M 60 70 Q 120 40, 180 65 T 280 60 T 400 45"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.45 }}
+            transition={{ duration: 2.2, delay: 0.5 }}
+            strokeDasharray="3 3"
+          />
+          {/* Thought stream 2: Lower passing wavelet */}
+          <motion.path
+            d="M 50 110 Q 130 90, 210 115 T 370 100 T 430 85"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.35 }}
+            transition={{ duration: 2.2, delay: 0.7 }}
+            strokeDasharray="4 2"
+          />
+
+          {/* 4. Noticing Nodes (Transient thought bubbles labeled [ANICCA]) */}
+          {[
+            { cx: 120, cy: 60, r: 12, label: 'PLANNING [NOTED]' },
+            { cx: 340, cy: 65, r: 14, label: 'MEMORY [DISSOLVED]' },
+            { cx: 140, cy: 115, r: 9, label: 'SOUND' },
+            { cx: 330, cy: 110, r: 11, label: 'FEELING' },
+          ].map((node, i) => (
+            <motion.g
+              key={i}
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: 0.8 + i * 0.2, duration: 0.8 }}
+            >
+              <circle cx={node.cx} cy={node.cy} r={node.r} stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
+              <circle cx={node.cx} cy={node.cy} r={1.5} fill="currentColor" />
+              <text
+                x={node.cx}
+                y={node.cy + node.r + 9}
+                textAnchor="middle"
+                fontSize="6.5"
+                fontFamily="monospace"
+                fill="currentColor"
+                opacity="0.6"
+              >
+                {node.label}
+              </text>
+            </motion.g>
+          ))}
+
+          {/* 5. Living Open Awareness Glow Arc */}
+          <motion.circle
+            cx="230"
+            cy="100"
+            r="75"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeDasharray="1 6"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+            style={{ transformOrigin: '230px 100px', opacity: 0.3 }}
+          />
+        </svg>
+
+        {/* Floating Telemetry Badge */}
+        <div className="absolute bottom-2 left-2.5 flex items-center gap-1.5 px-2 py-0.5 bg-white/90 dark:bg-black/90 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-600 dark:text-zinc-300">
+          <span className="playing-dot w-1.5 h-1.5" />
+          <span>STAGE 02 · OBJECTLESS WITNESS</span>
+        </div>
+
+        <div className="absolute top-2 right-2.5 text-[8px] font-mono text-zinc-400 group-hover:text-black dark:group-hover:text-white transition-colors">
+          OBSERVING STREAM ✦
+        </div>
+      </div>
+
+      {/* Editorial Telemetry Footer */}
+      <div className="pt-2 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[9px] font-mono text-zinc-500">
+        <div className="flex items-center gap-2">
+          <span>COGNITIVE: NON-JUDGMENTAL OPEN MONITORING</span>
+          <span className="text-zinc-300 dark:text-zinc-700">·</span>
+          <span>PHENOMENA: UNCLUTTERED SKY</span>
+        </div>
+        <span className="text-zinc-400">PLATE 02/05</span>
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   STAGE 03: SINGLE-POINTED SAMĀDHI & RADIANT ABSORPTION
+   Style: Architectural Calligraphic Ink Study (Golden Ratio Resonators,
+   Crystalline Central Column, Symmetrical Harmonics, 5.5 Hz Theta)
+   ========================================================================= */
+export function CartoonSamadhiMonk({ className = 'w-full', id = 'ink-stage-03', onInteract }: AnimationProps) {
+  const [replayKey, setReplayKey] = useState(0);
+
+  const handleReInk = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setReplayKey(k => k + 1);
+    onInteract?.('reink');
+  };
+
+  return (
+    <div
+      id={id}
+      className={`relative border border-black/10 dark:border-white/10 bg-white dark:bg-[#0A0A0D] p-3 sm:p-4 space-y-3 transition-colors ${className}`}
+    >
+      {/* Architectural Header Bar */}
+      <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 bg-amber-500" />
+          <span className="font-bold tracking-widest text-black dark:text-white uppercase">
+            FIG. 03 · SAMĀDHI & ABSORPTION
+          </span>
+          <span className="text-zinc-500 hidden sm:inline">| EKAGGATĀ & JHĀNA</span>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <span className="text-[9px] text-zinc-500 hidden md:inline font-mono">[5.5 Hz THETA]</span>
+          <button
+            onClick={handleReInk}
+            className="px-2 py-0.5 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-700 dark:text-zinc-300 flex items-center gap-1 transition-colors cursor-pointer"
+            title="Re-ink SVG animation"
+          >
+            <RotateCw className="w-2.5 h-2.5" />
+            <span>RE-INK</span>
+          </button>
+        </div>
+      </div>
+
+      {/* SVG Calligraphic Ink Canvas */}
+      <div
+        onClick={() => onInteract?.('bowl-432')}
+        className="w-full aspect-[16/9] max-h-[260px] flex items-center justify-center relative overflow-hidden bg-[#FDFDFD] dark:bg-[#070709] border border-black/5 dark:border-white/5 cursor-pointer group"
+      >
+        {/* Subtle Architectural Blueprint Grid Pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
+
+        {/* Technical Coordinate Crosshairs */}
+        <div className="absolute top-2 left-2.5 font-mono text-[8px] text-zinc-400 select-none">
+          [GOLDEN RATIO φ: 1.618 · RADIANT NIMIKKA]
+        </div>
+        <div className="absolute bottom-2 right-2.5 font-mono text-[8px] text-zinc-400 select-none">
+          [SINGLE-POINTED UNWAVERING CONCENTRATION]
+        </div>
+
+        <svg
+          key={replayKey}
+          viewBox="0 0 460 220"
+          className="w-full h-full stroke-black dark:stroke-white fill-none text-black dark:text-white select-none"
+          style={{ strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' }}
+        >
+          {/* 1. Unwavering Vertical Alignment Spine (Sushumna Axis) */}
+          <motion.line
+            x1="230"
+            y1="30"
+            x2="230"
+            y2="190"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.6 }}
+            transition={{ duration: 1.4 }}
+            strokeDasharray="2 4"
+            style={{ strokeWidth: 1.2 }}
+          />
+
+          {/* 2. Concentric Golden Ratio Harmonic Rings (Radiant Aura) */}
+          {[28, 48, 72, 100].map((radius, idx) => (
+            <motion.circle
+              key={idx}
+              cx="230"
+              cy="110"
+              r={radius}
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 0.2 + idx * 0.15 }}
+              transition={{ delay: 0.2 + idx * 0.18, duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+              strokeDasharray={idx % 2 === 0 ? 'none' : '4 3'}
+              style={{ strokeWidth: 1.2 }}
+            />
+          ))}
+
+          {/* 3. Crystalline Geometric Lotus Base & Master Figure */}
+          <motion.path
+            d="M 170 175 C 190 160, 270 160, 290 175 C 265 190, 195 190, 170 175 Z"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ ...inkDrawTransition, delay: 0.5 }}
+            style={{ strokeWidth: 1.8 }}
+          />
+          {/* Torso Silhouette in complete equilibrium */}
+          <motion.path
+            d="M 230 68 C 218 68, 214 74, 214 84 C 214 96, 222 108, 205 130 C 195 145, 185 165, 185 175 L 275 175 C 275 165, 265 145, 255 130 C 238 108, 246 96, 246 84 C 246 74, 242 68, 230 68 Z"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.95 }}
+            transition={{ ...inkDrawTransition, delay: 0.6 }}
+            style={{ strokeWidth: 1.6 }}
+          />
+
+          {/* 4. Radiant Golden Core Particle (The Luminous Mind / Pabhassara Citta) */}
+          <motion.circle
+            cx="230"
+            cy="110"
+            r="4"
+            fill="currentColor"
+            animate={{
+              scale: [1, 1.4, 1],
+              opacity: [0.7, 1, 0.7],
+            }}
+            transition={pulseGlow}
+          />
+
+          {/* Symmetrical Radiating Vector Ray Points */}
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => {
+            const rad = (angle * Math.PI) / 180;
+            const x1 = 230 + Math.cos(rad) * 12;
+            const y1 = 110 + Math.sin(rad) * 12;
+            const x2 = 230 + Math.cos(rad) * 26;
+            const y2 = 110 + Math.sin(rad) * 26;
+            return (
+              <motion.line
+                key={i}
+                x1={x1}
+                y1={y1}
+                x2={x2}
+                y2={y2}
+                stroke="currentColor"
+                strokeWidth="1.2"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1, opacity: 0.75 }}
+                transition={{ delay: 0.9 + i * 0.05, duration: 0.8 }}
+              />
+            );
+          })}
+        </svg>
+
+        {/* Floating Telemetry Badge */}
+        <div className="absolute bottom-2 left-2.5 flex items-center gap-1.5 px-2 py-0.5 bg-white/90 dark:bg-black/90 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-600 dark:text-zinc-300">
+          <span className="playing-dot w-1.5 h-1.5" />
+          <span>STAGE 03 · RADIANT SAMĀDHI</span>
+        </div>
+
+        <div className="absolute top-2 right-2.5 text-[8px] font-mono text-zinc-400 group-hover:text-black dark:group-hover:text-white transition-colors">
+          SINGLE-POINTED FOCUS ✦
+        </div>
+      </div>
+
+      {/* Editorial Telemetry Footer */}
+      <div className="pt-2 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[9px] font-mono text-zinc-500">
+        <div className="flex items-center gap-2">
+          <span>JHĀNIC FACTOR: EKAGGATĀ & PĪTI-SUKHA</span>
+          <span className="text-zinc-300 dark:text-zinc-700">·</span>
+          <span>STABILITY: ABSOLUTE STILLNESS</span>
+        </div>
+        <span className="text-zinc-400">PLATE 03/05</span>
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   STAGE 04: DECONSTRUCTION & DISSOLUTION (BHANGA-ÑĀṆA)
+   Style: Architectural Calligraphic Ink Study (Dissolving Quantum Particle Grid,
+   Vibrational Wave Packets, Anattā Deconstruction, Zero Solid Boundary)
+   ========================================================================= */
+export function CartoonDissolutionMonk({ className = 'w-full', id = 'ink-stage-04', onInteract }: AnimationProps) {
+  const [replayKey, setReplayKey] = useState(0);
+
+  const handleReInk = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setReplayKey(k => k + 1);
+    onInteract?.('reink');
+  };
+
+  return (
+    <div
+      id={id}
+      className={`relative border border-black/10 dark:border-white/10 bg-white dark:bg-[#0A0A0D] p-3 sm:p-4 space-y-3 transition-colors ${className}`}
+    >
+      {/* Architectural Header Bar */}
+      <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 bg-indigo-500" />
+          <span className="font-bold tracking-widest text-black dark:text-white uppercase">
+            FIG. 04 · DISSOLUTION & NON-DUALITY
+          </span>
+          <span className="text-zinc-500 hidden sm:inline">| BHANGA-ÑĀṆA & ANATTĀ</span>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <span className="text-[9px] text-zinc-500 hidden md:inline font-mono">[40.0 Hz GAMMA]</span>
+          <button
+            onClick={handleReInk}
+            className="px-2 py-0.5 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-700 dark:text-zinc-300 flex items-center gap-1 transition-colors cursor-pointer"
+            title="Re-ink SVG animation"
+          >
+            <RotateCw className="w-2.5 h-2.5" />
+            <span>RE-INK</span>
+          </button>
+        </div>
+      </div>
+
+      {/* SVG Calligraphic Ink Canvas */}
+      <div
+        onClick={() => onInteract?.('chime-high')}
+        className="w-full aspect-[16/9] max-h-[260px] flex items-center justify-center relative overflow-hidden bg-[#FDFDFD] dark:bg-[#070709] border border-black/5 dark:border-white/5 cursor-pointer group"
+      >
+        {/* Subtle Architectural Blueprint Grid Pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
+
+        {/* Technical Coordinate Crosshairs */}
+        <div className="absolute top-2 left-2.5 font-mono text-[8px] text-zinc-400 select-none">
+          [QUANTUM MATRIX DECONSTRUCTION · ZERO SOLIDITY]
+        </div>
+        <div className="absolute bottom-2 right-2.5 font-mono text-[8px] text-zinc-400 select-none">
+          [RUPA / NAMA → RAPID PARTICULATE DISSOLUTION]
+        </div>
+
+        <svg
+          key={replayKey}
+          viewBox="0 0 460 220"
+          className="w-full h-full stroke-black dark:stroke-white fill-none text-black dark:text-white select-none"
+          style={{ strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' }}
+        >
+          {/* 1. Ghosted Silhouette Deconstructed Into Dashed Wave Packets */}
+          <motion.path
+            d="M 230 60 C 220 60, 214 68, 214 78 C 214 92, 202 118, 190 142 C 180 162, 172 178, 170 185 L 290 185 C 288 178, 280 162, 270 142 C 258 118, 246 92, 246 78 C 246 68, 240 60, 230 60 Z"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.3 }}
+            transition={{ ...inkDrawTransition, delay: 0.2 }}
+            strokeDasharray="4 6"
+            style={{ strokeWidth: 1.2 }}
+          />
+
+          {/* 2. Fluid Wavelets of Impermanence (Rippling Across The Field) */}
+          {[40, 75, 110, 145, 180].map((y, idx) => (
+            <motion.path
+              key={idx}
+              d={`M 60 ${y} Q 130 ${y - 12}, 230 ${y} T 400 ${y}`}
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 0.35 + idx * 0.08 }}
+              transition={{ duration: 1.8, delay: 0.3 + idx * 0.15 }}
+              strokeDasharray="3 4"
+            />
+          ))}
+
+          {/* 3. Dispersed Particulate Field (Kalāpas / Energetic Quantum Dots) */}
+          {Array.from({ length: 32 }).map((_, i) => {
+            const angle = (i / 32) * Math.PI * 2;
+            const dist = 30 + (i % 5) * 22;
+            const cx = 230 + Math.cos(angle) * dist * 1.4;
+            const cy = 110 + Math.sin(angle) * dist * 0.7;
+
+            return (
+              <motion.circle
+                key={i}
+                cx={cx}
+                cy={cy}
+                r={i % 3 === 0 ? 2 : 1.2}
+                fill="currentColor"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{
+                  scale: [1, 1.3, 1],
+                  opacity: [0.3, 0.9, 0.3],
+                }}
+                transition={{
+                  duration: 2.4 + (i % 4) * 0.5,
+                  repeat: Infinity,
+                  delay: (i * 0.07) % 2,
+                }}
+              />
+            );
+          })}
+
+          {/* 4. Central Dissolution Matrix Ring */}
+          <motion.circle
+            cx="230"
+            cy="110"
+            r="80"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeDasharray="2 8"
+            animate={{ rotate: -360 }}
+            transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
+            style={{ transformOrigin: '230px 110px', opacity: 0.4 }}
+          />
+        </svg>
+
+        {/* Floating Telemetry Badge */}
+        <div className="absolute bottom-2 left-2.5 flex items-center gap-1.5 px-2 py-0.5 bg-white/90 dark:bg-black/90 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-600 dark:text-zinc-300">
+          <span className="playing-dot w-1.5 h-1.5" />
+          <span>STAGE 04 · ANICCA & BHANGA</span>
+        </div>
+
+        <div className="absolute top-2 right-2.5 text-[8px] font-mono text-zinc-400 group-hover:text-black dark:group-hover:text-white transition-colors">
+          PARTICULATE DISSOLUTION ✦
+        </div>
+      </div>
+
+      {/* Editorial Telemetry Footer */}
+      <div className="pt-2 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[9px] font-mono text-zinc-500">
+        <div className="flex items-center gap-2">
+          <span>INSIGHT: SENSATION WITHOUT SUBSTRATE</span>
+          <span className="text-zinc-300 dark:text-zinc-700">·</span>
+          <span>PHENOMENA: CONTINUOUS ARISAL & FLUX</span>
+        </div>
+        <span className="text-zinc-400">PLATE 04/05</span>
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   STAGE 05: GREAT AWAKENING & INTEGRATED EVERYDAY MIND
+   Style: Architectural Calligraphic Ink Study (Ten Bulls Step 10: Entering the
+   Marketplace With Open Hands, Radiant Mettā Field, Full Complete Ensō)
+   ========================================================================= */
+export function CartoonAwakeningMonk({ className = 'w-full', id = 'ink-stage-05', onInteract }: AnimationProps) {
+  const [replayKey, setReplayKey] = useState(0);
+
+  const handleReInk = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setReplayKey(k => k + 1);
+    onInteract?.('reink');
+  };
+
+  return (
+    <div
+      id={id}
+      className={`relative border border-black/10 dark:border-white/10 bg-white dark:bg-[#0A0A0D] p-3 sm:p-4 space-y-3 transition-colors ${className}`}
+    >
+      {/* Architectural Header Bar */}
+      <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 bg-emerald-500" />
+          <span className="font-bold tracking-widest text-black dark:text-white uppercase">
+            FIG. 05 · GREAT AWAKENING & INTEGRATION
+          </span>
+          <span className="text-zinc-500 hidden sm:inline">| TEN BULLS · EVERYDAY MIND</span>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <span className="text-[9px] text-zinc-500 hidden md:inline font-mono">[UNOBSTRUCTED COMPASSION]</span>
+          <button
+            onClick={handleReInk}
+            className="px-2 py-0.5 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-700 dark:text-zinc-300 flex items-center gap-1 transition-colors cursor-pointer"
+            title="Re-ink SVG animation"
+          >
+            <RotateCw className="w-2.5 h-2.5" />
+            <span>RE-INK</span>
+          </button>
+        </div>
+      </div>
+
+      {/* SVG Calligraphic Ink Canvas */}
+      <div
+        onClick={() => onInteract?.('gong')}
+        className="w-full aspect-[16/9] max-h-[260px] flex items-center justify-center relative overflow-hidden bg-[#FDFDFD] dark:bg-[#070709] border border-black/5 dark:border-white/5 cursor-pointer group"
+      >
+        {/* Subtle Architectural Blueprint Grid Pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
+
+        {/* Technical Coordinate Crosshairs */}
+        <div className="absolute top-2 left-2.5 font-mono text-[8px] text-zinc-400 select-none">
+          [ORDINARY MIND IS THE WAY · SANKHĀR’UPEKKHĀ]
+        </div>
+        <div className="absolute bottom-2 right-2.5 font-mono text-[8px] text-zinc-400 select-none">
+          [ENTER THE MARKETPLACE WITH HELPING HANDS]
+        </div>
+
+        <svg
+          key={replayKey}
+          viewBox="0 0 460 220"
+          className="w-full h-full stroke-black dark:stroke-white fill-none text-black dark:text-white select-none"
+          style={{ strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' }}
+        >
+          {/* 1. Ground Path of Ordinary World */}
+          <motion.path
+            d="M 40 185 L 420 185"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.3 }}
+            transition={{ duration: 1.2 }}
+            strokeDasharray="4 4"
+          />
+
+          {/* 2. The Great Complete Master Ensō of Liberation */}
+          <motion.path
+            d="M 280 40 C 370 35, 425 100, 415 155 C 405 200, 330 215, 250 200 C 170 185, 140 120, 165 70 C 185 30, 240 38, 285 40"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.85 }}
+            transition={{ duration: 2.4, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            style={{ strokeWidth: 2.2 }}
+          />
+
+          {/* 3. The Walking Master Figure (Entering Marketplace With Helping Hands) */}
+          {/* Robe and Stride Lines */}
+          <motion.path
+            d="M 245 185 C 242 160, 235 130, 228 105 C 224 88, 226 76, 218 64 C 212 56, 202 54, 196 60 C 190 66, 192 78, 198 88 C 190 105, 178 135, 172 160 C 168 175, 162 185, 160 185"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ ...inkDrawTransition, delay: 0.5 }}
+            style={{ strokeWidth: 1.8 }}
+          />
+          {/* Open Joyful Head Silhouette */}
+          <motion.path
+            d="M 202 56 C 196 48, 188 50, 184 58 C 180 66, 184 74, 190 78"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.9 }}
+            transition={{ ...inkDrawTransition, delay: 0.7 }}
+          />
+          {/* Open Welcoming Outstretched Arm Carrying Wine Gourd / Staff of Compassion */}
+          <motion.path
+            d="M 224 95 Q 260 110, 275 125"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.85 }}
+            transition={{ ...inkDrawTransition, delay: 0.8 }}
+            style={{ strokeWidth: 1.6 }}
+          />
+          <motion.path
+            d="M 275 125 C 285 132, 290 145, 282 152 C 275 158, 268 145, 275 125 Z"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.7 }}
+            transition={{ ...inkDrawTransition, delay: 0.9 }}
+          />
+
+          {/* 4. Infinite Radiant Mettā Compassion Waves */}
+          {[
+            { cx: 230, cy: 110, r: 40 },
+            { cx: 230, cy: 110, r: 75 },
+            { cx: 230, cy: 110, r: 110 },
+          ].map((c, i) => (
+            <motion.circle
+              key={i}
+              cx={c.cx}
+              cy={c.cy}
+              r={c.r}
+              stroke="currentColor"
+              strokeWidth="1"
+              strokeDasharray="3 5"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{
+                scale: [1, 1.08, 1],
+                opacity: [0.2, 0.45, 0.2],
+              }}
+              transition={{ duration: 4, repeat: Infinity, delay: i * 0.8 }}
+            />
+          ))}
+
+          {/* 5. Heart Essence / Wisdom Dot */}
+          <motion.circle
+            cx="210"
+            cy="95"
+            r="3.5"
+            fill="currentColor"
+            animate={{ scale: [1, 1.3, 1], opacity: [0.8, 1, 0.8] }}
+            transition={pulseGlow}
+          />
+        </svg>
+
+        {/* Floating Telemetry Badge */}
+        <div className="absolute bottom-2 left-2.5 flex items-center gap-1.5 px-2 py-0.5 bg-white/90 dark:bg-black/90 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-600 dark:text-zinc-300">
+          <span className="playing-dot w-1.5 h-1.5" />
+          <span>STAGE 05 · EVERYDAY MIND LIBERATION</span>
+        </div>
+
+        <div className="absolute top-2 right-2.5 text-[8px] font-mono text-zinc-400 group-hover:text-black dark:group-hover:text-white transition-colors">
+          COMPASSIONATE RETURN ✦
+        </div>
+      </div>
+
+      {/* Editorial Telemetry Footer */}
+      <div className="pt-2 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[9px] font-mono text-zinc-500">
+        <div className="flex items-center gap-2">
+          <span>CANON: TEN BULLS VERSE 10 (ENTER MARKETPLACE)</span>
+          <span className="text-zinc-300 dark:text-zinc-700">·</span>
+          <span>ORIENTATION: UNBOUNDED METTĀ</span>
+        </div>
+        <span className="text-zinc-400">PLATE 05/05</span>
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   COMPATIBILITY ALIASES FOR BLUEPRINT MODE & ZEN/THERAVADA SECTIONS
+   ========================================================================= */
+export const ZenSettlingAnimation = CartoonSettlingMonk;
+export const ZenObservingAnimation = CartoonObservingMonk;
+export const ZenBeingAnimation = CartoonSamadhiMonk;
+export const TheravadaConcentrationAnimation = CartoonSamadhiMonk;
+export const TheravadaDeconstructionAnimation = CartoonDissolutionMonk;
+export const TheravadaInsightAnimation = CartoonAwakeningMonk;
+
+/* =========================================================================
+   INTERACTIVE ARCHITECTURAL STORYBOARD STUDIO
+   The centerpiece interactive laboratory guiding users through the 5 milestones.
+   ========================================================================= */
+interface InteractiveCartoonStudioProps {
+  currentStage?: number;
+  tradition?: 'zen' | 'theravada';
+  onPlayChime?: (type: string) => void;
+  className?: string;
+}
+
+export function InteractiveCartoonStudio({
+  currentStage = 1,
+  tradition = 'zen',
+  onPlayChime,
+  className = '',
+}: InteractiveCartoonStudioProps) {
+  const [selectedPose, setSelectedPose] = useState<number>(currentStage);
+  const [message, setMessage] = useState<string>('Foundation established. Breathe in naturally; follow the gentle rise of the belly.');
+
+  const handleStageSelect = (stage: number) => {
+    setSelectedPose(stage);
+    if (stage === 1) {
+      setMessage('Stage 01: Foundational Breath Settling. The restless monkey mind quiets into diaphragmatic stillness.');
+      onPlayChime?.('bowl-432');
+    } else if (stage === 2) {
+      setMessage('Stage 02: Objectless Witnessing. Sensations and thoughts rise and dissipate like ink in clear water.');
+      onPlayChime?.('kyeezee');
+    } else if (stage === 3) {
+      setMessage('Stage 03: Single-Pointed Samādhi. Unwavering posture and radiant inner absorption in the golden ratio.');
+      onPlayChime?.('bowl-432');
+    } else if (stage === 4) {
+      setMessage('Stage 04: Particulate Dissolution. Solid form deconstructs into impermanent quantum wavelets (Anicca).');
+      onPlayChime?.('chime-high');
+    } else {
+      setMessage('Stage 05: Great Awakening & Everyday Mind. Returning to the world with open hands and boundless compassion.');
+      onPlayChime?.('gong');
+    }
+  };
+
+  return (
+    <div className={`p-4 sm:p-5 bg-white dark:bg-[#070709] border border-black/10 dark:border-white/10 space-y-4 ${className}`}>
+      {/* Header with Architectural Plate Index & Milestone Stepper */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-black/10 dark:border-white/10">
+        <div className="flex items-center gap-2.5">
+          <div className="w-7 h-7 bg-black text-white dark:bg-white dark:text-black font-mono font-bold text-xs flex items-center justify-center">
+            0{selectedPose}
+          </div>
+          <div>
+            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-black dark:text-white flex items-center gap-2">
+              <span>CALLIGRAPHIC INK STORYBOARD STUDIO</span>
+              <span className="text-[9px] font-normal px-1.5 py-0.5 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400">
+                5 MILESTONES
+              </span>
+            </h4>
+            <p className="text-[10px] text-zinc-500 font-mono mt-0.5">
+              Continuous vector linework chronicling internal cognitive transformation
+            </p>
+          </div>
+        </div>
+
+        {/* 5 Milestone Stepper Buttons */}
+        <div className="flex items-center gap-1 font-mono text-[10px]">
+          {[1, 2, 3, 4, 5].map(st => (
+            <button
+              key={st}
+              onClick={() => handleStageSelect(st)}
+              className={`px-2.5 py-1.5 flex items-center gap-1 border transition-all cursor-pointer ${
+                selectedPose === st
+                  ? 'bg-black text-white dark:bg-white dark:text-black font-bold border-black dark:border-white shadow-xs'
+                  : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-black/10 dark:border-white/10 hover:border-black/30'
+              }`}
+            >
+              <span>STAGE</span>
+              <span>0{st}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Main Architectural Ink Storyboard Canvas */}
+      <div className="relative">
+        {selectedPose === 1 && <CartoonSettlingMonk onInteract={() => onPlayChime?.('pop-thought')} />}
+        {selectedPose === 2 && <CartoonObservingMonk onInteract={() => onPlayChime?.('kyeezee')} />}
+        {selectedPose === 3 && <CartoonSamadhiMonk onInteract={() => onPlayChime?.('bowl-432')} />}
+        {selectedPose === 4 && <CartoonDissolutionMonk onInteract={() => onPlayChime?.('chime-high')} />}
+        {selectedPose === 5 && <CartoonAwakeningMonk onInteract={() => onPlayChime?.('gong')} />}
+      </div>
+
+      {/* Telemetry Footnote & Step Audio Controls */}
+      <div className="p-3 bg-zinc-50 dark:bg-[#0A0A0D] border border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-xs">
+        <div className="flex items-center gap-2 text-zinc-700 dark:text-zinc-300">
+          <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+          <span className="text-[11px] leading-relaxed">{message}</span>
+        </div>
+        <div className="flex items-center gap-2 shrink-0 text-[10px]">
+          <button
+            onClick={() => onPlayChime?.('bowl-432')}
+            className="px-2.5 py-1 bg-white dark:bg-zinc-900 border border-black/10 dark:border-white/10 hover:border-black dark:hover:border-white flex items-center gap-1.5 uppercase transition-colors cursor-pointer text-zinc-800 dark:text-zinc-200"
+          >
+            <Bell className="w-3 h-3 text-amber-500" />
+            <span>CHIME</span>
+          </button>
+          <button
+            onClick={() => handleStageSelect(selectedPose >= 5 ? 1 : selectedPose + 1)}
+            className="px-3 py-1 bg-black text-white dark:bg-white dark:text-black font-semibold uppercase hover:opacity-90 transition-opacity cursor-pointer"
+          >
+            NEXT STAGE →
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const ProgressionAnimations = {
+  CartoonSettlingMonk,
+  CartoonObservingMonk,
+  CartoonSamadhiMonk,
+  CartoonDissolutionMonk,
+  CartoonAwakeningMonk,
+  ZenSettlingAnimation,
+  ZenObservingAnimation,
+  ZenBeingAnimation,
+  TheravadaConcentrationAnimation,
+  TheravadaDeconstructionAnimation,
+  TheravadaInsightAnimation,
+  InteractiveCartoonStudio,
+};
+
+export default ProgressionAnimations;
