@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { useTheme } from '@/lib/theme/ThemeContext';
+import { usePwaInstall } from '@/hooks/usePwaInstall';
 import { InteractiveHeroCanvas } from './InteractiveHeroCanvas';
 import { HistoryTimeline } from './HistoryTimeline';
 import { playHarmonicPulse, playSolfeggioTone, playModeAudition } from './audioPulse';
@@ -38,6 +39,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
   const { toggleLanguage, isBurmese, t } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
   const reduceMotion = usePrefersReducedMotion();
+  const { canInstall, promptInstall } = usePwaInstall();
   const [currentTimeStr, setCurrentTimeStr] = useState<string>('');
   const [pulseActive, setPulseActive] = useState<boolean>(false);
   const [activeAuditionMode, setActiveAuditionMode] = useState<string | null>(null);
@@ -124,8 +126,8 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
       {/* ========================================================================= */}
       {/* SECTION A: THE HEADER & GLOBAL INDEX                                       */}
       {/* ========================================================================= */}
-      <header className="sticky top-0 z-50 w-full border-b border-black/10 dark:border-white/10 bg-[#F9F9F8]/95 dark:bg-[#070709]/95 backdrop-blur-md transition-colors duration-200">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 min-h-14 py-2 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-50 w-full border-b border-black/10 dark:border-white/10 bg-[#F9F9F8]/95 dark:bg-[#070709]/95 backdrop-blur-md transition-colors duration-200 pt-[env(safe-area-inset-top)]">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 min-h-14 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })}
@@ -234,6 +236,19 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             </motion.div>
           )}
         </AnimatePresence>
+        {canInstall && (
+          <div className="border-t border-black/10 dark:border-white/10">
+            <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-1.5 flex items-center">
+              <button
+                type="button"
+                onClick={() => { void promptInstall(); }}
+                className="tap-target text-sm text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+              >
+                {t.chrome.installAura}
+              </button>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* ========================================================================= */}

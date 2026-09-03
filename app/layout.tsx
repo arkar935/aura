@@ -1,8 +1,9 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/lib/theme/ThemeContext';
 import { LanguageProvider } from '@/lib/i18n/LanguageContext';
 import { MotionProvider } from '@/components/MotionProvider';
+import { PwaRegister } from '@/components/PwaRegister';
 import { fontSans, fontDisplay, fontMono, fontBurmese } from '@/lib/fonts';
 
 const siteUrl = process.env.APP_URL
@@ -14,6 +15,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Aura — Generative Sound & Meditation',
   description: 'Soundscapes and quiet practice in the browser — binaural beats, drones, and guided sessions.',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'Aura',
+  },
+  icons: {
+    icon: [
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   openGraph: {
     title: 'Aura — Generative Sound & Meditation',
     description: 'Soundscapes and quiet practice in the browser — binaural beats, drones, and guided sessions.',
@@ -24,6 +37,16 @@ export const metadata: Metadata = {
     title: 'Aura — Generative Sound & Meditation',
     description: 'Soundscapes and quiet practice in the browser — binaural beats, drones, and guided sessions.',
   },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F9F9F8' },
+    { media: '(prefers-color-scheme: dark)', color: '#070709' },
+  ],
 };
 
 const LANG_BOOTSTRAP = `(function(){try{var l=localStorage.getItem('aura_language_pref');if(l==='my'||l==='en'){document.documentElement.lang=l;if(l==='my')document.documentElement.classList.add('font-burmese')} }catch(e){}})();`;
@@ -43,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ThemeProvider>
             <LanguageProvider>
               {children}
+              <PwaRegister />
             </LanguageProvider>
           </ThemeProvider>
         </MotionProvider>

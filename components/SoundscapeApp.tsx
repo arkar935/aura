@@ -50,7 +50,9 @@ import {
   Menu,
   X,
   Layers,
+  Plus,
 } from 'lucide-react';
+import { usePwaInstall } from '@/hooks/usePwaInstall';
 
 interface SoundscapeAppProps {
   onBackToLanding?: () => void;
@@ -60,6 +62,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
   const { t, language, toggleLanguage, isBurmese } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
   const reduceMotion = usePrefersReducedMotion();
+  const { canInstall, showIosHint, promptInstall, dismissIos } = usePwaInstall();
 
   // Dynamic Weather Texture state
   const [weatherTexture, setWeatherTexture] = useState<WeatherTextureType>('rain');
@@ -212,12 +215,12 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
 
       {/* Top Header Bar: wordmark + More. Play / Mode / Mixer live in the stage or mobile dock. */}
       <header
-        className={`relative z-20 w-full border-b border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#070709]/95 backdrop-blur-md transition-opacity ${
+        className={`relative z-20 w-full border-b border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#070709]/95 backdrop-blur-md transition-opacity pt-[env(safe-area-inset-top)] ${
           state.isPlaying ? 'opacity-40 hover:opacity-100 focus-within:opacity-100' : 'opacity-100'
         }`}
         style={{ transitionDuration: reduceMotion ? '0ms' : '200ms' }}
       >
-        <div className="w-full px-3 sm:px-6 lg:px-8 min-h-14 py-2 flex items-center justify-between gap-2">
+        <div className="w-full px-3 sm:px-6 lg:px-8 min-h-14 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             {onBackToLanding && (
               <button
@@ -273,83 +276,117 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
               className="overflow-hidden border-t border-black/10 dark:border-white/10 bg-white dark:bg-[#070709]"
               aria-label={t.chrome.moreMenu}
             >
-              <div className="px-3 sm:px-6 py-3 grid grid-cols-2 gap-2">
-                <button
-                  onClick={() => { setMobileMenuOpen(false); meditationPacer.openSession(); }}
-                  className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
-                >
-                  <Compass className="w-4 h-4" /> {t.chrome.meditation}
-                </button>
-                <button
-                  onClick={() => { setMobileMenuOpen(false); setIsMixerOpen(true); }}
-                  className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
-                >
-                  <Sliders className="w-4 h-4" /> {t.chrome.mixer}
-                </button>
-                <button
-                  onClick={() => { setMobileMenuOpen(false); setIsAnalyticsOpen(true); }}
-                  className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
-                >
-                  <BarChart3 className="w-4 h-4" /> {t.chrome.analytics}
-                </button>
-                <button
-                  onClick={() => { setMobileMenuOpen(false); focusInterval.setIsConfigModalOpen(true); }}
-                  className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
-                >
-                  <Repeat className="w-4 h-4" /> {intervalLabel}
-                </button>
-                <button
-                  onClick={toggleWeatherTexture}
-                  className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
-                >
-                  {weatherTexture === 'thunder' ? <CloudLightning className="w-4 h-4" /> : weatherTexture === 'rain' ? <CloudRain className="w-4 h-4" /> : <Cloud className="w-4 h-4" />}
-                  {t.chrome.weather}
-                </button>
-                <button
-                  onClick={toggleBreathingGuide}
-                  className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
-                >
-                  <Heart className="w-4 h-4" /> {t.chrome.breath}
-                </button>
-                <button
-                  onClick={cycleVisualizer}
-                  className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
-                >
-                  {is3DTreeActive ? <TreeDeciduous className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  {t.chrome.visualizer}
-                </button>
-                <button
-                  onClick={() => setIsEnergyGraphVisible(prev => !prev)}
-                  className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
-                >
-                  <Activity className="w-4 h-4" /> {t.chrome.energy}
-                </button>
-                <button
-                  onClick={toggleLanguage}
-                  className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
-                >
-                  <Languages className="w-4 h-4" /> {language === 'en' ? 'MY' : 'EN'}
-                </button>
-                <button
-                  onClick={toggleTheme}
-                  className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
-                >
-                  {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                  {isDark ? t.chrome.day : t.chrome.night}
-                </button>
-                <button
-                  onClick={() => { setMobileMenuOpen(false); setIsShortcutsOpen(true); }}
-                  className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
-                >
-                  <Command className="w-4 h-4" /> {t.common.shortcuts}
-                </button>
-                <button
-                  onClick={toggleFullscreen}
-                  className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
-                >
-                  {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-                  {t.common.fullscreen}
-                </button>
+              <div className="px-3 sm:px-6 py-3 space-y-4 max-h-[min(70vh,32rem)] overflow-y-auto">
+                <div>
+                  <p className="text-[11px] font-medium tracking-wide text-zinc-500 px-0.5 mb-1.5">{t.chrome.groupSit}</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      onClick={() => { setMobileMenuOpen(false); meditationPacer.openSession(); }}
+                      className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
+                    >
+                      <Compass className="w-4 h-4" /> {t.chrome.meditation}
+                    </button>
+                    <button
+                      onClick={toggleBreathingGuide}
+                      className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
+                    >
+                      <Heart className="w-4 h-4" /> {t.chrome.breath}
+                    </button>
+                    <button
+                      onClick={() => { setMobileMenuOpen(false); focusInterval.setIsConfigModalOpen(true); }}
+                      className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
+                    >
+                      <Repeat className="w-4 h-4" /> {intervalLabel}
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-[11px] font-medium tracking-wide text-zinc-500 px-0.5 mb-1.5">{t.chrome.groupLook}</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      onClick={cycleVisualizer}
+                      className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
+                    >
+                      {is3DTreeActive ? <TreeDeciduous className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      {t.chrome.visualizer}
+                    </button>
+                    <button
+                      onClick={toggleWeatherTexture}
+                      className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
+                    >
+                      {weatherTexture === 'thunder' ? <CloudLightning className="w-4 h-4" /> : weatherTexture === 'rain' ? <CloudRain className="w-4 h-4" /> : <Cloud className="w-4 h-4" />}
+                      {t.chrome.weather}
+                    </button>
+                    <button
+                      onClick={() => setIsEnergyGraphVisible(prev => !prev)}
+                      className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
+                    >
+                      <Activity className="w-4 h-4" /> {t.chrome.energy}
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-[11px] font-medium tracking-wide text-zinc-500 px-0.5 mb-1.5">{t.chrome.groupSession}</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      onClick={() => { setMobileMenuOpen(false); setIsAnalyticsOpen(true); }}
+                      className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
+                    >
+                      <BarChart3 className="w-4 h-4" /> {t.chrome.analytics}
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-[11px] font-medium tracking-wide text-zinc-500 px-0.5 mb-1.5">{t.chrome.groupDevice}</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      onClick={toggleLanguage}
+                      className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
+                    >
+                      <Languages className="w-4 h-4" /> {language === 'en' ? 'MY' : 'EN'}
+                    </button>
+                    <button
+                      onClick={toggleTheme}
+                      className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
+                    >
+                      {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                      {isDark ? t.chrome.day : t.chrome.night}
+                    </button>
+                    <button
+                      onClick={() => { setMobileMenuOpen(false); setIsShortcutsOpen(true); }}
+                      className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
+                    >
+                      <Command className="w-4 h-4" /> {t.common.shortcuts}
+                    </button>
+                    <button
+                      onClick={toggleFullscreen}
+                      className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
+                    >
+                      {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+                      {t.common.fullscreen}
+                    </button>
+                    {canInstall && (
+                      <button
+                        onClick={() => { void promptInstall(); }}
+                        className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2 col-span-2"
+                      >
+                        <Plus className="w-4 h-4" /> {t.chrome.installAura}
+                      </button>
+                    )}
+                  </div>
+                  {showIosHint && (
+                    <div className="mt-2 flex items-center gap-2 text-xs text-zinc-500 px-0.5">
+                      <p className="flex-1 leading-relaxed">{t.chrome.installIosHint}</p>
+                      <button
+                        type="button"
+                        onClick={dismissIos}
+                        className="tap-target px-2 shrink-0 text-zinc-600 dark:text-zinc-400"
+                      >
+                        {t.chrome.installDismiss}
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
             </motion.nav>
           )}
