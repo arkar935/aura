@@ -60,13 +60,12 @@ export function CartoonSettlingMonk({ className = 'w-full', id = 'ink-stage-01',
       <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 bg-black dark:bg-white" />
-          <span className="font-bold tracking-widest text-black dark:text-white uppercase">
-            FIG. 01 · SETTLING FOUNDATION
+          <span className="font-medium tracking-widest text-zinc-500 dark:text-zinc-400 uppercase">
+            Fig. 01 · Settling
           </span>
           <span className="text-zinc-500 hidden sm:inline">| ĀNĀPĀNA & SHIKANTAZA</span>
         </div>
         <div className="flex items-center gap-2.5">
-          <span className="text-[9px] text-zinc-500 hidden md:inline font-mono">[8.5 Hz ALPHA]</span>
           <button
             onClick={handleReInk}
             className="px-2 py-0.5 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-700 dark:text-zinc-300 flex items-center gap-1 transition-colors cursor-pointer"
@@ -259,8 +258,8 @@ export function CartoonObservingMonk({ className = 'w-full', id = 'ink-stage-02'
       <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 bg-sky-600 dark:bg-sky-400" />
-          <span className="font-bold tracking-widest text-black dark:text-white uppercase">
-            FIG. 02 · OBJECTLESS OBSERVATION
+          <span className="font-medium tracking-widest text-zinc-500 dark:text-zinc-400 uppercase">
+            Fig. 02 · Observing
           </span>
           <span className="text-zinc-500 hidden sm:inline">| HISHIRYŌ & NOTICING</span>
         </div>
@@ -443,13 +442,12 @@ export function CartoonSamadhiMonk({ className = 'w-full', id = 'ink-stage-03', 
       <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 bg-amber-500" />
-          <span className="font-bold tracking-widest text-black dark:text-white uppercase">
-            FIG. 03 · SAMĀDHI & ABSORPTION
+          <span className="font-medium tracking-widest text-zinc-500 dark:text-zinc-400 uppercase">
+            Fig. 03 · Absorption
           </span>
           <span className="text-zinc-500 hidden sm:inline">| EKAGGATĀ & JHĀNA</span>
         </div>
         <div className="flex items-center gap-2.5">
-          <span className="text-[9px] text-zinc-500 hidden md:inline font-mono">[5.5 Hz THETA]</span>
           <button
             onClick={handleReInk}
             className="px-2 py-0.5 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-700 dark:text-zinc-300 flex items-center gap-1 transition-colors cursor-pointer"
@@ -612,13 +610,12 @@ export function CartoonDissolutionMonk({ className = 'w-full', id = 'ink-stage-0
       <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 bg-indigo-500" />
-          <span className="font-bold tracking-widest text-black dark:text-white uppercase">
-            FIG. 04 · DISSOLUTION & NON-DUALITY
+          <span className="font-medium tracking-widest text-zinc-500 dark:text-zinc-400 uppercase">
+            Fig. 04 · Dissolution
           </span>
           <span className="text-zinc-500 hidden sm:inline">| BHANGA-ÑĀṆA & ANATTĀ</span>
         </div>
         <div className="flex items-center gap-2.5">
-          <span className="text-[9px] text-zinc-500 hidden md:inline font-mono">[40.0 Hz GAMMA]</span>
           <button
             onClick={handleReInk}
             className="px-2 py-0.5 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-700 dark:text-zinc-300 flex items-center gap-1 transition-colors cursor-pointer"
@@ -763,8 +760,8 @@ export function CartoonAwakeningMonk({ className = 'w-full', id = 'ink-stage-05'
       <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 bg-emerald-500" />
-          <span className="font-bold tracking-widest text-black dark:text-white uppercase">
-            FIG. 05 · GREAT AWAKENING & INTEGRATION
+          <span className="font-medium tracking-widest text-zinc-500 dark:text-zinc-400 uppercase">
+            Fig. 05 · Integration
           </span>
           <span className="text-zinc-500 hidden sm:inline">| TEN BULLS · EVERYDAY MIND</span>
         </div>
@@ -910,6 +907,201 @@ export function CartoonAwakeningMonk({ className = 'w-full', id = 'ink-stage-05'
   );
 }
 
+
+/* =========================================================================
+   MODULE FIGURES: body (posture/scan), metta (radiating), sound (hearing)
+   Quiet plates — same ink language, not a rewrite of the five stages.
+   ========================================================================= */
+function ModuleFigureFrame({
+  id,
+  label,
+  hint,
+  className = 'w-full',
+  children,
+}: {
+  id: string;
+  label: string;
+  hint: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const [replayKey, setReplayKey] = useState(0);
+  return (
+    <div
+      id={id}
+      className={`relative border border-black/10 dark:border-white/10 bg-white dark:bg-[#0A0A0D] p-3 sm:p-4 space-y-3 transition-colors ${className}`}
+    >
+      <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
+        <div className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 bg-zinc-400 dark:bg-zinc-500" />
+          <span className="font-medium tracking-widest text-zinc-500 dark:text-zinc-400 uppercase">
+            {label}
+          </span>
+          <span className="text-zinc-500 hidden sm:inline">{hint}</span>
+        </div>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            setReplayKey(k => k + 1);
+          }}
+          className="px-2 py-0.5 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-700 dark:text-zinc-300 flex items-center gap-1 transition-colors cursor-pointer"
+          title="Re-ink"
+        >
+          <RotateCw className="w-2.5 h-2.5" />
+          <span>RE-INK</span>
+        </button>
+      </div>
+      <div className="w-full aspect-[16/9] max-h-[220px] flex items-center justify-center relative overflow-hidden bg-[#FDFDFD] dark:bg-[#070709] border border-black/5 dark:border-white/5">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
+        <svg
+          key={replayKey}
+          viewBox="0 0 460 220"
+          className="w-full h-full stroke-black dark:stroke-white fill-none text-black dark:text-white select-none"
+          style={{ strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round' }}
+        >
+          {children}
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+export function CartoonBodyScan({ className = 'w-full', id = 'ink-module-body' }: AnimationProps) {
+  return (
+    <ModuleFigureFrame id={id} className={className} label="Fig. · Body" hint="| Seat · Scan · Field">
+      <motion.path
+        d="M 40 190 L 420 190"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.22 }}
+        transition={{ duration: 1.1, ease: 'easeOut' }}
+        strokeDasharray="4 4"
+      />
+      <motion.path
+        d="M 175 190 C 195 182, 265 182, 285 190"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.75 }}
+        transition={{ ...inkDrawTransition, delay: 0.15 }}
+        style={{ strokeWidth: 2 }}
+      />
+      <motion.path
+        d="M 278 188 C 270 158, 262 132, 252 108 C 246 90, 248 78, 236 68 C 226 60, 214 62, 208 74 C 200 92, 188 122, 178 150 C 170 170, 168 184, 172 190 Z"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.95 }}
+        transition={{ ...inkDrawTransition, delay: 0.3 }}
+        style={{ strokeWidth: 1.7 }}
+      />
+      <motion.circle
+        cx="224"
+        cy="58"
+        r="14"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.85 }}
+        transition={{ ...inkDrawTransition, delay: 0.5 }}
+      />
+      <motion.path
+        d="M 210 128 C 220 122, 236 122, 246 128"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.7 }}
+        transition={{ ...inkDrawTransition, delay: 0.6 }}
+      />
+      {[58, 90, 120, 150].map((y, i) => (
+        <motion.circle
+          key={y}
+          cx="224"
+          cy={y}
+          r={6 + i * 2}
+          initial={{ opacity: 0, scale: 0.6 }}
+          animate={{ opacity: [0.15, 0.45, 0.15], scale: [0.9, 1.05, 0.9] }}
+          transition={{ duration: 3.2, delay: 0.8 + i * 0.25, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }}
+        />
+      ))}
+    </ModuleFigureFrame>
+  );
+}
+
+export function CartoonMettaRadiance({ className = 'w-full', id = 'ink-module-metta' }: AnimationProps) {
+  return (
+    <ModuleFigureFrame id={id} className={className} label="Fig. · Mettā" hint="| Circles of friendliness">
+      <motion.circle
+        cx="230"
+        cy="112"
+        r="10"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.9 }}
+        transition={{ duration: 0.8 }}
+        className="fill-black/20 dark:fill-white/20"
+      />
+      {[28, 52, 78, 108].map((r, i) => (
+        <motion.circle
+          key={r}
+          cx="230"
+          cy="112"
+          r={r}
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: 1, opacity: 0.55 - i * 0.08 }}
+          transition={{ duration: 2.0, delay: 0.2 + i * 0.18, ease: [0.16, 1, 0.3, 1] }}
+        />
+      ))}
+      <motion.circle
+        cx="230"
+        cy="112"
+        r="96"
+        initial={{ scale: 0.86, opacity: 0.15 }}
+        animate={{ scale: [0.92, 1.04, 0.92], opacity: [0.12, 0.28, 0.12] }}
+        transition={{ duration: 5.5, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }}
+        style={{ transformOrigin: '230px 112px' }}
+      />
+    </ModuleFigureFrame>
+  );
+}
+
+export function CartoonHearingField({ className = 'w-full', id = 'ink-module-sound' }: AnimationProps) {
+  return (
+    <ModuleFigureFrame id={id} className={className} label="Fig. · Hearing" hint="| Concentric listening">
+      <motion.path
+        d="M 70 112 L 150 112"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.35 }}
+        transition={{ duration: 1.2, delay: 0.2 }}
+        strokeDasharray="3 4"
+      />
+      <motion.path
+        d="M 132 78 C 118 92, 118 132, 132 146"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.8 }}
+        transition={{ ...inkDrawTransition, delay: 0.15 }}
+        style={{ strokeWidth: 1.8 }}
+      />
+      <motion.path
+        d="M 148 62 C 122 84, 122 140, 148 162"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.45 }}
+        transition={{ ...inkDrawTransition, delay: 0.3 }}
+      />
+      {[40, 70, 100, 130].map((r, i) => (
+        <motion.circle
+          key={r}
+          cx="230"
+          cy="112"
+          r={r}
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: 1, opacity: 0.5 - i * 0.08 }}
+          transition={{ duration: 2.2, delay: 0.25 + i * 0.16, ease: [0.16, 1, 0.3, 1] }}
+        />
+      ))}
+      <motion.circle
+        cx="230"
+        cy="112"
+        r="4"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: [0.4, 0.9, 0.4] }}
+        transition={{ duration: 3.6, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }}
+        className="fill-black/30 dark:fill-white/30"
+      />
+    </ModuleFigureFrame>
+  );
+}
+
 /* =========================================================================
    COMPATIBILITY ALIASES FOR BLUEPRINT MODE & ZEN/THERAVADA SECTIONS
    ========================================================================= */
@@ -1048,6 +1240,9 @@ export const ProgressionAnimations = {
   TheravadaDeconstructionAnimation,
   TheravadaInsightAnimation,
   InteractiveCartoonStudio,
+  CartoonBodyScan,
+  CartoonMettaRadiance,
+  CartoonHearingField,
 };
 
 export default ProgressionAnimations;

@@ -11,6 +11,16 @@ import { AudioEngine } from '@/lib/audio/AudioEngine';
 import { SoundscapeMode } from '@/lib/audio/types';
 import { useProgressionStore } from '@/lib/progression/store';
 
+export type BreathingPace = 'slow' | 'natural' | 'open' | 'noting';
+export type BreathingPhase = 'inhale' | 'hold' | 'exhale' | 'rest';
+
+export const BREATHING_PACE_DURATIONS: Record<BreathingPace, Record<BreathingPhase, number>> = {
+  slow: { inhale: 5000, hold: 3000, exhale: 5000, rest: 2000 },
+  noting: { inhale: 3500, hold: 1000, exhale: 3500, rest: 1000 },
+  natural: { inhale: 4000, hold: 2000, exhale: 4000, rest: 1000 },
+  open: { inhale: 4000, hold: 2000, exhale: 4000, rest: 2000 },
+};
+
 interface UseMeditationPacerProps {
   engine: AudioEngine | null;
   currentSoundscapeMode: SoundscapeMode;
@@ -103,12 +113,7 @@ export function useMeditationPacer({
 
     let timerId: NodeJS.Timeout;
     const pace = currentStep.breathingPace;
-
-    const durations = pace === 'slow'
-      ? { inhale: 5000, hold: 3000, exhale: 5000, rest: 2000 }
-      : pace === 'noting'
-      ? { inhale: 3500, hold: 1000, exhale: 3500, rest: 1000 }
-      : { inhale: 4000, hold: 2000, exhale: 4000, rest: 1000 };
+    const durations = BREATHING_PACE_DURATIONS[pace];
 
     const cycle = () => {
       setBreathingPhase('inhale');
@@ -290,6 +295,8 @@ export function useMeditationPacer({
     autoAdvance,
     soundChimesEnabled,
     breathingPhase,
+    breathingDurations: BREATHING_PACE_DURATIONS[currentStep.breathingPace],
+    breathingPace: currentStep.breathingPace,
     targetSessionMinutes,
     setTargetSessionMinutes,
     hasBegun,

@@ -39,6 +39,9 @@ import {
   CartoonSamadhiMonk,
   CartoonDissolutionMonk,
   CartoonAwakeningMonk,
+  CartoonBodyScan,
+  CartoonMettaRadiance,
+  CartoonHearingField,
   ZenSettlingAnimation,
   ZenObservingAnimation,
   ZenBeingAnimation,
@@ -96,6 +99,8 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
     autoAdvance,
     soundChimesEnabled,
     breathingPhase,
+    breathingDurations,
+    breathingPace,
     targetSessionMinutes,
     setTargetSessionMinutes,
     hasBegun,
@@ -128,6 +133,22 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
     }
   }, [isOpen, viewMode, isPaused, soundChimesEnabled, breathingPhase, engine]);
 
+  const localizedModule = t.meditation.modules.find(m => m.id === currentModule.id) || {
+    title: currentModule.title,
+    subtitle: currentModule.subtitle,
+  };
+
+  const localizedStep = (() => {
+    const dictSteps = 'practiceSteps' in localizedModule ? localizedModule.practiceSteps : undefined;
+    const found = dictSteps?.find(s => s.id === currentStep.id);
+    return {
+      title: found?.title ?? currentStep.title,
+      instruction: found?.instruction ?? currentStep.instruction,
+      subtext: found?.subtext ?? currentStep.subtext,
+      traditionLabel: found?.traditionLabel ?? currentStep.traditionLabel,
+    };
+  })();
+
   // Vocal Guided Meditation Speech Engine
   const voice = useMeditationVoice({
     engine: engine ?? null,
@@ -138,11 +159,11 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
   const { speakStep, stopSpeaking, voiceEnabled } = voice;
   useEffect(() => {
     if (isOpen && viewMode === 'practice' && !isPaused && voiceEnabled) {
-      speakStep(currentStep.title, currentStep.instruction, currentStep.subtext);
+      speakStep(localizedStep.title, localizedStep.instruction, localizedStep.subtext);
     } else {
       stopSpeaking();
     }
-  }, [isOpen, viewMode, currentStep.id, currentStep.title, currentStep.instruction, currentStep.subtext, isPaused, voiceEnabled, speakStep, stopSpeaking]);
+  }, [isOpen, viewMode, currentStep.id, localizedStep.title, localizedStep.instruction, localizedStep.subtext, isPaused, voiceEnabled, speakStep, stopSpeaking]);
 
   // Stop speaking when overlay closes
   useEffect(() => {
@@ -190,10 +211,17 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
       ? Math.max(0, targetSessionMinutes * 60 - totalSessionSeconds)
       : stepSecondsRemaining;
 
-  const localizedModule = t.meditation.modules.find(m => m.id === currentModule.id) || {
-    title: currentModule.title,
-    subtitle: currentModule.subtitle,
-  };
+  const breathFeel = {
+    slow: { size: 72, max: 1.36, min: 0.5 },
+    natural: { size: 56, max: 1.22, min: 0.62 },
+    open: { size: 64, max: 1.28, min: 0.46 },
+    noting: { size: 42, max: 1.1, min: 0.74 },
+  }[breathingPace];
+  const breathScale = breathingPhase === 'inhale' || breathingPhase === 'hold' ? breathFeel.max : breathFeel.min;
+  const phaseMs = breathingDurations[breathingPhase];
+  const breathTransition = reduceMotion
+    ? 'opacity 0.4s ease'
+    : `transform ${phaseMs}ms cubic-bezier(0.37, 0, 0.63, 1), opacity ${phaseMs}ms cubic-bezier(0.37, 0, 0.63, 1)`;
 
   return (
     <AnimatePresence>
@@ -204,7 +232,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
       className={`fixed inset-0 z-50 flex flex-col bg-[#F9F9F8] text-[#0A0A0A] dark:bg-[#050505] dark:text-[#ededed] select-none overflow-hidden ${isBurmese ? 'font-burmese' : ''}`}
     >
       {/* Top Architectural Navigation Bar */}
-      <header className="relative z-20 w-full px-4 sm:px-8 py-3.5 flex items-center justify-between border-b border-black/10 dark:border-white/10 bg-white/90 dark:bg-[#070709]/90 backdrop-blur-md">
+      <header className="relative z-20 w-full px-4 sm:px-8 pb-3.5 flex items-center justify-between gap-2 border-b border-black/10 dark:border-white/10 bg-white/90 dark:bg-[#070709]/90 backdrop-blur-md pt-[max(0.875rem,env(safe-area-inset-top))]">
         {/* Left: Module Index Stepper */}
         <div className="flex items-center gap-2 sm:gap-4">
           <div className="flex items-center gap-2 px-2.5 py-1 min-w-0">
@@ -219,7 +247,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
             )}
           </div>
 
-          <div className="hidden">
+          <div className="hidden xl:flex items-center gap-1 overflow-x-auto max-w-[28vw]">
             {modules.map(mod => {
               const modLoc = t.meditation.modules.find(m => m.id === mod.id);
               const displayTitle = modLoc ? modLoc.title.split(':')[0] : mod.title.split(':')[0];
@@ -306,7 +334,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
               closeSession();
             }}
             title={t.meditation.closeModal}
-            className="min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 p-2 sm:p-1.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors flex items-center justify-center"
+            className="tap-target p-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors flex items-center justify-center"
           >
             <X className="w-4 h-4" />
           </button>
@@ -323,6 +351,26 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
               {t.meditation.sitFiveHint}
             </p>
+            <div className="flex flex-wrap justify-center gap-1.5 max-w-lg">
+              {modules.map(mod => {
+                const modLoc = t.meditation.modules.find(m => m.id === mod.id);
+                const label = modLoc ? modLoc.title.split(':')[0] : mod.title.split(':')[0];
+                const isSelected = mod.id === currentModule.id;
+                return (
+                  <button
+                    key={mod.id}
+                    onClick={() => selectModule(mod.id)}
+                    className={`px-3 py-1.5 text-[11px] font-mono tracking-wider border transition-colors ${
+                      isSelected
+                        ? 'bg-black text-white border-black dark:bg-white dark:text-black dark:border-white'
+                        : 'bg-white text-zinc-600 border-black/10 dark:bg-black dark:border-white/10 dark:text-zinc-400'
+                    }`}
+                  >
+                    {String(mod.number).padStart(2, '0')} · {label}
+                  </button>
+                );
+              })}
+            </div>
             <button
               onClick={() => beginSit()}
               className="tap-target px-8 bg-black text-white dark:bg-white dark:text-black font-semibold text-base inline-flex items-center gap-2 border border-black dark:border-white"
@@ -364,7 +412,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                     <button
                       key={step.id}
                       onClick={() => goToStep(idx)}
-                      title={`${t.common.step} ${idx + 1}: ${step.title}`}
+                      title={`${t.common.step} ${idx + 1}: ${(localizedModule as { practiceSteps?: Array<{ id: string; title: string }> }).practiceSteps?.find(s => s.id === step.id)?.title ?? step.title}`}
                       className="group relative flex-1 h-1.5 sm:h-1 bg-zinc-200 dark:bg-zinc-900 border border-black/5 dark:border-white/5 transition-all overflow-hidden"
                     >
                       <div
@@ -401,7 +449,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                     [TRADITION LINEAGE]
                   </span>
                   <div className="inline-block px-2.5 py-1 bg-zinc-100 dark:bg-zinc-900 border border-black/10 dark:border-white/10 text-xs font-mono text-black dark:text-white tracking-wider uppercase font-semibold">
-                    {currentStep.traditionLabel}
+                    {localizedStep.traditionLabel}
                   </div>
                 </div>
 
@@ -442,7 +490,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                         </span>
                       </div>
                       <button
-                        onClick={() => voice.speakStep(currentStep.title, currentStep.instruction, currentStep.subtext)}
+                        onClick={() => voice.speakStep(localizedStep.title, localizedStep.instruction, localizedStep.subtext)}
                         title={t.meditation.replayInstruction || 'Replay Prompt'}
                         className="px-2 py-0.5 text-[9px] font-mono uppercase bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-black dark:text-white border border-black/10 dark:border-white/10 flex items-center gap-1"
                       >
@@ -452,7 +500,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                     </div>
 
                     <div className="flex items-center gap-2 pt-1 border-t border-black/5 dark:border-white/5">
-                      <span className="text-[9px] font-mono text-zinc-500 uppercase">{t.meditation.voiceVolume || 'GAIN'}:</span>
+                      <span className="text-[9px] font-mono text-zinc-500 uppercase">{t.meditation.voiceVolume}:</span>
                       <input
                         type="range"
                         min="0"
@@ -469,21 +517,35 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                   </div>
                 </div>
 
-                {/* Diaphragmatic Breath Telemetry */}
+                {/* Breathing rhythm */}
                 <div className="pt-1">
                   <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-500 block mb-1.5">
-                    [RESPIRATORY PACER & HAPTIC SYNC]
+                    {t.meditation.breathingRhythm}
                   </span>
                   <div className="flex items-center gap-3 p-3 bg-zinc-50 dark:bg-black border border-black/10 dark:border-white/10">
-                    <div className="w-3 h-3 bg-black dark:bg-white" style={{
-                      transform: breathingPhase === 'inhale' || breathingPhase === 'hold' ? 'scale(1.5)' : 'scale(0.8)',
-                      opacity: breathingPhase === 'exhale' ? 0.3 : 1,
-                      transition: reduceMotion
-                        ? 'none'
-                        : 'transform 4s cubic-bezier(0.4, 0, 0.2, 1), opacity 4s cubic-bezier(0.4, 0, 0.2, 1)',
-                    }} />
+                    <div
+                      className="relative flex items-center justify-center shrink-0"
+                      style={{ width: breathFeel.size, height: breathFeel.size }}
+                    >
+                      <div
+                        className="absolute rounded-full border border-black/30 dark:border-white/30 bg-black/10 dark:bg-white/10"
+                        style={{
+                          inset: 8,
+                          transform: reduceMotion ? 'none' : `scale(${breathScale})`,
+                          opacity: reduceMotion
+                            ? 0.7
+                            : breathingPhase === 'rest'
+                            ? 0.35
+                            : breathingPhase === 'hold'
+                            ? 0.9
+                            : 0.7,
+                          transition: breathTransition,
+                        }}
+                      />
+                      <div className="absolute rounded-full border border-black/15 dark:border-white/15" style={{ inset: 2, opacity: 0.5 }} />
+                    </div>
                     <div className="text-xs font-mono uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
-                      PHASE: <span className="text-black dark:text-white font-bold">{t.visualizer[breathingPhase]}</span>
+                      <span className="text-black dark:text-white font-semibold">{t.visualizer[breathingPhase]}</span>
                     </div>
                   </div>
                 </div>
@@ -491,19 +553,19 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                 {/* Session Target Duration Preset */}
                 <div className="pt-1">
                   <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-500 block mb-1.5">
-                    [SESSION DURATION TARGET]
+                    {t.meditation.sessionLength}
                   </span>
                   <div className="grid grid-cols-4 gap-1 p-1 bg-zinc-100 dark:bg-black border border-black/10 dark:border-white/10 text-[10px] font-mono">
                     {[
-                      { label: 'FREE', value: null },
-                      { label: '5 MIN', value: 5 },
-                      { label: '10 MIN', value: 10 },
-                      { label: '20 MIN', value: 20 },
+                      { label: t.meditation.openSit, value: null as number | null },
+                      { label: `5 ${t.common.minutes}`, value: 5 },
+                      { label: `10 ${t.common.minutes}`, value: 10 },
+                      { label: `20 ${t.common.minutes}`, value: 20 },
                     ].map(opt => (
                       <button
-                        key={opt.label}
+                        key={String(opt.value)}
                         onClick={() => setTargetSessionMinutes(opt.value)}
-                        className={`py-1 text-center transition-colors uppercase font-medium ${
+                        className={`tap-target py-1 text-center transition-colors uppercase font-medium ${
                           targetSessionMinutes === opt.value
                             ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
                             : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
@@ -515,9 +577,9 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                   </div>
                   {targetSessionMinutes && (
                     <div className="mt-1.5 text-[9px] font-mono text-zinc-500 flex justify-between">
-                      <span>Target: {targetSessionMinutes} mins</span>
+                      <span>{t.meditation.sessionLength}: {targetSessionMinutes} {t.common.minutes}</span>
                       <span>
-                        {Math.max(0, Math.ceil((targetSessionMinutes * 60 - totalSessionSeconds) / 60))} mins remaining
+                        {t.meditation.remaining} {Math.max(0, Math.ceil((targetSessionMinutes * 60 - totalSessionSeconds) / 60))} {t.common.minutes}
                       </span>
                     </div>
                   )}
@@ -526,15 +588,15 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                 {/* Acoustic Sound Bell Triggers */}
                 <div className="pt-1">
                   <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-500 block mb-1.5">
-                    [MANUAL ACOUSTIC RESONANCE]
+                    {t.common.soundChimes}
                   </span>
                   <div className="grid grid-cols-2 gap-1.5">
                     <button
                       onClick={() => engine?.playSingingBowl(432, 5.0)}
-                      className="min-h-[36px] px-2 py-1 bg-zinc-50 dark:bg-[#09090b] hover:bg-zinc-100 dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-[10px] font-mono uppercase text-zinc-800 dark:text-zinc-200 transition-colors flex items-center justify-center gap-1"
+                      className="tap-target px-2 py-1 bg-zinc-50 dark:bg-[#09090b] hover:bg-zinc-100 dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-[10px] font-mono uppercase text-zinc-800 dark:text-zinc-200 transition-colors flex items-center justify-center gap-1"
                     >
                       <Bell className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-                      <span>432Hz BOWL</span>
+                      <span>{t.meditation.bowl}</span>
                     </button>
                     <button
                       onClick={() => engine?.playStepTransitionChime('burmese_kyeezee')}
@@ -552,31 +614,66 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`${currentModule.id}-${currentStep.id}`}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: reduceMotion ? 0.01 : 0.2, ease: [0.4, 0, 0.2, 1] }}
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                    animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                    transition={{ duration: reduceMotion ? 0.01 : 0.35, ease: [0.4, 0, 0.2, 1] }}
                     className="space-y-4 sm:space-y-6"
                   >
                     {/* Primary Display Title */}
-                    <div>
-                      <span className="text-sm text-zinc-500 block mb-1.5">
-                        {currentStepIndex + 1}
-                      </span>
-                      <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif tracking-tight text-[#0a0a0a] dark:text-white leading-tight">
-                        {currentStep.title}
-                      </h2>
+                    <div className="flex items-start gap-4 sm:gap-6">
+                      <div
+                        className="relative mt-1 sm:mt-2 flex items-center justify-center shrink-0"
+                        style={{ width: breathFeel.size, height: breathFeel.size }}
+                        aria-hidden="true"
+                      >
+                        <div
+                          className={`absolute rounded-full border border-black/25 dark:border-white/25 ${
+                            breathingPace === 'open'
+                              ? 'bg-black/10 dark:bg-white/10'
+                              : breathingPace === 'noting'
+                              ? 'bg-black/25 dark:bg-white/25'
+                              : 'bg-black/15 dark:bg-white/15'
+                          }`}
+                          style={{
+                            inset: 6,
+                            transform: reduceMotion ? 'none' : `scale(${breathScale})`,
+                            opacity: reduceMotion
+                              ? 0.65
+                              : breathingPhase === 'rest'
+                              ? 0.32
+                              : breathingPhase === 'hold'
+                              ? 0.92
+                              : 0.72,
+                            transition: breathTransition,
+                          }}
+                        />
+                        <div className="absolute rounded-full border border-black/10 dark:border-white/10" style={{ inset: 0, opacity: 0.45 }} />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline gap-3 mb-1.5">
+                          <span className="text-sm text-zinc-500">
+                            {currentStepIndex + 1}
+                          </span>
+                          <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+                            {t.visualizer[breathingPhase]}
+                          </span>
+                        </div>
+                        <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif tracking-tight text-[#0a0a0a] dark:text-white leading-tight">
+                          {localizedStep.title}
+                        </h2>
+                      </div>
                     </div>
 
                     {/* Instruction Paragraph */}
                     <div className="border-t border-black/10 dark:border-white/10 pt-4 sm:pt-6">
                       <p className="text-base sm:text-xl md:text-2xl font-light leading-relaxed text-zinc-800 dark:text-zinc-200">
-                        {currentStep.instruction}
+                        {localizedStep.instruction}
                       </p>
 
-                      {currentStep.subtext && (
+                      {localizedStep.subtext && (
                         <p className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-black/5 dark:border-white/5 text-xs sm:text-sm font-mono text-zinc-600 dark:text-zinc-400 italic leading-relaxed">
-                          {'//'} {currentStep.subtext}
+                          {'//'} {localizedStep.subtext}
                         </p>
                       )}
                     </div>
@@ -1265,11 +1362,19 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                             : 'bg-white text-zinc-600 border-black/10 dark:bg-black dark:border-white/10 dark:text-zinc-400'
                         }`}
                       >
-                        Module 0{mod.number}: {modLoc ? modLoc.title.split(':')[0] : mod.title.split(':')[0]}
+                        Module {String(mod.number).padStart(2, '0')}: {modLoc ? modLoc.title.split(':')[0] : mod.title.split(':')[0]}
                       </button>
                     );
                   })}
                 </div>
+
+                {(currentModule.id === 'module-body' || currentModule.id === 'module-metta' || currentModule.id === 'module-sound') && (
+                  <div className="overflow-hidden">
+                    {currentModule.id === 'module-body' && <CartoonBodyScan />}
+                    {currentModule.id === 'module-metta' && <CartoonMettaRadiance />}
+                    {currentModule.id === 'module-sound' && <CartoonHearingField />}
+                  </div>
+                )}
 
                 {/* Side-by-side Lineage Comparison Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

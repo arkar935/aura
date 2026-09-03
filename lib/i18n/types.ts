@@ -65,6 +65,13 @@ export interface TranslationDictionary {
     cardMixBody: string;
     changeMode: string;
     mode: string;
+    groupSit: string;
+    groupLook: string;
+    groupSession: string;
+    groupDevice: string;
+    installAura: string;
+    installIosHint: string;
+    installDismiss: string;
   };
   common: {
     play: string;
@@ -294,6 +301,9 @@ export interface TranslationDictionary {
     sitFiveHint: string;
     sitStarted: string;
     remaining: string;
+    sessionLength: string;
+    bowl: string;
+    openSit: string;
     chimesOn: string;
     chimesOff: string;
     zenTradition: string;
@@ -393,6 +403,13 @@ export interface TranslationDictionary {
       number: number;
       title: string;
       subtitle: string;
+      practiceSteps?: Array<{
+        id: string;
+        title: string;
+        instruction: string;
+        subtext: string;
+        traditionLabel: string;
+      }>;
       zenPerspective: {
         tradition: string;
         title: string;
