@@ -77,6 +77,8 @@ export interface TranslationDictionary {
     stayingAwake: string;
     /** iOS: honest note about app-switch / lock audio limits */
     backgroundAudioHint: string;
+    /** Compact phone chip label for work/rest panel */
+    focusTimer: string;
     tracker: string;
     presenceHud: string;
     adaptive: string;

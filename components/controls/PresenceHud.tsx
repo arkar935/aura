@@ -32,7 +32,7 @@ export function PresenceHud({
 
   return (
     <div
-      className={`pointer-events-none select-none inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 px-2.5 py-1.5 rounded-xs border border-black/10 dark:border-white/10 bg-white/70 dark:bg-black/50 backdrop-blur-md text-[11px] tracking-wide text-zinc-600 dark:text-zinc-300 ${className}`}
+      className={`pointer-events-none select-none inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 px-2 py-1 rounded-xs border border-black/10 dark:border-white/10 bg-white/70 dark:bg-black/50 backdrop-blur-md text-[10px] sm:text-[11px] tracking-wide text-zinc-500 dark:text-zinc-400 ${className}`}
       aria-label={t.chrome.presenceHud}
     >
       <span className="inline-flex items-center gap-1.5 font-medium text-black dark:text-white">
@@ -67,9 +67,12 @@ export function PresenceHud({
           <span className="opacity-30" aria-hidden>
             ·
           </span>
-          <span className="inline-flex items-center gap-1">
+          <span
+            className="inline-flex items-center gap-1"
+            title={t.chrome.stayingAwake}
+          >
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" aria-hidden />
-            {t.chrome.stayingAwake}
+            <span className="hidden sm:inline">{t.chrome.stayingAwake}</span>
           </span>
         </>
       )}

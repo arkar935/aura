@@ -95,11 +95,36 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
   const { isDark, toggleTheme } = useTheme();
   const reduceMotion = usePrefersReducedMotion();
   const { canInstall, showIosHint, promptInstall, dismissIos } = usePwaInstall();
+  const IOS_BG_HINT_KEY = 'aura_ios_bg_hint_dismissed';
   const showIosBgHint = useSyncExternalStore(
-    () => () => undefined,
-    () => isIosDevice(),
+    (onStoreChange) => {
+      if (typeof window === 'undefined') return () => undefined;
+      const handler = () => onStoreChange();
+      window.addEventListener('storage', handler);
+      window.addEventListener('aura-ios-bg-hint', handler as EventListener);
+      return () => {
+        window.removeEventListener('storage', handler);
+        window.removeEventListener('aura-ios-bg-hint', handler as EventListener);
+      };
+    },
+    () => {
+      if (!isIosDevice()) return false;
+      try {
+        return window.localStorage.getItem(IOS_BG_HINT_KEY) !== '1';
+      } catch {
+        return true;
+      }
+    },
     () => false,
   );
+  const dismissIosBgHint = useCallback(() => {
+    try {
+      window.localStorage.setItem(IOS_BG_HINT_KEY, '1');
+    } catch {
+      /* ignore */
+    }
+    window.dispatchEvent(new Event('aura-ios-bg-hint'));
+  }, []);
 
   // Dynamic Weather Texture state
   const [weatherTexture, setWeatherTexture] = useState<WeatherTextureType>('rain');
@@ -575,11 +600,11 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
 
             {wakeLockHeld && (
               <span
-                className="inline-flex items-center gap-1.5 px-2 min-h-7 text-[11px] font-medium tracking-wide text-zinc-600 dark:text-zinc-400 border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04]"
+                className="inline-flex items-center gap-1.5 px-1.5 sm:px-2 min-h-7 text-[10px] sm:text-[11px] font-medium tracking-wide text-zinc-500 dark:text-zinc-400 border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04]"
                 title={t.chrome.stayingAwake}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" aria-hidden />
-                {t.chrome.stayingAwake}
+                <span className="hidden sm:inline">{t.chrome.stayingAwake}</span>
               </span>
             )}
 
@@ -802,6 +827,21 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
         </AnimatePresence>
       </header>
 
+      {showIosBgHint && (
+        <div className="relative z-20 w-full px-3 sm:px-6 pointer-events-auto">
+          <div className="mt-2 flex items-start gap-2 px-3 py-2 border border-black/10 dark:border-white/10 bg-white/85 dark:bg-black/70 backdrop-blur-md text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 leading-snug">
+            <p className="flex-1 min-w-0">{t.chrome.backgroundAudioHint}</p>
+            <button
+              type="button"
+              onClick={dismissIosBgHint}
+              className="tap-target shrink-0 px-2 text-zinc-600 dark:text-zinc-300"
+            >
+              {t.chrome.installDismiss}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Center Stage Container */}
       <main
         className={`relative z-10 flex-1 flex flex-col justify-center px-4 sm:px-8 pointer-events-none w-full max-w-7xl mx-auto transition-all ${
@@ -853,10 +893,10 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
                       ease: [0.4, 0, 0.2, 1],
                     }
               }
-              className={`relative flex flex-col justify-between border-l-2 pl-4 sm:pl-8 py-2 space-y-5 rounded-xs transition-colors ${
+              className={`relative flex flex-col justify-between border-l-2 pl-4 sm:pl-8 py-2 space-y-5 rounded-xs transition-colors md:bg-transparent ${
                 state.breathingGuide
                   ? 'border-rose-500/80 bg-rose-500/[0.015] dark:bg-rose-500/[0.025]'
-                  : 'border-black/20 dark:border-white/20'
+                  : 'border-black/20 dark:border-white/20 bg-white/55 dark:bg-black/45 backdrop-blur-sm supports-[backdrop-filter]:bg-white/40 dark:supports-[backdrop-filter]:bg-black/35 md:backdrop-blur-none'
               }`}
             >
               {/* Subtle Breathing Glow Aura Backdrop */}
@@ -891,13 +931,13 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
                 />
               )}
 
-              {/* Telemetry Tag */}
-              <div className={`flex items-center flex-wrap gap-2 text-sm text-zinc-500 ${state.isPlaying ? 'opacity-60' : ''}`}>
+              {/* Telemetry Tag — phone keeps mode name; Hz chrome is desktop / idle */}
+              <div className={`flex items-center flex-wrap gap-2 text-sm text-zinc-500 ${state.isPlaying ? 'opacity-50 md:opacity-60' : ''}`}>
                 <span className="font-medium text-black dark:text-white">{modeLoc.name}</span>
-                <span>·</span>
-                <span>{state.binauralCarrierFreq} Hz</span>
-                <span>·</span>
-                <span>Δ {state.binauralBeatFreq.toFixed(1)} Hz</span>
+                <span className={`hidden ${state.isPlaying ? 'md:inline' : 'sm:inline'}`}>·</span>
+                <span className={`hidden ${state.isPlaying ? 'md:inline' : 'sm:inline'}`}>{state.binauralCarrierFreq} Hz</span>
+                <span className={`hidden ${state.isPlaying ? 'md:inline' : 'sm:inline'}`}>·</span>
+                <span className={`hidden ${state.isPlaying ? 'md:inline' : 'sm:inline'}`}>Δ {state.binauralBeatFreq.toFixed(1)} Hz</span>
                 {state.breathingGuide && (
                   <>
                     <span>·</span>
@@ -1049,25 +1089,23 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
 
                 <button
                   onClick={() => meditationPacer.openSession()}
-                  className={`tap-target px-4 bg-white/90 hover:bg-white dark:bg-black/80 dark:hover:bg-black backdrop-blur-md supports-[backdrop-filter]:bg-white/80 dark:supports-[backdrop-filter]:bg-black/70 border border-black/15 dark:border-white/15 shadow-sm text-sm text-zinc-800 dark:text-zinc-200 font-medium transition-colors inline-flex items-center gap-2 ${
-                    state.isPlaying ? 'hidden md:inline-flex opacity-60' : ''
+                  className={`tap-target transition-colors inline-flex items-center gap-1.5 ${
+                    state.isPlaying
+                      ? 'hidden md:inline-flex opacity-60 px-4 bg-white/90 hover:bg-white dark:bg-black/80 dark:hover:bg-black backdrop-blur-md border border-black/15 dark:border-white/15 shadow-sm text-sm text-zinc-800 dark:text-zinc-200 font-medium'
+                      : 'px-2.5 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-medium text-zinc-500 md:text-zinc-800 dark:text-zinc-400 md:dark:text-zinc-200 border border-transparent md:border-black/15 md:dark:border-white/15 md:bg-white/90 md:dark:bg-black/80 md:backdrop-blur-md md:shadow-sm hover:text-zinc-700 dark:hover:text-zinc-200'
                   }`}
                 >
-                  <Compass className="w-4 h-4 text-zinc-500" />
+                  <Compass className="w-3.5 h-3.5 md:w-4 md:h-4 text-zinc-400 md:text-zinc-500" />
                   <span>{t.meditation.startFiveMin}</span>
                 </button>
               </div>
 
               {!state.isPlaying && (
-                <p className="pt-1 text-sm text-zinc-500">
+                <p className="pt-1 text-sm text-zinc-500 hidden md:block">
                   {t.chrome.tip}
                 </p>
               )}
-              {showIosBgHint && (
-                <p className="pt-1 text-xs text-zinc-500 max-w-xl leading-relaxed">
-                  {t.chrome.backgroundAudioHint}
-                </p>
-              )}
+
             </motion.div>
           </div>
         )}
@@ -1185,7 +1223,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
         className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#070709]/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
         aria-label={t.chrome.studioTitle}
       >
-        <div className="px-3 pt-2 pb-1 flex justify-center">
+        <div className="px-3 pt-1.5 pb-0.5 flex justify-center opacity-80">
           <PresenceHud
             mode={state.mode}
             isPlaying={state.isPlaying}
