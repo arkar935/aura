@@ -8,13 +8,16 @@ interface UseMediaSessionOptions {
   isPlaying: boolean;
   onPlay: () => void | Promise<void>;
   onPause: () => void;
+  /** Optional: resume AudioContext when lock-screen Play is pressed. */
+  resumeAudioContext?: () => void | Promise<void>;
   enabled?: boolean;
 }
 
 /**
  * Wire lock-screen / headset media controls to Aura play/pause.
  * Fails quietly when Media Session is unavailable.
- * Artwork helps iOS Control Center / lock screen show Aura as the active source.
+ * Artwork + position state help iOS Control Center keep Aura actionable
+ * while backgrounded (app-switch / lock).
  */
 export function useMediaSession({
   title = 'Aura',
@@ -22,6 +25,7 @@ export function useMediaSession({
   isPlaying,
   onPlay,
   onPause,
+  resumeAudioContext,
   enabled = true,
 }: UseMediaSessionOptions): void {
   useEffect(() => {
@@ -51,8 +55,28 @@ export function useMediaSession({
       // ignore
     }
 
+    try {
+      if (isPlaying && typeof navigator.mediaSession.setPositionState === 'function') {
+        // Finite duration — Safari rejects Infinity. Long session is enough.
+        navigator.mediaSession.setPositionState({
+          duration: 8 * 60 * 60,
+          playbackRate: 1,
+          position: 0,
+        });
+      }
+    } catch {
+      // ignore
+    }
+
     const handlePlay = () => {
-      void onPlay();
+      void (async () => {
+        try {
+          await resumeAudioContext?.();
+        } catch {
+          // ignore
+        }
+        await onPlay();
+      })();
     };
     const handlePause = () => {
       onPause();
@@ -61,6 +85,7 @@ export function useMediaSession({
     try {
       navigator.mediaSession.setActionHandler('play', handlePlay);
       navigator.mediaSession.setActionHandler('pause', handlePause);
+      navigator.mediaSession.setActionHandler('stop', handlePause);
     } catch {
       // ignore
     }
@@ -69,9 +94,10 @@ export function useMediaSession({
       try {
         navigator.mediaSession.setActionHandler('play', null);
         navigator.mediaSession.setActionHandler('pause', null);
+        navigator.mediaSession.setActionHandler('stop', null);
       } catch {
         // ignore
       }
     };
-  }, [title, artist, isPlaying, onPlay, onPause, enabled]);
+  }, [title, artist, isPlaying, onPlay, onPause, resumeAudioContext, enabled]);
 }

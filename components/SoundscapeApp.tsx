@@ -258,12 +258,28 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
     ? meditationPacer.currentModule.title.split(':')[0]?.trim() || meditationPacer.currentModule.title
     : (t.modes[state.mode]?.name ?? state.mode);
 
+  const resumeAudioContext = useCallback(async () => {
+    const ctx = engine?.getAudioContext();
+    if (ctx && ctx.state === 'suspended') {
+      try {
+        await ctx.resume();
+      } catch {
+        // ignore — Play gesture may still unlock
+      }
+    }
+  }, [engine]);
+
+  const mediaPause = useCallback(() => {
+    pause(1.2);
+  }, [pause]);
+
   useMediaSession({
     title: 'Aura',
     artist: mediaArtist,
     isPlaying: state.isPlaying,
     onPlay: play,
-    onPause: () => pause(1.2),
+    onPause: mediaPause,
+    resumeAudioContext,
   });
 
   // Global key listener for 'z' (meditation), 'w' (weather texture), 'a' (analytics), 'i' (interval)

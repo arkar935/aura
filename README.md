@@ -91,10 +91,11 @@ Each mode sets a carrier pitch and a beat frequency (the difference between left
 
 Install Aura to the Home Screen (standalone) for the best phone experience. After you tap **Play** (user gesture required — no autoplay):
 
-- Media Session exposes play/pause on the lock screen / Control Center, with title **Aura** and artist = current mode or sit name.
-- We keep the `AudioContext` running across tab hide when possible and resume it after OS interrupts.
+- Media Session exposes play/pause/stop on the lock screen / Control Center, with title **Aura**, artwork, and a long position state so iOS keeps controls actionable.
+- We never pause Web Audio solely on `visibilitychange` / `pagehide` / `freeze` / blur (that was killing app-switch playback). On visible / `pageshow` / `resume`, we resume a suspended `AudioContext` if you still intend to play.
+- Best-effort **silent MediaElement keep-alive**: a looping digital-silence `<audio>` starts in the same Play gesture and stops on Pause. This nudges Safari to treat the PWA as media-playing when you switch apps. It is not audible noise.
 
-**Honest Safari limits:** iOS may still suspend or stop Web Audio when the app is fully backgrounded, the screen locks for a long time, or another app takes audio focus. Aura does not fake continuous playback with a silent keep-alive loop. If sound stops, open Aura again and tap Play (or use the lock-screen play control) to resume.
+**Honest Safari limits:** iOS can still hard-suspend or stop **pure Web Audio** while a standalone PWA is fully backgrounded (app switch), after a long lock, or when another app takes audio focus. The silent keep-alive improves odds and keeps Media Session alive; it is not a guarantee that the Web Audio graph keeps rendering. If the soundscape stops, return to Aura and tap Play (or use the lock-screen play control) to resume.
 
 ## Privacy
 

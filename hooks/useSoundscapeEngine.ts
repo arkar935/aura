@@ -2,6 +2,11 @@
 
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { AudioEngine } from '@/lib/audio/AudioEngine';
+import {
+  reviveSilentKeepAlive,
+  startSilentKeepAlive,
+  stopSilentKeepAlive,
+} from '@/lib/audio/silentKeepAlive';
 import { MODE_PRESETS } from '@/lib/audio/presets';
 import {
   BioSchedule,
@@ -152,6 +157,7 @@ export function useSoundscapeEngine() {
   // Clean up engine on unmount
   useEffect(() => {
     return () => {
+      stopSilentKeepAlive();
       engine?.destroy();
     };
   }, [engine]);
@@ -201,6 +207,7 @@ export function useSoundscapeEngine() {
           // Timer finished!
           clearInterval(interval);
           if (engine) {
+            stopSilentKeepAlive();
             engine.pause(5.0); // 5-second fade out
             setTimeout(() => {
               engine.playCompletionChime();
@@ -219,7 +226,14 @@ export function useSoundscapeEngine() {
   // Actions
   const play = useCallback(async () => {
     if (!engine) return;
-    await engine.play();
+    // iOS: kick silent MediaElement in the same user gesture, before awaits.
+    startSilentKeepAlive();
+    try {
+      await engine.play();
+    } catch (err) {
+      stopSilentKeepAlive();
+      throw err;
+    }
     setState(prev => ({ ...prev, isPlaying: true }));
     if (timer.isPaused) {
       setTimer(prev => ({ ...prev, isPaused: false }));
@@ -236,6 +250,7 @@ export function useSoundscapeEngine() {
 
   const pause = useCallback((fadeDuration = 1.2) => {
     if (!engine) return;
+    stopSilentKeepAlive();
     engine.pause(fadeDuration);
     setState(prev => ({ ...prev, isPlaying: false }));
     if (timer.isRunning) {
@@ -513,16 +528,17 @@ export function useSoundscapeEngine() {
     }
   }, []);
 
-  // iOS / standalone PWA: do NOT pause solely on visibilitychange/pagehide —
-  // that kills background Web Audio. Resume the AudioContext when the page
-  // returns or after an OS interrupt if the user still intends to play.
-  // Honest limit: Safari may still suspend/stop Web Audio when fully
-  // backgrounded or the lock screen takes over; we resume when allowed.
+  // iOS / standalone PWA: never pause/suspend the graph on visibilitychange,
+  // pagehide, freeze, or blur — that kills background Web Audio on app-switch.
+  // Resume AudioContext + revive silent MediaElement keep-alive when allowed.
+  // Honest limit: Safari may still hard-suspend pure Web Audio while the PWA
+  // is fully backgrounded; keep-alive is best-effort (see README).
   useEffect(() => {
     if (!engine) return;
 
     const resumeIfNeeded = async () => {
       if (!state.isPlaying) return;
+      reviveSilentKeepAlive();
       const ctx = engine.getAudioContext();
       if (!ctx || ctx.state !== 'suspended') return;
       try {
@@ -533,6 +549,7 @@ export function useSoundscapeEngine() {
     };
 
     const onVisibility = () => {
+      // Do not pause when hidden (app switch / lock). Only resume when visible.
       if (document.visibilityState === 'visible') {
         void resumeIfNeeded();
       }
@@ -540,13 +557,22 @@ export function useSoundscapeEngine() {
     const onPageShow = () => {
       void resumeIfNeeded();
     };
+    const onResume = () => {
+      void resumeIfNeeded();
+    };
+    // freeze: Page Lifecycle — do not stop audio; revive on resume.
+    const onFreeze = () => {
+      // intentionally no-op (no pause / no suspend)
+    };
 
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('pageshow', onPageShow);
+    document.addEventListener('resume', onResume);
+    document.addEventListener('freeze', onFreeze);
 
     const ctx = engine.getAudioContext();
     const onStateChange = () => {
-      // After phone calls / Siri, iOS often leaves the context suspended.
+      // After phone calls / Siri / app-switch, iOS often leaves ctx suspended.
       if (state.isPlaying && ctx?.state === 'suspended') {
         void resumeIfNeeded();
       }
@@ -556,6 +582,8 @@ export function useSoundscapeEngine() {
     return () => {
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pageshow', onPageShow);
+      document.removeEventListener('resume', onResume);
+      document.removeEventListener('freeze', onFreeze);
       ctx?.removeEventListener('statechange', onStateChange);
     };
   }, [engine, state.isPlaying]);
