@@ -45,13 +45,17 @@ Sound is synthesized on the device: brown and pink noise, harmonic drones, filte
 
 Each mode sets a carrier pitch and a beat frequency (the difference between left and right). Mix binaural level against noise and drone in the mixer. This is a stereo listening effect, not a clinical protocol.
 
-| Mode | Keys | Typical beat |
+| Mode | Keys | Typical bed |
 | --- | --- | --- |
-| Focus | `1` | ~14 Hz (beta range) |
-| Relax | `2` | ~8.5 Hz (alpha range) |
-| Sleep | `3` | ~2.5 Hz (delta range) |
-| Flow | `4` | higher beta / theta-range pulse |
-| Abyss | `5` | ~1.8 Hz (very slow) |
+| Focus | `1` | ~14 Hz pulse, brown noise |
+| Relax | `2` | ~8.5 Hz pulse, pink noise |
+| Sleep | `3` | ~2.5 Hz pulse, brown noise |
+| Flow | `4` | higher pulse, wind texture |
+| Abyss | `5` | ~1.8 Hz pulse, granular sub |
+| Rain | `6` | rain texture, quiet low pulse |
+| Wind | `7` | airy wind, open filter |
+| Forest | `8` | canopy grain over wind |
+| Tide | `9` | slow swell, filtered pink/brown |
 
 ### Meditation
 
@@ -78,7 +82,7 @@ Menu → Session → Time (or `T`): Working / Personal timer with soft goals, Tr
 | Key | Action |
 | --- | --- |
 | Space | Play / pause |
-| 1–5 | Mode presets |
+| 1–9 | Mode presets |
 | Z | Meditation |
 | X | Mixer |
 | B | Day-cycle graph |

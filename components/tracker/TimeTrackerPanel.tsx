@@ -20,6 +20,10 @@ import {
   Sun,
   Wind,
   Layers,
+  CloudRain,
+  Cloud,
+  Trees,
+  Waves,
   Flame,
   Award,
   ScrollText,
@@ -37,7 +41,7 @@ import {
   formatLogDate,
 } from '@/lib/tracker/store';
 import type { useTimeTracker } from '@/hooks/useTimeTracker';
-import type { SoundscapeMode } from '@/lib/audio/types';
+import { SOUNDSCAPE_MODES, type SoundscapeMode } from '@/lib/audio/types';
 import { PlayingDot } from '@/components/ui/PlayingDot';
 
 type TrackerApi = ReturnType<typeof useTimeTracker>;
@@ -62,7 +66,7 @@ interface TimeTrackerPanelProps {
   sound?: TrackerSoundControls;
 }
 
-const MODE_ORDER: SoundscapeMode[] = ['focus', 'relax', 'sleep', 'flow', 'abyss'];
+const MODE_ORDER = SOUNDSCAPE_MODES;
 
 const MODE_ICONS: Record<SoundscapeMode, React.ComponentType<{ className?: string }>> = {
   focus: Sun,
@@ -70,6 +74,10 @@ const MODE_ICONS: Record<SoundscapeMode, React.ComponentType<{ className?: strin
   sleep: Moon,
   flow: Sparkles,
   abyss: Layers,
+  rain: CloudRain,
+  wind: Cloud,
+  forest: Trees,
+  tide: Waves,
 };
 
 function SectionLabel({ children }: { children: React.ReactNode }) {

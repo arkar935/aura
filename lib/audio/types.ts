@@ -1,6 +1,27 @@
-export type SoundscapeMode = 'focus' | 'relax' | 'sleep' | 'flow' | 'abyss';
+export type SoundscapeMode =
+  | 'focus'
+  | 'relax'
+  | 'sleep'
+  | 'flow'
+  | 'abyss'
+  | 'rain'
+  | 'wind'
+  | 'forest'
+  | 'tide';
 
-export type NoiseType = 'brown' | 'pink' | 'white' | 'rain' | 'wind';
+export const SOUNDSCAPE_MODES: readonly SoundscapeMode[] = [
+  'focus',
+  'relax',
+  'sleep',
+  'flow',
+  'abyss',
+  'rain',
+  'wind',
+  'forest',
+  'tide',
+] as const;
+
+export type NoiseType = 'brown' | 'pink' | 'white' | 'rain' | 'wind' | 'tide';
 
 export type EntrainmentType = 'binaural' | 'isochronic';
 
@@ -24,6 +45,7 @@ export interface ModeConfig {
   binauralVolume: number;
   filterCutoff: number; // Hz
   resonance: number;
+  granularTexture?: GranularTextureType;
   tempoBpm: number;
   colorAccent: string; // monochrome hue nuance or subtle glow
   chords: number[][]; // MIDI note numbers or frequencies

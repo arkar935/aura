@@ -70,6 +70,7 @@ const NOISE_OPTIONS: { id: NoiseType; label: string }[] = [
   { id: 'pink', label: 'Soft' },
   { id: 'rain', label: 'Rain' },
   { id: 'wind', label: 'Wind' },
+  { id: 'tide', label: 'Tide' },
   { id: 'white', label: 'Bright' },
 ];
 
@@ -78,6 +79,7 @@ const NOISE_LABELS: Record<string, { en: string; my: string }> = {
   pink: { en: 'Soft', my: 'နူးညံ့' },
   rain: { en: 'Rain', my: 'မိုးသံ' },
   wind: { en: 'Wind', my: 'လေသံ' },
+  tide: { en: 'Tide', my: 'ဒီရေ' },
   white: { en: 'Bright', my: 'ကြည်လင်' },
 };
 

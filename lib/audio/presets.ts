@@ -1,4 +1,4 @@
-import { ModeConfig, SoundscapeMode, SoundEngineState, SoundscapePresetBlueprint } from './types';
+import { ModeConfig, SoundscapeMode, SOUNDSCAPE_MODES, SoundEngineState, SoundscapePresetBlueprint } from './types';
 
 export const MODE_PRESETS: Record<SoundscapeMode, ModeConfig> = {
   focus: {
@@ -114,6 +114,99 @@ export const MODE_PRESETS: Record<SoundscapeMode, ModeConfig> = {
       [38.89, 58.27, 77.78, 116.54], // Eb1, Bb1, Eb2, Bb2 (Sub Eb fifths)
       [48.99, 73.42, 98.00, 146.83], // G1, D2, G2, D3 (Heavy G fifths)
       [43.65, 65.41, 87.31, 130.81], // F1, C2, F2, C3 (Monolithic F)
+    ],
+  },
+  rain: {
+    id: 'rain',
+    name: 'Rain',
+    subtitle: 'Soft rain',
+    tagline: 'Rain texture with a quiet low pulse.',
+    beatType: 'Soft pulse',
+    carrierFreq: 118,
+    beatFreq: 0.8,
+    noiseType: 'rain',
+    noiseVolume: 0.48,
+    droneVolume: 0.28,
+    binauralVolume: 0.16,
+    filterCutoff: 780,
+    resonance: 1.0,
+    tempoBpm: 48,
+    colorAccent: '#d4d4d8',
+    chords: [
+      [98.00, 146.83, 196.00, 246.94],
+      [87.31, 130.81, 174.61, 220.00],
+      [110.00, 164.81, 196.00, 246.94],
+      [98.00, 146.83, 174.61, 220.00],
+    ],
+  },
+  wind: {
+    id: 'wind',
+    name: 'Wind',
+    subtitle: 'Open air',
+    tagline: 'Airy wind bed with an open filter.',
+    beatType: 'Airy drift',
+    carrierFreq: 156,
+    beatFreq: 3.2,
+    noiseType: 'wind',
+    noiseVolume: 0.44,
+    droneVolume: 0.30,
+    binauralVolume: 0.18,
+    filterCutoff: 1680,
+    resonance: 0.7,
+    tempoBpm: 54,
+    colorAccent: '#e4e4e7',
+    chords: [
+      [130.81, 196.00, 261.63, 329.63],
+      [146.83, 220.00, 293.66, 349.23],
+      [110.00, 164.81, 246.94, 329.63],
+      [123.47, 185.00, 246.94, 369.99],
+    ],
+  },
+  forest: {
+    id: 'forest',
+    name: 'Forest',
+    subtitle: 'Canopy',
+    tagline: 'Canopy grain over a wind bed.',
+    beatType: 'Canopy grain',
+    carrierFreq: 132,
+    beatFreq: 5.0,
+    noiseType: 'wind',
+    noiseVolume: 0.30,
+    droneVolume: 0.36,
+    binauralVolume: 0.20,
+    filterCutoff: 640,
+    resonance: 1.4,
+    tempoBpm: 50,
+    colorAccent: '#a1a1aa',
+    granularTexture: 'forest_canopy',
+    chords: [
+      [98.00, 146.83, 196.00, 293.66],
+      [87.31, 130.81, 174.61, 261.63],
+      [110.00, 164.81, 220.00, 329.63],
+      [82.41, 123.47, 196.00, 246.94],
+    ],
+  },
+  tide: {
+    id: 'tide',
+    name: 'Tide',
+    subtitle: 'Slow swell',
+    tagline: 'Soft filtered swell with a slow pulse.',
+    beatType: 'Slow swell',
+    carrierFreq: 86,
+    beatFreq: 0.22,
+    noiseType: 'tide',
+    noiseVolume: 0.46,
+    droneVolume: 0.34,
+    binauralVolume: 0.14,
+    filterCutoff: 210,
+    resonance: 1.6,
+    tempoBpm: 38,
+    colorAccent: '#71717a',
+    chords: [
+      [65.41, 98.00, 130.81, 164.81],
+      [58.27, 87.31, 116.54, 146.83],
+      [73.42, 110.00, 146.83, 174.61],
+      [55.00, 82.41, 110.00, 164.81],
     ],
   },
 };
@@ -236,7 +329,7 @@ export function parseBlueprintToState(
 
     const result: Partial<SoundEngineState> = {};
 
-    if (blueprint.mode && ['focus', 'relax', 'sleep', 'flow', 'abyss'].includes(blueprint.mode)) {
+    if (blueprint.mode && SOUNDSCAPE_MODES.includes(blueprint.mode as SoundscapeMode)) {
       result.mode = blueprint.mode;
     }
     if (typeof blueprint.masterVolume === 'number') {
@@ -248,7 +341,7 @@ export function parseBlueprintToState(
       if (typeof blueprint.binaural.beatFreq === 'number') result.binauralBeatFreq = blueprint.binaural.beatFreq;
     }
     if (blueprint.noise) {
-      if (['brown', 'pink', 'white', 'rain', 'wind'].includes(blueprint.noise.type)) {
+      if (['brown', 'pink', 'white', 'rain', 'wind', 'tide'].includes(blueprint.noise.type)) {
         result.noiseType = blueprint.noise.type;
       }
       if (typeof blueprint.noise.volume === 'number') result.noiseVolume = blueprint.noise.volume;

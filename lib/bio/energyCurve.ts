@@ -1,3 +1,5 @@
+import type { SoundscapeMode } from '@/lib/audio/types';
+
 export interface BioSchedule {
   wakeTime: string; // "HH:MM" e.g., "07:00"
   bedTime: string;  // "HH:MM" e.g., "23:00"
@@ -16,7 +18,7 @@ export interface EnergyPoint {
 export interface PhaseInfo {
   name: string;
   description: string;
-  recommendedMode: 'focus' | 'relax' | 'sleep' | 'flow';
+  recommendedMode: SoundscapeMode;
   startMinute: number;
   endMinute: number;
 }
@@ -29,7 +31,7 @@ export interface RealtimeTelemetry {
   trendAngle: '↗' | '↘' | '→';
   currentPhase: string;
   currentPhaseDesc: string;
-  recommendedMode: 'focus' | 'relax' | 'sleep' | 'flow';
+  recommendedMode: SoundscapeMode;
   nextPhaseName: string;
   minutesToNextPhase: number;
   chronotype: string;
@@ -143,7 +145,7 @@ export function getBiologicalPhase(
   minuteOfDay: number,
   wakeMin: number,
   bedMin: number
-): { name: string; description: string; recommendedMode: 'focus' | 'relax' | 'sleep' | 'flow'; nextPhaseName: string; minutesToNext: number } {
+): { name: string; description: string; recommendedMode: SoundscapeMode; nextPhaseName: string; minutesToNext: number } {
   const m = (minuteOfDay % 1440 + 1440) % 1440;
 
   // Define dynamic phase anchor offsets from wakeTime (in minutes)

@@ -301,6 +301,7 @@ export function useSoundscapeEngine() {
       droneVolume: preset.droneVolume,
       binauralVolume: preset.binauralVolume,
       filterCutoff: preset.filterCutoff,
+      granularTexture: preset.granularTexture ?? (mode === 'forest' ? 'forest_canopy' : prev.granularTexture),
     }));
   }, [engine]);
 
@@ -634,6 +635,18 @@ export function useSoundscapeEngine() {
           break;
         case 'Digit5':
           setMode('abyss');
+          break;
+        case 'Digit6':
+          setMode('rain');
+          break;
+        case 'Digit7':
+          setMode('wind');
+          break;
+        case 'Digit8':
+          setMode('forest');
+          break;
+        case 'Digit9':
+          setMode('tide');
           break;
         case 'KeyM':
           toggleMute();

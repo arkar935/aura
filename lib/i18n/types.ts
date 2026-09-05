@@ -145,6 +145,30 @@ export interface TranslationDictionary {
       tagline: string;
       beatType: string;
     };
+    rain: {
+      name: string;
+      subtitle: string;
+      tagline: string;
+      beatType: string;
+    };
+    wind: {
+      name: string;
+      subtitle: string;
+      tagline: string;
+      beatType: string;
+    };
+    forest: {
+      name: string;
+      subtitle: string;
+      tagline: string;
+      beatType: string;
+    };
+    tide: {
+      name: string;
+      subtitle: string;
+      tagline: string;
+      beatType: string;
+    };
   };
   visualizer: {
     title: string;

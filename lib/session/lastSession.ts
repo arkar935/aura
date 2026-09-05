@@ -5,6 +5,7 @@
  */
 
 import {
+  SOUNDSCAPE_MODES,
   SoundEngineState,
   SoundscapeMode,
   SoundscapePresetBlueprint,
@@ -26,8 +27,6 @@ export interface LastSessionV1 {
 
 export type LastSession = LastSessionV1;
 
-const VALID_MODES: SoundscapeMode[] = ['focus', 'relax', 'sleep', 'flow', 'abyss'];
-
 let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 
 export function getLastSession(): LastSession | null {
@@ -37,7 +36,7 @@ export function getLastSession(): LastSession | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<LastSessionV1>;
     if (!parsed || parsed.v !== LAST_SESSION_VERSION) return null;
-    if (!parsed.mode || !VALID_MODES.includes(parsed.mode)) return null;
+    if (!parsed.mode || !SOUNDSCAPE_MODES.includes(parsed.mode)) return null;
     if (!parsed.mix || typeof parsed.mix !== 'object') return null;
     if (typeof parsed.sitModuleId !== 'string' || !parsed.sitModuleId) return null;
     const minutes =

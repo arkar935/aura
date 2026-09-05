@@ -130,7 +130,7 @@ export function playSolfeggioTone(freq: number, duration = 3.5) {
 /**
  * Play a procedural 3.5s micro-audition for any soundscape mode
  */
-export function playModeAudition(mode: 'focus' | 'relax' | 'sleep' | 'flow' | 'abyss') {
+export function playModeAudition(mode: 'focus' | 'relax' | 'sleep' | 'flow' | 'abyss' | 'rain' | 'wind' | 'forest' | 'tide') {
   if (typeof window === 'undefined') return;
 
   try {
@@ -156,6 +156,10 @@ export function playModeAudition(mode: 'focus' | 'relax' | 'sleep' | 'flow' | 'a
       sleep: { carrier: 104, beat: 2.5, drone: [65.41, 98, 130.81], filter: 210 },
       flow: { carrier: 196, beat: 18.5, drone: [174.61, 261.63, 329.63], filter: 620 },
       abyss: { carrier: 55, beat: 1.8, drone: [43.65, 65.41, 73.42], filter: 180 },
+      rain: { carrier: 118, beat: 0.8, drone: [98, 146.83, 196], filter: 780 },
+      wind: { carrier: 156, beat: 3.2, drone: [130.81, 196, 261.63], filter: 1680 },
+      forest: { carrier: 132, beat: 5.0, drone: [98, 146.83, 196], filter: 640 },
+      tide: { carrier: 86, beat: 0.22, drone: [65.41, 98, 130.81], filter: 210 },
     };
 
     const cfg = modeConfigs[mode];

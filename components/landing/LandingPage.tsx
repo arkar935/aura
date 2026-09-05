@@ -108,7 +108,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
     setTimeout(() => setPulseActive(false), 2800);
   };
 
-  const handleAuditionMode = (mode: 'focus' | 'relax' | 'sleep' | 'flow' | 'abyss') => {
+  const handleAuditionMode = (mode: 'focus' | 'relax' | 'sleep' | 'flow' | 'abyss' | 'rain' | 'wind' | 'forest' | 'tide') => {
     setActiveAuditionMode(mode);
     playModeAudition(mode);
     setTimeout(() => {
@@ -474,8 +474,8 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             </p>
           </div>
 
-          {/* 5 Procedural Mode Audition Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 font-mono">
+          {/* Procedural Mode Audition Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3 font-mono">
             {[
               {
                 id: 'focus' as const,
@@ -516,6 +516,38 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 carrier: '55 Hz',
                 desc: isBurmese ? 'နက်ရှိုင်းပြီး နှေးကွေးသော အသံ' : 'Very slow and deep',
                 tag: 'Sub-delta',
+              },
+              {
+                id: 'rain' as const,
+                name: isBurmese ? 'မိုးသံ' : 'Rain',
+                hz: '0.8 Hz',
+                carrier: '118 Hz',
+                desc: isBurmese ? 'နူးညံ့သော မိုးသံ' : 'Soft rain bed',
+                tag: 'Rain',
+              },
+              {
+                id: 'wind' as const,
+                name: isBurmese ? 'လေသံ' : 'Wind',
+                hz: '3.2 Hz',
+                carrier: '156 Hz',
+                desc: isBurmese ? 'ပွင့်လင်းသော လေ' : 'Open airy filter',
+                tag: 'Wind',
+              },
+              {
+                id: 'forest' as const,
+                name: isBurmese ? 'သစ်တော' : 'Forest',
+                hz: '5.0 Hz',
+                carrier: '132 Hz',
+                desc: isBurmese ? 'ရွက်ကြွေအလွှာ' : 'Canopy grain',
+                tag: 'Forest',
+              },
+              {
+                id: 'tide' as const,
+                name: isBurmese ? 'ဒီရေ' : 'Tide',
+                hz: '0.22 Hz',
+                carrier: '86 Hz',
+                desc: isBurmese ? 'နှေးကွေးသော ဒီရေ' : 'Slow filtered swell',
+                tag: 'Tide',
               },
             ].map(item => {
               const isAuditioning = activeAuditionMode === item.id;

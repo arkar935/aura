@@ -7,6 +7,7 @@ import {
   createRainNoiseBuffer,
   createWhiteNoiseBuffer,
   createWindNoiseBuffer,
+  createTideNoiseBuffer,
   createAmbientNatureBuffer,
 } from './noise-generator';
 import { needsMediaElementOutput } from './iosDetect';
@@ -157,6 +158,7 @@ export class AudioEngine {
     this.noiseBuffers.set('brown', createBrownNoiseBuffer(this.ctx, 6));
     this.noiseBuffers.set('rain', createRainNoiseBuffer(this.ctx, 6));
     this.noiseBuffers.set('wind', createWindNoiseBuffer(this.ctx, 8));
+    this.noiseBuffers.set('tide', createTideNoiseBuffer(this.ctx, 8));
 
     // Setup Subsystems
     this.setupBinauralSubsystem();
@@ -503,8 +505,8 @@ export class AudioEngine {
     this.scheduleNextDroneChord();
     this.startSpatialLfo();
 
-    // If in Abyss mode, activate granular sub-bass synthesis
-    if (this.currentMode === 'abyss' && this.granularEngine) {
+    // Granular layer for abyss (sub) and forest (canopy)
+    if ((this.currentMode === 'abyss' || this.currentMode === 'forest') && this.granularEngine) {
       this.granularEngine.start();
     }
   }
@@ -539,6 +541,11 @@ export class AudioEngine {
   public setMode(mode: SoundscapeMode): void {
     this.currentMode = mode;
     const preset = MODE_PRESETS[mode];
+    const modeTexture = preset.granularTexture
+      ?? (mode === 'abyss' ? 'sub_abyss' : mode === 'forest' ? 'forest_canopy' : undefined);
+    if (modeTexture) {
+      this.setGranularTexture(modeTexture);
+    }
 
     this.carrierFrequency = preset.carrierFreq;
     this.beatOffsetFrequency = preset.beatFreq;
@@ -566,9 +573,17 @@ export class AudioEngine {
         this.startNoisePlayback(preset.noiseType);
       }
 
-      // Handle Granular Subsystem based on mode
+      // Handle Granular Subsystem based on mode (abyss + forest canopy)
       if (this.granularEngine) {
-        if (mode === 'abyss') {
+        const texture = preset.granularTexture
+          ?? (mode === 'abyss' ? 'sub_abyss' : mode === 'forest' ? 'forest_canopy' : undefined);
+        if (texture) {
+          this.setGranularTexture(texture);
+          if (texture === 'forest_canopy') {
+            this.granularEngine.setFilterCutoff(980);
+          } else {
+            this.granularEngine.setFilterCutoff(240);
+          }
           if (this.isRunning) {
             this.granularEngine.start();
           }

@@ -1,10 +1,10 @@
 'use client';
 
 import React from 'react';
-import { SoundscapeMode } from '@/lib/audio/types';
+import { SOUNDSCAPE_MODES, SoundscapeMode } from '@/lib/audio/types';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { PlayingDot } from '@/components/ui/PlayingDot';
-import { Sparkles, Moon, Sun, Wind, Layers } from 'lucide-react';
+import { Sparkles, Moon, Sun, Wind, Layers, CloudRain, Trees, Waves, Cloud } from 'lucide-react';
 
 interface ModeSwitcherProps {
   currentMode: SoundscapeMode;
@@ -20,6 +20,10 @@ const MODE_ICONS: Record<SoundscapeMode, React.ComponentType<{ className?: strin
   sleep: Moon,
   flow: Sparkles,
   abyss: Layers,
+  rain: CloudRain,
+  wind: Cloud,
+  forest: Trees,
+  tide: Waves,
 };
 
 const MODE_KEYS: Record<SoundscapeMode, string> = {
@@ -28,6 +32,10 @@ const MODE_KEYS: Record<SoundscapeMode, string> = {
   sleep: '3',
   flow: '4',
   abyss: '5',
+  rain: '6',
+  wind: '7',
+  forest: '8',
+  tide: '9',
 };
 
 export function ModeSwitcher({
@@ -38,7 +46,7 @@ export function ModeSwitcher({
   onOpenPicker,
 }: ModeSwitcherProps) {
   const { t } = useLanguage();
-  const modes: SoundscapeMode[] = ['focus', 'relax', 'sleep', 'flow', 'abyss'];
+  const modes = SOUNDSCAPE_MODES;
 
   if (variant === 'current') {
     const modeTranslation = t.modes[currentMode];
@@ -65,7 +73,7 @@ export function ModeSwitcher({
   }
 
   return (
-    <div id="mode-switcher" className="w-full max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-zinc-200 dark:bg-white/10 border border-zinc-200 dark:border-white/10 shadow-sm">
+    <div id="mode-switcher" className="w-full max-w-6xl mx-auto grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-zinc-200 dark:bg-white/10 border border-zinc-200 dark:border-white/10 shadow-sm">
       {modes.map((modeKey, idx) => {
         const modeTranslation = t.modes[modeKey];
         const isActive = currentMode === modeKey;
