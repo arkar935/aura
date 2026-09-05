@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
@@ -49,7 +50,10 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
   const [activeAuditionMode, setActiveAuditionMode] = useState<string | null>(null);
   const [activeSolfeggio, setActiveSolfeggio] = useState<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-  const [learnMoreOpen, setLearnMoreOpen] = useState<boolean>(false);
+  const [learnMoreOpen, setLearnMoreOpen] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.location.hash === '#learn-more';
+  });
   const [clockPhase, setClockPhase] = useState<
     'dawn' | 'morning' | 'afternoon' | 'evening' | 'night'
   >('morning');
@@ -102,6 +106,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
     return () => clearInterval(timer);
   }, []);
 
+
   const handleTestPulse = () => {
     setPulseActive(true);
     playHarmonicPulse(432);
@@ -124,14 +129,6 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
     }, 3500);
   };
 
-  const scrollToSection = (id: string) => {
-    setMobileMenuOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-    }
-  };
-
   return (
     <div
       className={`min-h-screen w-full bg-[#F9F9F8] text-[#0A0A0A] dark:bg-[#070709] dark:text-[#EDEDED] transition-colors duration-200 selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black ${
@@ -144,8 +141,14 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
       <header className="sticky top-0 z-50 w-full border-b border-black/10 dark:border-white/10 bg-[#F9F9F8]/95 dark:bg-[#070709]/95 backdrop-blur-md transition-colors duration-200 pt-[env(safe-area-inset-top)]">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 min-h-14 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })}
+            <Link
+              href="/"
+              onClick={(e) => {
+                if (window.location.pathname === '/') {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+                }
+              }}
               className="tap-target flex items-center gap-2.5 group text-left shrink-0"
               aria-label="Aura Home"
             >
@@ -160,19 +163,20 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   {t.chrome.studioSubtitle}
                 </span>
               </div>
-            </button>
+            </Link>
           </div>
 
           <nav className="hidden lg:flex items-center gap-1 text-sm text-zinc-600 dark:text-zinc-400">
-            <button
+            <a
+              href="#learn-more"
               onClick={() => {
                 setLearnMoreOpen(true);
-                requestAnimationFrame(() => scrollToSection('learn-more'));
+                setMobileMenuOpen(false);
               }}
               className="tap-target px-3 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
             >
               {t.chrome.learnMore}
-            </button>
+            </a>
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -237,16 +241,16 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     {isDark ? t.chrome.day : t.chrome.night}
                   </button>
                 </div>
-                <button
+                <a
+                  href="#learn-more"
                   onClick={() => {
                     setMobileMenuOpen(false);
                     setLearnMoreOpen(true);
-                    requestAnimationFrame(() => scrollToSection('learn-more'));
                   }}
                   className="tap-target w-full px-4 border border-black/10 dark:border-white/10 text-sm inline-flex items-center justify-center"
                 >
                   {t.chrome.learnMore}
-                </button>
+                </a>
               </nav>
             </motion.div>
           )}
@@ -325,15 +329,13 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   <span>{pulseActive ? t.chrome.chimeActive : t.chrome.chime}</span>
                 </button>
 
-                <button
-                  onClick={() => {
-                    setLearnMoreOpen(true);
-                    requestAnimationFrame(() => scrollToSection('learn-more'));
-                  }}
+                <a
+                  href="#learn-more"
+                  onClick={() => setLearnMoreOpen(true)}
                   className="tap-target px-3 text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white text-sm underline underline-offset-4 transition-colors"
                 >
                   {t.chrome.learnMore}
-                </button>
+                </a>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-4 border-t border-black/10 dark:border-white/10 text-sm">
@@ -425,24 +427,30 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
           </div>
 
           <div className="mt-8 flex justify-center">
-            <button
-              type="button"
-              onClick={() => {
-                setLearnMoreOpen(prev => !prev);
-                if (!learnMoreOpen) {
-                  requestAnimationFrame(() => scrollToSection('learn-more'));
-                }
-              }}
-              className="tap-target px-4 text-sm underline underline-offset-4 text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white"
-            >
-              {learnMoreOpen ? t.chrome.learnLess : t.chrome.learnMore}
-            </button>
+            {learnMoreOpen ? (
+              <button
+                type="button"
+                onClick={() => setLearnMoreOpen(false)}
+                className="tap-target px-4 text-sm underline underline-offset-4 text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white"
+              >
+                {t.chrome.learnLess}
+              </button>
+            ) : (
+              <a
+                href="#learn-more"
+                onClick={() => setLearnMoreOpen(true)}
+                className="tap-target px-4 text-sm underline underline-offset-4 text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white"
+              >
+                {t.chrome.learnMore}
+              </a>
+            )}
           </div>
         </div>
       </section>
 
-      {learnMoreOpen && (
       <div id="learn-more">
+      {learnMoreOpen && (
+      <>
       {/* Clock (moved off the header) */}
       <section className="w-full border-b border-black/10 dark:border-white/10 bg-white/40 dark:bg-[#070709]/40">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-4 flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
@@ -1044,8 +1052,9 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
           </div>
         </div>
       </section>
-      </div>
+      </>
       )}
+      </div>
 
       <footer className="w-full bg-[#F9F9F8] dark:bg-[#070709] py-8 text-sm text-zinc-600 dark:text-zinc-400">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -1054,7 +1063,15 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             <span className="text-zinc-400">·</span>
             <span>{isBurmese ? 'တိတ်ဆိတ်သော အသံ၊ ဤ browser တွင်' : 'Quiet sound, in the browser'}</span>
           </div>
-          <div className="text-zinc-500">2026</div>
+          <div className="flex items-center gap-4">
+            <a href="/privacy" className="hover:text-black dark:hover:text-white underline underline-offset-4">
+              {isBurmese ? 'ကိုယ်ရေးလုံခြုံမှု' : 'Privacy'}
+            </a>
+            <a href="/support" className="hover:text-black dark:hover:text-white underline underline-offset-4">
+              {isBurmese ? 'အကူအညီ' : 'Support'}
+            </a>
+            <span className="text-zinc-500">2026</span>
+          </div>
         </div>
       </footer>
     </div>

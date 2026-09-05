@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { TIMER_PRESETS } from '@/lib/audio/presets';
 import { TimerState } from '@/lib/audio/types';
 import {
@@ -62,10 +62,6 @@ export function SessionTimer({
   });
   /** Phone: collapse dense WORK/REST panel until Adjust. Desktop stays expanded. */
   const [phoneExpanded, setPhoneExpanded] = useState(false);
-
-  useEffect(() => {
-    if (!isMobile) setPhoneExpanded(false);
-  }, [isMobile]);
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);

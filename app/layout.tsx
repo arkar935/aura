@@ -1,17 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Analytics } from '@vercel/analytics/next';
-import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import { ThemeProvider } from '@/lib/theme/ThemeContext';
 import { LanguageProvider } from '@/lib/i18n/LanguageContext';
 import { MotionProvider } from '@/components/MotionProvider';
 import { PwaRegister } from '@/components/PwaRegister';
+import { VercelInsights } from '@/components/VercelInsights';
 import { fontSans, fontDisplay, fontMono, fontBurmese } from '@/lib/fonts';
 
-const siteUrl = process.env.APP_URL
-  || (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'http://localhost:3000');
+const siteUrl = 'https://auraon.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -32,12 +28,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Aura — Quiet studio',
     description: 'Quiet soundscapes and sitting practice in the browser.',
+    url: 'https://auraon.vercel.app/',
     type: 'website',
+    images: [{ url: 'https://auraon.vercel.app/opengraph-image' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Aura — Quiet studio',
     description: 'Quiet soundscapes and sitting practice in the browser.',
+    images: ['https://auraon.vercel.app/opengraph-image'],
   },
 };
 
@@ -69,8 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <LanguageProvider>
               {children}
               <PwaRegister />
-              <Analytics />
-              <SpeedInsights />
+              <VercelInsights />
             </LanguageProvider>
           </ThemeProvider>
         </MotionProvider>
