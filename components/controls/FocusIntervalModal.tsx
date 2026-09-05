@@ -206,8 +206,8 @@ export function FocusIntervalModal({
                 {/* Visual Ratio Balance Indicator */}
                 <div className="pt-2 space-y-1">
                   <div className="flex justify-between text-[10px] font-mono text-zinc-500">
-                    <span>{isBurmese ? 'အလုပ်' : 'WORK'} ({workPercent}%)</span>
-                    <span>{isBurmese ? 'အနား' : 'REST'} ({restPercent}%)</span>
+                    <span>{t.focusInterval.workPhase} ({workPercent}%)</span>
+                    <span>{t.focusInterval.restPhase} ({restPercent}%)</span>
                   </div>
                   <div className="w-full h-2 rounded-xs overflow-hidden flex border border-black/10 dark:border-white/10">
                     <div
@@ -286,7 +286,7 @@ export function FocusIntervalModal({
                   {isBurmese ? '၃။ အနားယူချိန် အသံ' : '3. Rest Sound (Rest Phase)'}
                 </label>
                 <span className="text-[10px] font-mono text-zinc-400">
-                  {isBurmese ? 'အနားယူသံ' : 'REST'}
+                  {t.focusInterval.restPhase}
                 </span>
               </div>
 
