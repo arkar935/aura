@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.auraon.vercel.app"
+        }
+      ],
+      "destination": "https://auraon.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
+}

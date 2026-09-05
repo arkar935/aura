@@ -482,7 +482,7 @@ export function TreeVisualizer({
   };
 
   return (
-    <div className="relative w-full h-full min-h-[480px] flex flex-col items-center justify-center select-none overflow-hidden bg-[#fafafa] dark:bg-[#050505] transition-colors duration-300">
+    <div className="relative w-full h-full min-h-[480px] flex flex-col items-center justify-center select-none overflow-hidden bg-[#fafafa] dark:bg-[#050505] transition-colors duration-300" role="img" aria-label="Bodhi tree progression">
       {/* 3D Canvas Scene */}
       <Canvas
         camera={{ position: [0, 0.4, 6.8], fov: 42 }}

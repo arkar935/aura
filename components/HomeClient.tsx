@@ -54,7 +54,7 @@ export function HomeClient() {
   const [currentView, setCurrentView] = useState<'landing' | 'app'>(initialView);
 
   return (
-    <main className="w-full min-h-screen min-h-[100dvh] overflow-x-clip bg-[#F9F9F8] dark:bg-[#070709] transition-colors duration-200">
+    <main id="main" className="w-full min-h-screen min-h-[100dvh] overflow-x-clip bg-[#F9F9F8] dark:bg-[#070709] transition-colors duration-200">
       {currentView === 'landing' ? (
         <LandingPage onLaunchEngine={() => setCurrentView('app')} />
       ) : (

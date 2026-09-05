@@ -16,9 +16,9 @@ export const metadata: Metadata = {
 
 export default function SupportPage() {
   return (
-    <main className="min-h-screen min-h-[100dvh] bg-[#F9F9F8] text-[#0A0A0A] dark:bg-[#070709] dark:text-[#EDEDED]">
+    <main id="main" className="min-h-screen min-h-[100dvh] bg-[#F9F9F8] text-[#0A0A0A] dark:bg-[#070709] dark:text-[#EDEDED]">
       <div className="mx-auto max-w-2xl px-4 sm:px-8 py-16 sm:py-24 space-y-10">
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
           <Link href="/" className="underline underline-offset-4 hover:text-black dark:hover:text-white">
             Aura
           </Link>
@@ -85,7 +85,7 @@ export default function SupportPage() {
           </dl>
         </section>
 
-        <p className="text-sm text-zinc-500 pt-4">
+        <p className="text-sm text-zinc-600 dark:text-zinc-400 pt-4">
           <Link href="/privacy" className="underline underline-offset-4 hover:text-black dark:hover:text-white">
             Privacy
           </Link>

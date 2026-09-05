@@ -507,7 +507,7 @@ export function FrequencySpectrumView({
             isExpanded ? 'h-32 sm:h-44' : 'h-16 sm:h-20'
           }`}
         >
-          <canvas ref={canvasRef} className="block w-full h-full" />
+          <canvas ref={canvasRef} className="block w-full h-full" role="img" aria-label="Frequency spectrum" />
         </div>
       </div>
     </div>

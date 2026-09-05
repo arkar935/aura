@@ -159,7 +159,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 <span className="font-semibold tracking-tight text-black dark:text-white text-sm">
                   Aura
                 </span>
-                <span className="text-xs text-zinc-500 hidden sm:inline truncate">
+                <span className="text-xs text-zinc-600 dark:text-zinc-400 hidden sm:inline truncate">
                   {t.chrome.studioSubtitle}
                 </span>
               </div>
@@ -186,7 +186,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
               aria-label={t.app.languageToggle}
               className="hidden sm:inline-flex tap-target px-3 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-sm text-black dark:text-white transition-colors items-center gap-1.5"
             >
-              <Languages className="w-4 h-4 text-zinc-500" />
+              <Languages className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
               <span className="font-medium">{isBurmese ? 'မြန်မာ' : 'EN'}</span>
             </button>
 
@@ -279,7 +279,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             {/* Left Flank (60% / 7 cols) */}
             <div className="md:col-span-7 lg:col-span-7 flex flex-col justify-between space-y-6 sm:space-y-8">
               <div className="space-y-4 min-w-0">
-                <p className="text-sm text-zinc-500">
+                <p className="text-sm text-zinc-600 dark:text-zinc-400">
                   {isBurmese ? 'Browser ထဲတွင် တိတ်ဆိတ်သော အသံ' : 'Quiet sound in the browser'}
                 </p>
 
@@ -340,19 +340,19 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-4 border-t border-black/10 dark:border-white/10 text-sm">
                 <div className="p-3 bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/5 min-w-0">
-                  <span className="text-xs text-zinc-500 block">{isBurmese ? 'အသံ' : 'Audio'}</span>
+                  <span className="text-xs text-zinc-600 dark:text-zinc-400 block">{isBurmese ? 'အသံ' : 'Audio'}</span>
                   <span className="font-medium text-black dark:text-white">
                     {isBurmese ? 'Web Audio၊ ဖိုင်မရှိ' : 'Web Audio, no files'}
                   </span>
                 </div>
                 <div className="p-3 bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/5 min-w-0">
-                  <span className="text-xs text-zinc-500 block">{isBurmese ? 'ဘာသာစကား' : 'Language'}</span>
+                  <span className="text-xs text-zinc-600 dark:text-zinc-400 block">{isBurmese ? 'ဘာသာစကား' : 'Language'}</span>
                   <span className="font-medium text-black dark:text-white">
                     {isBurmese ? 'အင်္ဂလိပ် နှင့် မြန်မာ' : 'English and Burmese'}
                   </span>
                 </div>
                 <div className="p-3 bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/5 min-w-0">
-                  <span className="text-xs text-zinc-500 block">{isBurmese ? 'လေ့ကျင့်မှု' : 'Practice'}</span>
+                  <span className="text-xs text-zinc-600 dark:text-zinc-400 block">{isBurmese ? 'လေ့ကျင့်မှု' : 'Practice'}</span>
                   <span className="font-medium text-black dark:text-white">Zen · Theravāda</span>
                 </div>
               </div>
@@ -363,12 +363,12 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
               <div className="relative w-full h-[280px] sm:h-[340px] md:h-[360px] lg:h-full min-h-[280px] overflow-hidden">
                 <InteractiveHeroCanvas isDark={isDark} />
               </div>
-              <div className="p-2.5 border-t border-black/10 dark:border-white/10 font-mono text-[10px] text-zinc-500 flex items-center justify-between bg-zinc-50 dark:bg-black/40">
+              <div className="p-2.5 border-t border-black/10 dark:border-white/10 font-mono text-[10px] text-zinc-600 dark:text-zinc-400 flex items-center justify-between bg-zinc-50 dark:bg-black/40">
                 <span className="flex items-center gap-1.5 text-sm">
                   <Activity className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                   <span>{isBurmese ? 'တိုက်ရိုက် မြင်ကွင်း' : 'Live visualizer'}</span>
                 </span>
-                <span className="text-zinc-400 dark:text-zinc-500 text-sm">
+                <span className="text-zinc-600 dark:text-zinc-400 text-sm">
                   {isBurmese ? 'လှုပ်၍ ပြောင်းကြည့်ပါ' : 'Move to shift'}
                 </span>
               </div>
@@ -383,7 +383,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
       <section className="w-full border-b border-black/10 dark:border-white/10 bg-[#F4F4F2]/70 dark:bg-[#0A0A0E]/70">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-14">
           <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
               {isBurmese ? 'အသုံးပြုပုံ' : 'How it works'}
             </p>
             <h2 className="text-2xl sm:text-3xl font-serif text-black dark:text-white font-medium">
@@ -398,7 +398,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
             <div className="p-5 sm:p-6 bg-white dark:bg-[#08080C] border border-black/10 dark:border-white/10 flex flex-col justify-between space-y-3">
-              <Headphones className="w-4 h-4 text-zinc-400" />
+              <Headphones className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
               <h3 className="text-xl font-serif text-black dark:text-white font-medium">
                 {t.chrome.cardListenTitle}
               </h3>
@@ -407,7 +407,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
               </p>
             </div>
             <div className="p-5 sm:p-6 bg-white dark:bg-[#08080C] border border-black/10 dark:border-white/10 flex flex-col justify-between space-y-3">
-              <Compass className="w-4 h-4 text-zinc-400" />
+              <Compass className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
               <h3 className="text-xl font-serif text-black dark:text-white font-medium">
                 {t.chrome.cardPracticeTitle}
               </h3>
@@ -416,7 +416,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
               </p>
             </div>
             <div className="p-5 sm:p-6 bg-white dark:bg-[#08080C] border border-black/10 dark:border-white/10 flex flex-col justify-between space-y-3">
-              <Sliders className="w-4 h-4 text-zinc-400" />
+              <Sliders className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
               <h3 className="text-xl font-serif text-black dark:text-white font-medium">
                 {t.chrome.cardMixTitle}
               </h3>
@@ -454,7 +454,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
       {/* Clock (moved off the header) */}
       <section className="w-full border-b border-black/10 dark:border-white/10 bg-white/40 dark:bg-[#070709]/40">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-4 flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
-          <Clock className="w-4 h-4 text-zinc-400" />
+          <Clock className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
           <span className="tabular-nums" suppressHydrationWarning>{currentTimeStr || '—'}</span>
           <span className="text-zinc-300 dark:text-zinc-700">·</span>
           <span suppressHydrationWarning>{clockPhaseLabel[clockPhase]}</span>
@@ -469,7 +469,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 border-b border-black/10 dark:border-white/10 gap-2">
             <div>
-              <p className="text-sm text-zinc-500 mb-1 flex items-center gap-1.5">
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-1 flex items-center gap-1.5">
                 <Headphones className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                 <span>{isBurmese ? 'နမူနာ နားဆင်ရန်' : 'Hear a short sample'}</span>
               </p>
@@ -477,7 +477,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 {isBurmese ? 'အသံပုံစံ ငါးမျိုး' : 'Five modes, a few seconds each'}
               </h2>
             </div>
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
               {isBurmese ? 'ကတ်တစ်ခုကို နှိပ်၍ ၃.၅ စက္ကန့် နားထောင်ပါ' : 'Tap a mode to hear about 3.5 seconds'}
             </p>
           </div>
@@ -576,7 +576,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                       className={`text-[9px] px-1.5 py-0.5 border ${
                         isAuditioning
                           ? 'border-white/30 text-white dark:border-black/30 dark:text-black'
-                          : 'border-black/10 dark:border-white/10 text-zinc-500'
+                          : 'border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400'
                       }`}
                     >
                       {item.tag}
@@ -589,7 +589,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     </div>
                     <div
                       className={`text-[10px] ${
-                        isAuditioning ? 'text-zinc-300 dark:text-zinc-700' : 'text-zinc-500'
+                        isAuditioning ? 'text-zinc-300 dark:text-zinc-700' : 'text-zinc-600 dark:text-zinc-400'
                       }`}
                     >
                       {isBurmese ? 'အခြေခံသံ' : 'Tone'}: {item.carrier}
@@ -607,7 +607,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     className={`pt-2 border-t flex items-center justify-between text-[10px] ${
                       isAuditioning
                         ? 'border-white/20 dark:border-black/20 text-white dark:text-black'
-                        : 'border-black/5 dark:border-white/5 text-zinc-500 group-hover:text-black dark:group-hover:text-white'
+                        : 'border-black/5 dark:border-white/5 text-zinc-600 dark:text-zinc-400 group-hover:text-black dark:group-hover:text-white'
                     }`}
                   >
                     <span className="flex items-center gap-1">
@@ -625,12 +625,12 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
           <div className="p-4 sm:p-5 border border-black/10 dark:border-white/10 bg-white/70 dark:bg-[#09090C] space-y-3 font-mono">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
               <div className="flex items-center gap-2">
-                <Music className="w-3.5 h-3.5 text-zinc-500" />
+                <Music className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400" />
                 <span className="font-semibold tracking-tight text-black dark:text-white">
                   {isBurmese ? 'ညှိသံ ကြိမ်နှုန်းများ' : 'Tuning tones'}
                 </span>
               </div>
-              <span className="text-xs text-zinc-500">
+              <span className="text-xs text-zinc-600 dark:text-zinc-400">
                 {isBurmese ? 'စင်ကြယ်သော သံလှိုင်းနှင့် တိတ်ဆိတ်သော ပဲ့တင်သံ' : 'Sine tone with a quiet harmonic overtone'}
               </span>
             </div>
@@ -660,7 +660,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     }`}
                   >
                     <span className="text-[11px] font-bold">{sol.name}</span>
-                    <span className="text-[9px] text-zinc-500 uppercase">{sol.label}</span>
+                    <span className="text-[9px] text-zinc-600 dark:text-zinc-400 uppercase">{sol.label}</span>
                   </button>
                 );
               })}
@@ -676,14 +676,14 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-black/10 dark:border-white/10 gap-4">
             <div>
-              <p className="text-sm text-zinc-500 mb-1">
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-1">
                 {isBurmese ? 'အသံ ဘယ်လိုထွက်သလဲ' : 'How sound is made'}
               </p>
               <h2 className="text-2xl sm:text-3xl font-serif text-black dark:text-white font-medium">
                 {isBurmese ? 'အသံစနစ် အပိုင်းများ' : 'Six parts, all on this device'}
               </h2>
             </div>
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
               {isBurmese ? 'Browser ထဲတွင်သာ လည်ပတ်သည်' : 'Runs in the browser'}
             </p>
           </div>
@@ -695,7 +695,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
               <div className="space-y-3">
                 <div className="flex items-center justify-between font-mono text-xs">
                   <span className="text-black dark:text-white font-bold">[01]</span>
-                  <Radio className="w-4 h-4 text-zinc-500" />
+                  <Radio className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
                 </div>
                 <h3 className="text-lg font-serif italic text-black dark:text-white font-semibold">
                   {isBurmese ? 'ဤ browser တွင် တိုက်ရိုက် ဖန်တီးသော အသံ' : 'Sound made in this browser'}
@@ -706,7 +706,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     : 'No audio files. Brownian and pink noise, built as you listen.'}
                 </p>
               </div>
-              <div className="font-mono text-[10px] text-zinc-500 pt-2 border-t border-black/5 dark:border-white/5">
+              <div className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400 pt-2 border-t border-black/5 dark:border-white/5">
                 {isBurmese ? 'ဒေတာ လွှဲပြောင်းမှု မရှိ' : 'No streaming · small buffers'}
               </div>
             </div>
@@ -727,7 +727,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     : 'A spectrum view of the mix.'}
                 </p>
               </div>
-              <div className="font-mono text-[10px] text-zinc-500 pt-2 border-t border-black/5 dark:border-white/5">
+              <div className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400 pt-2 border-t border-black/5 dark:border-white/5">
                 {isBurmese ? '၁၆ Hz – ၁၆ kHz' : '16 Hz – 16 kHz'}
               </div>
             </div>
@@ -748,7 +748,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     : 'A 24-hour curve from the wake and sleep times you set.'}
                 </p>
               </div>
-              <div className="font-mono text-[10px] text-zinc-500 pt-2 border-t border-black/5 dark:border-white/5">
+              <div className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400 pt-2 border-t border-black/5 dark:border-white/5">
                 {isBurmese ? 'နိုးထချိန် / အိပ်ချိန်' : 'Wake and sleep times'}
               </div>
             </div>
@@ -769,7 +769,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     : 'Zen and Theravāda sits, with an optional breath guide.'}
                 </p>
               </div>
-              <div className="font-mono text-[10px] text-zinc-500 pt-2 border-t border-black/5 dark:border-white/5">
+              <div className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400 pt-2 border-t border-black/5 dark:border-white/5">
                 {t.chrome.traditions}
               </div>
             </div>
@@ -790,7 +790,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     : 'A 3D Bodhi tree that grows with how often you sit.'}
                 </p>
               </div>
-              <div className="font-mono text-[10px] text-zinc-500 pt-2 border-t border-black/5 dark:border-white/5">
+              <div className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400 pt-2 border-t border-black/5 dark:border-white/5">
                 Three.js · {isBurmese ? 'အဆင့် ၅ ဆင့်' : 'five stages'}
               </div>
             </div>
@@ -811,7 +811,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     : 'Sitting data stays on this device. Page traffic uses Vercel’s cookieless Analytics only — no ad trackers.'}
                 </p>
               </div>
-              <div className="font-mono text-[10px] text-zinc-500 pt-2 border-t border-black/5 dark:border-white/5">
+              <div className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400 pt-2 border-t border-black/5 dark:border-white/5">
                 {isBurmese ? 'လေ့ကျင့်မှု ဒေသခံ · cookieless analytics' : 'Practice local · cookieless analytics'}
               </div>
             </div>
@@ -833,7 +833,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
       >
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
           <div className="max-w-3xl mb-12">
-            <p className="text-sm text-zinc-500 mb-2">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">
               {isBurmese ? 'နှိုင်းယှဉ် လေ့လာချက်' : 'Two lineages, side by side'}
             </p>
             <h2 className="text-3xl sm:text-4xl font-serif text-black dark:text-white font-medium mb-4">
@@ -860,11 +860,11 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                       MAHĀYĀNA ZEN (曹洞宗)
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-zinc-500">SŌTŌ / RINZAI</span>
+                  <span className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400">SŌTŌ / RINZAI</span>
                 </div>
 
                 <div className="space-y-1">
-                  <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">
+                  <span className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400 uppercase tracking-wider block">
                     {isBurmese ? 'အနှစ်သာရ' : 'Premise'}
                   </span>
                   <h3 className="text-xl font-serif italic text-black dark:text-white font-medium">
@@ -879,7 +879,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 </p>
 
                 <div className="space-y-2 pt-2">
-                  <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">
+                  <span className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400 uppercase tracking-wider block">
                     {isBurmese ? 'နည်းလမ်း' : 'How attention works'}
                   </span>
                   <div className="p-3 bg-zinc-50 dark:bg-black/60 border border-black/5 dark:border-white/5 font-mono text-xs text-zinc-800 dark:text-zinc-200">
@@ -889,7 +889,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
 
                 {/* Badges */}
                 <div className="pt-2">
-                  <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block mb-2">
+                  <span className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400 uppercase tracking-wider block mb-2">
                     {isBurmese ? 'ဝေါဟာရ' : 'Terms'}
                   </span>
                   <div className="flex flex-wrap gap-1.5 font-mono text-[10px]">
@@ -909,7 +909,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-black/10 dark:border-white/10 font-mono text-[10px] text-zinc-500">
+              <div className="pt-4 border-t border-black/10 dark:border-white/10 font-mono text-[10px] text-zinc-600 dark:text-zinc-400">
                 {isBurmese ? 'အစဉ်အလာ' : 'Lineage'}: Bodhidharma → Dōgen Zenji → Keizan Jōkin
               </div>
             </div>
@@ -924,11 +924,11 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                       MYANMAR THERAVĀDA (ထေရဝါဒ ဝိပဿနာ)
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-zinc-500">MAHĀSI / LEDI / MOGOK</span>
+                  <span className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400">MAHĀSI / LEDI / MOGOK</span>
                 </div>
 
                 <div className="space-y-1">
-                  <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">
+                  <span className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400 uppercase tracking-wider block">
                     {isBurmese ? 'အနှစ်သာရ' : 'Premise'}
                   </span>
                   <h3 className="text-xl font-serif italic text-black dark:text-white font-medium">
@@ -943,7 +943,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 </p>
 
                 <div className="space-y-2 pt-2">
-                  <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">
+                  <span className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400 uppercase tracking-wider block">
                     {isBurmese ? 'နည်းလမ်း' : 'How attention works'}
                   </span>
                   <div className="p-3 bg-zinc-50 dark:bg-black/60 border border-black/5 dark:border-white/5 font-mono text-xs text-zinc-800 dark:text-zinc-200">
@@ -953,7 +953,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
 
                 {/* Badges */}
                 <div className="pt-2">
-                  <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block mb-2">
+                  <span className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400 uppercase tracking-wider block mb-2">
                     {isBurmese ? 'ဝေါဟာရ' : 'Terms'}
                   </span>
                   <div className="flex flex-wrap gap-1.5 font-mono text-[10px]">
@@ -973,7 +973,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-black/10 dark:border-white/10 font-mono text-[10px] text-zinc-500">
+              <div className="pt-4 border-t border-black/10 dark:border-white/10 font-mono text-[10px] text-zinc-600 dark:text-zinc-400">
                 {isBurmese ? 'အစဉ်အလာ' : 'Lineage'}: Tipitaka → Ledi Sayadaw → Mahāsi Sayadaw
               </div>
             </div>
@@ -986,7 +986,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
       {/* ========================================================================= */}
       <section id="technical-ledger" className="w-full border-b border-black/10 dark:border-white/10 bg-white dark:bg-[#070709]">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20">
-          <p className="text-sm text-zinc-500 mb-2">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">
             {isBurmese ? 'ဘယ်လို လည်ပတ်သလဲ' : 'How it runs'}
           </p>
           <h2 className="text-2xl sm:text-3xl font-serif text-black dark:text-white font-medium mb-8">
@@ -995,7 +995,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-black/10 dark:border-white/10">
             <div className="p-6 border-r border-b border-black/10 dark:border-white/10 min-w-0">
-              <span className="text-sm text-zinc-500 block mb-1">
+              <span className="text-sm text-zinc-600 dark:text-zinc-400 block mb-1">
                 {isBurmese ? 'နှောင့်နှေးမှု' : 'Latency'}
               </span>
               <div className="text-3xl font-serif text-black dark:text-white font-medium">
@@ -1009,7 +1009,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             </div>
 
             <div className="p-6 border-r border-b border-black/10 dark:border-white/10 min-w-0">
-              <span className="text-sm text-zinc-500 block mb-1">
+              <span className="text-sm text-zinc-600 dark:text-zinc-400 block mb-1">
                 {isBurmese ? 'ခြေရာခံမှု' : 'Tracking'}
               </span>
               <div className="text-3xl font-serif text-black dark:text-white font-medium">
@@ -1023,7 +1023,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             </div>
 
             <div className="p-6 border-r border-b border-black/10 dark:border-white/10 min-w-0">
-              <span className="text-sm text-zinc-500 block mb-1">
+              <span className="text-sm text-zinc-600 dark:text-zinc-400 block mb-1">
                 {isBurmese ? 'အသံဖိုင်' : 'Audio files'}
               </span>
               <div className="text-3xl font-serif text-black dark:text-white font-medium">
@@ -1037,7 +1037,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             </div>
 
             <div className="p-6 border-r border-b border-black/10 dark:border-white/10 min-w-0">
-              <span className="text-sm text-zinc-500 block mb-1">
+              <span className="text-sm text-zinc-600 dark:text-zinc-400 block mb-1">
                 {isBurmese ? 'အလွှာများ' : 'Layers'}
               </span>
               <div className="text-3xl font-serif text-black dark:text-white font-medium">
@@ -1060,7 +1060,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-black dark:text-white">Aura</span>
-            <span className="text-zinc-400">·</span>
+            <span className="text-zinc-500 dark:text-zinc-400">·</span>
             <span>{isBurmese ? 'တိတ်ဆိတ်သော အသံ၊ ဤ browser တွင်' : 'Quiet sound, in the browser'}</span>
           </div>
           <div className="flex items-center gap-4">
@@ -1070,7 +1070,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             <a href="/support" className="hover:text-black dark:hover:text-white underline underline-offset-4">
               {isBurmese ? 'အကူအညီ' : 'Support'}
             </a>
-            <span className="text-zinc-500">2026</span>
+            <span className="text-zinc-600 dark:text-zinc-400">2026</span>
           </div>
         </div>
       </footer>
