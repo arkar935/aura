@@ -230,3 +230,36 @@ export function createTideNoiseBuffer(ctx: AudioContext, durationSeconds: number
   }
   return buffer;
 }
+
+/**
+ * Quiet ember crackle: sparse filtered pops over a warm brown bed.
+ * Used as the Ember mode bed — not a sample download.
+ */
+export function createEmberNoiseBuffer(ctx: AudioContext, durationSeconds: number = 8): AudioBuffer {
+  const sampleRate = ctx.sampleRate;
+  const bufferSize = sampleRate * durationSeconds;
+  const buffer = ctx.createBuffer(2, bufferSize, sampleRate);
+
+  for (let channel = 0; channel < 2; channel++) {
+    const data = buffer.getChannelData(channel);
+    let brown = 0;
+    let crackleEnv = 0;
+    let nextPop = Math.floor(Math.random() * sampleRate * 0.4);
+
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      brown = (brown * 0.985) + (white * 0.03);
+
+      if (i >= nextPop) {
+        crackleEnv = 0.55 + Math.random() * 0.45;
+        nextPop = i + Math.floor(sampleRate * (0.08 + Math.random() * 0.55));
+      }
+      crackleEnv *= 0.992;
+      const pop = white * crackleEnv * crackleEnv * 0.55;
+      const t = i / sampleRate;
+      const glow = 0.72 + 0.28 * Math.sin(t * 0.31 + channel * 1.1);
+      data[i] = (brown * 1.8 + pop) * glow;
+    }
+  }
+  return buffer;
+}

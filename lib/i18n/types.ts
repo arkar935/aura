@@ -78,6 +78,13 @@ export interface TranslationDictionary {
     /** iOS: honest note about app-switch / lock audio limits */
     backgroundAudioHint: string;
     tracker: string;
+    presenceHud: string;
+    adaptive: string;
+    adaptiveOn: string;
+    adaptiveOff: string;
+    shareScene: string;
+    sceneCopied: string;
+    sessionElapsed: string;
   };
   common: {
     play: string;
@@ -168,6 +175,18 @@ export interface TranslationDictionary {
       subtitle: string;
       tagline: string;
       beatType: string;
+    };
+    glass: {
+      name: string;
+      subtitle: string;
+      tagline: string;
+      beatType: string;
+    };
+    ember: {
+      name: string;
+      subtitle: string;
+      beatType: string;
+      tagline: string;
     };
   };
   visualizer: {
@@ -264,6 +283,12 @@ export interface TranslationDictionary {
     panelSpace: string;
     panelRecord: string;
     spatialDrift: string;
+    fieldWidth: string;
+    fieldWidthHint: string;
+    adaptive: string;
+    adaptiveHint: string;
+    copySceneLink: string;
+    sceneLinkCopied: string;
     presets: string;
     diagnostics: string;
     helpSound: string;

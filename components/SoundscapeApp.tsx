@@ -13,6 +13,7 @@ import { TreeVisualizer } from '@/components/visualizer/TreeVisualizer';
 import { ModeSwitcher } from '@/components/controls/ModeSwitcher';
 import { SessionTimer } from '@/components/controls/SessionTimer';
 import { AudioMixerDrawer } from '@/components/controls/AudioMixerDrawer';
+import { PresenceHud } from '@/components/controls/PresenceHud';
 import { ShortcutsModal } from '@/components/controls/ShortcutsModal';
 import { FocusIntervalModal } from '@/components/controls/FocusIntervalModal';
 import { TimeTrackerPanel, TimeTrackerChip } from '@/components/tracker/TimeTrackerPanel';
@@ -21,7 +22,7 @@ import { formatElapsed, TrackerLane } from '@/lib/tracker/store';
 import { EnergyCurveGraph } from '@/components/bio/EnergyCurveGraph';
 import { CircadianSettingsModal } from '@/components/bio/CircadianSettingsModal';
 import { SessionAnalyticsModal } from '@/components/analytics/SessionAnalyticsModal';
-import { WeatherTextureType } from '@/lib/audio/types';
+import { SOUNDSCAPE_MODES, WeatherTextureType } from '@/lib/audio/types';
 import { fadeTransition, overlayTransition } from '@/lib/motion';
 import { PlayingDot } from '@/components/ui/PlayingDot';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
@@ -66,12 +67,20 @@ import {
   scheduleSaveLastSession,
 } from '@/lib/session/lastSession';
 import { readMixFromLocation } from '@/lib/session/mixShare';
+import { readSceneFromLocation, copySceneShareLink } from '@/lib/session/sceneShare';
+import {
+  useAdaptiveSoundscape,
+  useStudioAdaptiveToggle,
+} from '@/hooks/useAdaptiveSoundscape';
+import { useGestureStudio } from '@/hooks/useGestureStudio';
 
 const NOISE_LABELS: Record<string, { en: string; my: string }> = {
   brown: { en: 'Deep', my: 'နက်ရှိုင်း' },
   pink: { en: 'Soft', my: 'နူးညံ့' },
   rain: { en: 'Rain', my: 'မိုးသံ' },
   wind: { en: 'Wind', my: 'လေသံ' },
+  tide: { en: 'Tide', my: 'ဒီရေ' },
+  ember: { en: 'Ember', my: 'မီးသွေး' },
   white: { en: 'Bright', my: 'ကြည်လင်' },
 };
 
@@ -95,6 +104,18 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
   const [isAnalyticsOpen, setIsAnalyticsOpen] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [modePickerOpen, setModePickerOpen] = useState<boolean>(false);
+  const [userModeStamp, setUserModeStamp] = useState(0);
+  const [sceneCopied, setSceneCopied] = useState(false);
+  const [modeDockEl, setModeDockEl] = useState<HTMLButtonElement | null>(null);
+  const modeDockRef = useCallback((node: HTMLButtonElement | null) => {
+    setModeDockEl(node);
+  }, []);
+  const {
+    adaptiveEnabled,
+    toggleAdaptive,
+    spatialFieldWidth,
+    setSpatialFieldWidth: setSpatialFieldWidthPref,
+  } = useStudioAdaptiveToggle();
 
   const toggleWeatherTexture = useCallback(() => {
     setWeatherTexture(prev => {
@@ -149,6 +170,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
     setGranularPitchJitter,
     setSpatialDrift,
     toggleSpatialDrift,
+    setSpatialFieldWidth,
     setAmbientNature,
     toggleAmbientNature,
     setAmbientNatureVolume,
@@ -194,13 +216,23 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
     t.chrome.continueSession,
   ]);
 
-  // Restore shared mix (hash/query wins) or last local session — never auto-play.
+  // Restore shared scene/mix (hash/query wins) or last local session — never auto-play.
   useEffect(() => {
-    const fromUrl = readMixFromLocation();
+    const scene = readSceneFromLocation();
+    const fromUrl = scene.state ?? readMixFromLocation();
     const last = getLastSession();
     if (fromUrl) {
       // Shared link wins over saved mix
       loadBlueprint(fromUrl);
+      if (scene.lane) {
+        // Soft-set preferred tracker lane from scene card
+        try {
+          // tracker not yet constructed — deferred below via session flag
+          (window as unknown as { __auraSceneLane?: string }).__auraSceneLane = scene.lane;
+        } catch {
+          // ignore
+        }
+      }
     } else if (last) {
       const mixState = lastSessionMixToState(last);
       if (mixState) {
@@ -276,6 +308,104 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
   const tracker = useTimeTracker({
     goalCompleteTitle: t.tracker.goalCompleteTitle,
     goalCompleteBody,
+  });
+
+  useEffect(() => {
+    try {
+      const lane = (window as unknown as { __auraSceneLane?: string }).__auraSceneLane;
+      if (lane === 'working' || lane === 'personal') {
+        tracker.setLane(lane);
+        delete (window as unknown as { __auraSceneLane?: string }).__auraSceneLane;
+      }
+    } catch {
+      // ignore
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const selectMode = useCallback(
+    (mode: (typeof SOUNDSCAPE_MODES)[number]) => {
+      setUserModeStamp(Date.now());
+      setMode(mode);
+    },
+    [setMode]
+  );
+
+  const cycleMode = useCallback(() => {
+    const modes = SOUNDSCAPE_MODES;
+    const idx = modes.indexOf(state.mode);
+    const next = modes[(idx + 1) % modes.length]!;
+    selectMode(next);
+  }, [state.mode, selectMode]);
+
+  // Hydrate engine field-width from persisted studio pref
+  useEffect(() => {
+    setSpatialFieldWidth(spatialFieldWidth);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [setSpatialFieldWidth]);
+
+  const handleFieldWidth = useCallback(
+    (w: number) => {
+      setSpatialFieldWidthPref(w);
+      setSpatialFieldWidth(w);
+    },
+    [setSpatialFieldWidth, setSpatialFieldWidthPref]
+  );
+
+  useAdaptiveSoundscape({
+    enabled: adaptiveEnabled,
+    recommendedMode: telemetry.recommendedMode,
+    energy: telemetry.energy,
+    weatherTexture,
+    currentMode: state.mode,
+    isPlaying: state.isPlaying,
+    userModeStamp,
+    setMode,
+    setFilterCutoff,
+    setNoiseVolume,
+    currentFilterCutoff: state.filterCutoff,
+    currentNoiseVolume: state.noiseVolume,
+  });
+
+  // Session elapsed clock (studio visit)
+  const [sessionElapsedSec, setSessionElapsedSec] = useState(0);
+  const playingSinceRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!state.isPlaying) return undefined;
+    if (playingSinceRef.current == null) {
+      playingSinceRef.current = Date.now();
+    }
+    const origin = playingSinceRef.current;
+    // Sync immediately, then tick
+    setSessionElapsedSec(Math.max(0, Math.floor((Date.now() - origin) / 1000)));
+    const id = window.setInterval(() => {
+      setSessionElapsedSec(Math.max(0, Math.floor((Date.now() - origin) / 1000)));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [state.isPlaying]);
+
+  const sessionElapsedLabel = useMemo(() => {
+    const m = Math.floor(sessionElapsedSec / 60);
+    const s = sessionElapsedSec % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }, [sessionElapsedSec]);
+
+  const handleShareScene = useCallback(async () => {
+    const ok = await copySceneShareLink(state, tracker.lane);
+    if (ok) {
+      setSceneCopied(true);
+      window.setTimeout(() => setSceneCopied(false), 1600);
+    }
+  }, [state, tracker.lane]);
+
+  useGestureStudio({
+    enabled: true,
+    onShakeToggle: () => {
+      void togglePlay();
+    },
+    longPressTarget: modeDockEl,
+    onLongPressCycle: cycleMode,
   });
 
   const sitActive =
@@ -426,9 +556,31 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
                 {t.chrome.stayingAwake}
               </span>
             )}
+
+            <div className="hidden sm:block ml-1">
+              <PresenceHud
+                mode={state.mode}
+                isPlaying={state.isPlaying}
+                sessionElapsedLabel={sessionElapsedLabel}
+                streak={tracker.record.currentStreak}
+                trackerRunningLabel={
+                  tracker.isRunning ? formatElapsed(tracker.elapsedMs) : null
+                }
+                wakeLockHeld={wakeLockHeld}
+                adaptiveEnabled={adaptiveEnabled}
+              />
+            </div>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => { void handleShareScene(); }}
+              className="tap-target px-2.5 hidden sm:inline-flex items-center justify-center border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-xs font-medium"
+              title={t.chrome.shareScene}
+            >
+              {sceneCopied ? t.chrome.sceneCopied : t.chrome.shareScene}
+            </button>
             <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
               aria-label={mobileMenuOpen ? t.chrome.closeMenu : t.chrome.moreMenu}
@@ -590,7 +742,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
             <EnergyCurveGraph
               schedule={bioSchedule}
               onOpenSettings={() => setIsBioSettingsOpen(true)}
-              onApplyRecommendedMode={mode => setMode(mode)}
+              onApplyRecommendedMode={mode => selectMode(mode)}
               currentMode={state.mode}
               telemetry={telemetry}
               currentTime={currentTime}
@@ -860,7 +1012,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
             <ModeSwitcher
               currentMode={state.mode}
               onSelectMode={(mode) => {
-                setMode(mode);
+                selectMode(mode);
                 setModePickerOpen(false);
               }}
               isPlaying={state.isPlaying}
@@ -868,7 +1020,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
           ) : (
             <ModeSwitcher
               currentMode={state.mode}
-              onSelectMode={setMode}
+              onSelectMode={selectMode}
               isPlaying={state.isPlaying}
               variant="current"
               onOpenPicker={() => setModePickerOpen(true)}
@@ -881,7 +1033,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
             <ModeSwitcher
               currentMode={state.mode}
               onSelectMode={(mode) => {
-                setMode(mode);
+                selectMode(mode);
                 setModePickerOpen(false);
               }}
               isPlaying={state.isPlaying}
@@ -975,6 +1127,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
             <span>{state.isPlaying ? t.chrome.playing : t.chrome.playSoundscape}</span>
           </button>
           <button
+            ref={modeDockRef}
             onClick={() => setModePickerOpen(prev => !prev)}
             className="tap-target flex flex-col items-center justify-center gap-1 py-2 text-xs font-medium"
           >
@@ -1019,6 +1172,10 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
         setGranularPitchJitter={setGranularPitchJitter}
         setSpatialDrift={setSpatialDrift}
         toggleSpatialDrift={toggleSpatialDrift}
+        setSpatialFieldWidth={handleFieldWidth}
+        adaptiveEnabled={adaptiveEnabled}
+        onToggleAdaptive={toggleAdaptive}
+        trackerLane={tracker.lane}
         setAmbientNature={setAmbientNature}
         toggleAmbientNature={toggleAmbientNature}
         setAmbientNatureVolume={setAmbientNatureVolume}
@@ -1054,7 +1211,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
           onTogglePlay: () => {
             void togglePlay();
           },
-          onSelectMode: setMode,
+          onSelectMode: selectMode,
           onSetMasterVolume: setMasterVolume,
           onToggleMute: toggleMute,
         }}
@@ -1073,6 +1230,21 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
         onResetPhase={focusInterval.resetCurrentPhase}
         onStopInterval={focusInterval.stopInterval}
       />
+
+      {/* Quiet scene-copied chip */}
+      <AnimatePresence>
+        {sceneCopied && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={overlayTransition}
+            className="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-50 px-3 py-1.5 text-xs font-medium tracking-wide bg-white/90 dark:bg-black/80 border border-black/10 dark:border-white/10 backdrop-blur-md text-zinc-700 dark:text-zinc-200"
+          >
+            {t.chrome.sceneCopied}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Floating Transition Toast Banner */}
       <AnimatePresence>

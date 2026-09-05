@@ -8,6 +8,7 @@ import {
   createWhiteNoiseBuffer,
   createWindNoiseBuffer,
   createTideNoiseBuffer,
+  createEmberNoiseBuffer,
   createAmbientNatureBuffer,
 } from './noise-generator';
 import { needsMediaElementOutput } from './iosDetect';
@@ -67,6 +68,8 @@ export class AudioEngine {
 
   // Spatial Panning LFO Subsystem
   private spatialDriftEnabled = true;
+  /** 0–1 field width; maps to pan depth (~0.15–0.70). */
+  private spatialFieldWidth = 0.5;
   private spatialLfoTimer: NodeJS.Timeout | null = null;
   private spatialPhase = 0;
 
@@ -159,6 +162,7 @@ export class AudioEngine {
     this.noiseBuffers.set('rain', createRainNoiseBuffer(this.ctx, 6));
     this.noiseBuffers.set('wind', createWindNoiseBuffer(this.ctx, 8));
     this.noiseBuffers.set('tide', createTideNoiseBuffer(this.ctx, 8));
+    this.noiseBuffers.set('ember', createEmberNoiseBuffer(this.ctx, 8));
 
     // Setup Subsystems
     this.setupBinauralSubsystem();
@@ -293,11 +297,12 @@ export class AudioEngine {
     if (this.spatialLfoTimer) clearInterval(this.spatialLfoTimer);
     if (!this.spatialDriftEnabled) return;
 
-    // Subtle 0.05 Hz sine modulation for spatial immersion (±0.35 pan width)
+    // Subtle LFO for spatial immersion; depth from field-width dial
     this.spatialLfoTimer = setInterval(() => {
       if (!this.ctx || !this.isRunning) return;
       this.spatialPhase += 0.04;
-      const panValue = Math.sin(this.spatialPhase) * 0.35;
+      const depth = 0.15 + Math.max(0, Math.min(1, this.spatialFieldWidth)) * 0.55;
+      const panValue = Math.sin(this.spatialPhase) * depth;
       if (this.noisePanner) {
         this.noisePanner.pan.setTargetAtTime(panValue, this.ctx.currentTime, 0.4);
       }
@@ -325,6 +330,14 @@ export class AudioEngine {
 
   public getSpatialDrift(): boolean {
     return this.spatialDriftEnabled;
+  }
+
+  public setSpatialFieldWidth(width: number): void {
+    this.spatialFieldWidth = Math.max(0, Math.min(1, width));
+  }
+
+  public getSpatialFieldWidth(): number {
+    return this.spatialFieldWidth;
   }
 
   private startNoisePlayback(type: NoiseType): void {
@@ -542,7 +555,7 @@ export class AudioEngine {
     this.currentMode = mode;
     const preset = MODE_PRESETS[mode];
     const modeTexture = preset.granularTexture
-      ?? (mode === 'abyss' ? 'sub_abyss' : mode === 'forest' ? 'forest_canopy' : undefined);
+      ?? (mode === 'abyss' ? 'sub_abyss' : mode === 'forest' ? 'forest_canopy' : mode === 'glass' ? 'crystal_shimmer' : undefined);
     if (modeTexture) {
       this.setGranularTexture(modeTexture);
     }
@@ -576,11 +589,13 @@ export class AudioEngine {
       // Handle Granular Subsystem based on mode (abyss + forest canopy)
       if (this.granularEngine) {
         const texture = preset.granularTexture
-          ?? (mode === 'abyss' ? 'sub_abyss' : mode === 'forest' ? 'forest_canopy' : undefined);
+          ?? (mode === 'abyss' ? 'sub_abyss' : mode === 'forest' ? 'forest_canopy' : mode === 'glass' ? 'crystal_shimmer' : undefined);
         if (texture) {
           this.setGranularTexture(texture);
           if (texture === 'forest_canopy') {
             this.granularEngine.setFilterCutoff(980);
+          } else if (texture === 'crystal_shimmer') {
+            this.granularEngine.setFilterCutoff(3200);
           } else {
             this.granularEngine.setFilterCutoff(240);
           }

@@ -25,6 +25,7 @@ import {
   Trees,
   Waves,
   Flame,
+  Gem,
   Award,
   ScrollText,
   Download,
@@ -78,6 +79,8 @@ const MODE_ICONS: Record<SoundscapeMode, React.ComponentType<{ className?: strin
   wind: Cloud,
   forest: Trees,
   tide: Waves,
+  glass: Gem,
+  ember: Flame,
 };
 
 function SectionLabel({ children }: { children: React.ReactNode }) {

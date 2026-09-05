@@ -209,6 +209,53 @@ export const MODE_PRESETS: Record<SoundscapeMode, ModeConfig> = {
       [55.00, 82.41, 110.00, 164.81],
     ],
   },
+  glass: {
+    id: 'glass',
+    name: 'Glass',
+    subtitle: 'Crystal',
+    tagline: 'Bright crystal grain over a clear bed.',
+    beatType: 'Crystal shimmer',
+    carrierFreq: 210,
+    beatFreq: 9.0,
+    noiseType: 'pink',
+    noiseVolume: 0.22,
+    droneVolume: 0.32,
+    binauralVolume: 0.22,
+    filterCutoff: 2400,
+    resonance: 0.9,
+    tempoBpm: 58,
+    colorAccent: '#f4f4f5',
+    granularTexture: 'crystal_shimmer',
+    chords: [
+      [164.81, 246.94, 329.63, 493.88],
+      [146.83, 220.00, 293.66, 440.00],
+      [174.61, 261.63, 349.23, 523.25],
+      [130.81, 196.00, 311.13, 392.00],
+    ],
+  },
+  ember: {
+    id: 'ember',
+    name: 'Ember',
+    subtitle: 'Soft crackle',
+    tagline: 'Quiet filtered crackle with a warm low pulse.',
+    beatType: 'Warm crackle',
+    carrierFreq: 72,
+    beatFreq: 1.2,
+    noiseType: 'ember',
+    noiseVolume: 0.42,
+    droneVolume: 0.38,
+    binauralVolume: 0.16,
+    filterCutoff: 320,
+    resonance: 1.8,
+    tempoBpm: 44,
+    colorAccent: '#a1a1aa',
+    chords: [
+      [55.00, 82.41, 110.00, 146.83],
+      [61.74, 92.50, 123.47, 164.81],
+      [49.00, 73.42, 98.00, 130.81],
+      [65.41, 98.00, 130.81, 164.81],
+    ],
+  },
 };
 
 export const TIMER_PRESETS = [
@@ -315,6 +362,7 @@ export function exportPresetAsBlueprint(
       volume: state.ambientNatureVolume ?? 0.35,
     },
     spatialDrift: state.spatialDrift ?? true,
+    spatialFieldWidth: state.spatialFieldWidth ?? 0.5,
   };
 }
 
@@ -341,7 +389,7 @@ export function parseBlueprintToState(
       if (typeof blueprint.binaural.beatFreq === 'number') result.binauralBeatFreq = blueprint.binaural.beatFreq;
     }
     if (blueprint.noise) {
-      if (['brown', 'pink', 'white', 'rain', 'wind', 'tide'].includes(blueprint.noise.type)) {
+      if (['brown', 'pink', 'white', 'rain', 'wind', 'tide', 'ember'].includes(blueprint.noise.type)) {
         result.noiseType = blueprint.noise.type;
       }
       if (typeof blueprint.noise.volume === 'number') result.noiseVolume = blueprint.noise.volume;
@@ -362,6 +410,9 @@ export function parseBlueprintToState(
     }
     if (typeof blueprint.spatialDrift === 'boolean') {
       result.spatialDrift = blueprint.spatialDrift;
+    }
+    if (typeof blueprint.spatialFieldWidth === 'number') {
+      result.spatialFieldWidth = Math.max(0, Math.min(1, blueprint.spatialFieldWidth));
     }
 
     return Object.keys(result).length > 0 ? result : null;

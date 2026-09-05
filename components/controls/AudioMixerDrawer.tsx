@@ -12,6 +12,8 @@ import {
   parseBlueprintToState,
 } from '@/lib/audio/presets';
 import { copyMixShareLink } from '@/lib/session/mixShare';
+import { copySceneShareLink } from '@/lib/session/sceneShare';
+import { TrackerLane } from '@/lib/tracker/store';
 import { overlaySheet } from '@/lib/motion';
 import { PlayingDot } from '@/components/ui/PlayingDot';
 import {
@@ -62,6 +64,10 @@ interface AudioMixerDrawerProps {
   setGranularPitchJitter?: (jitter: number) => void;
   setSpatialDrift?: (enabled: boolean) => void;
   toggleSpatialDrift?: () => void;
+  setSpatialFieldWidth?: (width: number) => void;
+  adaptiveEnabled?: boolean;
+  onToggleAdaptive?: () => void;
+  trackerLane?: TrackerLane | null;
   loadBlueprint?: (partial: Partial<SoundEngineState>) => void;
 }
 
@@ -71,6 +77,7 @@ const NOISE_OPTIONS: { id: NoiseType; label: string }[] = [
   { id: 'rain', label: 'Rain' },
   { id: 'wind', label: 'Wind' },
   { id: 'tide', label: 'Tide' },
+  { id: 'ember', label: 'Ember' },
   { id: 'white', label: 'Bright' },
 ];
 
@@ -80,6 +87,7 @@ const NOISE_LABELS: Record<string, { en: string; my: string }> = {
   rain: { en: 'Rain', my: 'မိုးသံ' },
   wind: { en: 'Wind', my: 'လေသံ' },
   tide: { en: 'Tide', my: 'ဒီရေ' },
+  ember: { en: 'Ember', my: 'မီးသွေး' },
   white: { en: 'Bright', my: 'ကြည်လင်' },
 };
 
@@ -199,6 +207,10 @@ export function AudioMixerDrawer({
   setGranularDensity,
   setGranularPitchJitter,
   toggleSpatialDrift,
+  setSpatialFieldWidth,
+  adaptiveEnabled,
+  onToggleAdaptive,
+  trackerLane,
   toggleAmbientNature,
   setAmbientNature,
   setAmbientNatureVolume,
@@ -209,6 +221,7 @@ export function AudioMixerDrawer({
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [copiedBlueprint, setCopiedBlueprint] = useState(false);
   const [copiedMixLink, setCopiedMixLink] = useState(false);
+  const [copiedSceneLink, setCopiedSceneLink] = useState(false);
   const [importJsonText, setImportJsonText] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
   const [importSuccess, setImportSuccess] = useState(false);
@@ -241,6 +254,13 @@ export function AudioMixerDrawer({
     }
   };
 
+  const handleCopySceneLink = async () => {
+    const ok = await copySceneShareLink(state, trackerLane ?? undefined);
+    if (ok) {
+      setCopiedSceneLink(true);
+      setTimeout(() => setCopiedSceneLink(false), 1800);
+    }
+  };
 
   const handleApplyBlueprint = () => {
     try {
@@ -340,25 +360,47 @@ export function AudioMixerDrawer({
 
             {activeTab === 'sound' && (
               <div className="mt-2">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-black/8 dark:border-white/8">
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-black dark:text-white">{t.mixer.copyMixLink}</p>
-                    <p className="text-xs text-zinc-500 mt-0.5">
-                      {isBurmese ? 'လက်ရှိ ရောစပ်မှု လင့်ခ်ကို ကူးယူပါ' : 'Share the current mix as a link'}
-                    </p>
+                <div className="mb-3 flex flex-col gap-2 pb-3 border-b border-black/8 dark:border-white/8">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-black dark:text-white">{t.mixer.copyMixLink}</p>
+                      <p className="text-xs text-zinc-500 mt-0.5">
+                        {isBurmese ? 'လက်ရှိ ရောစပ်မှု လင့်ခ်ကို ကူးယူပါ' : 'Share the current mix as a link'}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCopyMixLink}
+                      className={`tap-target px-4 text-sm font-semibold inline-flex items-center gap-2 border shrink-0 ${
+                        copiedMixLink
+                          ? 'bg-emerald-600 text-white border-emerald-600'
+                          : 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white'
+                      }`}
+                    >
+                      {copiedMixLink ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
+                      {copiedMixLink ? t.mixer.mixLinkCopied : t.mixer.copyMixLink}
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleCopyMixLink}
-                    className={`tap-target px-4 text-sm font-semibold inline-flex items-center gap-2 border shrink-0 ${
-                      copiedMixLink
-                        ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white'
-                    }`}
-                  >
-                    {copiedMixLink ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
-                    {copiedMixLink ? t.mixer.mixLinkCopied : t.mixer.copyMixLink}
-                  </button>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-black dark:text-white">{t.mixer.copySceneLink}</p>
+                      <p className="text-xs text-zinc-500 mt-0.5">
+                        {isBurmese ? 'အသံပုံစံနှင့် ရောစပ်မှု မြင်ကွင်း' : 'Mode + mix blueprint (+ tracker lane)'}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCopySceneLink}
+                      className={`tap-target px-4 text-sm font-semibold inline-flex items-center gap-2 border shrink-0 ${
+                        copiedSceneLink
+                          ? 'bg-emerald-600/90 text-white border-emerald-600'
+                          : 'bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 border-black/15 dark:border-white/15'
+                      }`}
+                    >
+                      {copiedSceneLink ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
+                      {copiedSceneLink ? t.mixer.sceneLinkCopied : t.mixer.copySceneLink}
+                    </button>
+                  </div>
                 </div>
                 <MixerRow
                   label={t.mixer.masterGain}
@@ -538,6 +580,38 @@ export function AudioMixerDrawer({
                   >
                     {state.spatialDrift ? t.common.active : t.common.locked}
                   </button>
+                </MixerRow>
+
+                <MixerRow
+                  label={t.mixer.fieldWidth}
+                  value={`${Math.round((state.spatialFieldWidth ?? 0.5) * 100)}%`}
+                >
+                  <p className="text-xs text-zinc-500 -mt-1 mb-1">{t.mixer.fieldWidthHint}</p>
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value={state.spatialFieldWidth ?? 0.5}
+                    onChange={e => setSpatialFieldWidth?.(parseFloat(e.target.value))}
+                    className="w-full cursor-pointer"
+                    aria-label={t.mixer.fieldWidth}
+                  />
+                </MixerRow>
+
+                <MixerRow label={t.mixer.adaptive}>
+                  <button
+                    type="button"
+                    onClick={() => onToggleAdaptive?.()}
+                    className={`tap-target px-4 text-sm font-medium border self-start ${
+                      adaptiveEnabled
+                        ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white'
+                        : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-black/15 dark:border-white/15'
+                    }`}
+                  >
+                    {adaptiveEnabled ? t.chrome.adaptiveOn : t.chrome.adaptiveOff}
+                  </button>
+                  <p className="text-xs text-zinc-500 mt-1">{t.mixer.adaptiveHint}</p>
                 </MixerRow>
 
                 <MixerRow

@@ -4,7 +4,7 @@ import React from 'react';
 import { SOUNDSCAPE_MODES, SoundscapeMode } from '@/lib/audio/types';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { PlayingDot } from '@/components/ui/PlayingDot';
-import { Sparkles, Moon, Sun, Wind, Layers, CloudRain, Trees, Waves, Cloud } from 'lucide-react';
+import { Sparkles, Moon, Sun, Wind, Layers, CloudRain, Trees, Waves, Cloud, Gem, Flame } from 'lucide-react';
 
 interface ModeSwitcherProps {
   currentMode: SoundscapeMode;
@@ -12,6 +12,8 @@ interface ModeSwitcherProps {
   isPlaying: boolean;
   variant?: 'grid' | 'current';
   onOpenPicker?: () => void;
+  /** Optional ref callback for gesture long-press (dock Mode). */
+  modeButtonRef?: React.Ref<HTMLButtonElement>;
 }
 
 const MODE_ICONS: Record<SoundscapeMode, React.ComponentType<{ className?: string }>> = {
@@ -24,6 +26,8 @@ const MODE_ICONS: Record<SoundscapeMode, React.ComponentType<{ className?: strin
   wind: Cloud,
   forest: Trees,
   tide: Waves,
+  glass: Gem,
+  ember: Flame,
 };
 
 const MODE_KEYS: Record<SoundscapeMode, string> = {
@@ -36,6 +40,8 @@ const MODE_KEYS: Record<SoundscapeMode, string> = {
   wind: '7',
   forest: '8',
   tide: '9',
+  glass: '0',
+  ember: '·',
 };
 
 export function ModeSwitcher({
@@ -44,6 +50,7 @@ export function ModeSwitcher({
   isPlaying,
   variant = 'grid',
   onOpenPicker,
+  modeButtonRef,
 }: ModeSwitcherProps) {
   const { t } = useLanguage();
   const modes = SOUNDSCAPE_MODES;
@@ -55,6 +62,7 @@ export function ModeSwitcher({
       <button
         type="button"
         id="mode-switcher"
+        ref={modeButtonRef}
         onClick={() => (onOpenPicker ? onOpenPicker() : undefined)}
         className="w-full max-w-md mx-auto text-left p-4 sm:p-5 bg-black text-white dark:bg-zinc-900 border border-black dark:border-white/20 flex items-center justify-between gap-4 min-h-[72px]"
       >
@@ -73,7 +81,7 @@ export function ModeSwitcher({
   }
 
   return (
-    <div id="mode-switcher" className="w-full max-w-6xl mx-auto grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-zinc-200 dark:bg-white/10 border border-zinc-200 dark:border-white/10 shadow-sm">
+    <div id="mode-switcher" className="w-full max-w-6xl mx-auto grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-px bg-zinc-200 dark:bg-white/10 border border-zinc-200 dark:border-white/10 shadow-sm">
       {modes.map((modeKey, idx) => {
         const modeTranslation = t.modes[modeKey];
         const isActive = currentMode === modeKey;
@@ -95,7 +103,7 @@ export function ModeSwitcher({
             <div className="flex items-center justify-between w-full mb-3">
               <div className="flex items-center gap-2">
                 <span className={`text-xs ${isActive ? 'text-zinc-400 dark:text-zinc-500' : 'text-zinc-400 dark:text-zinc-600'}`}>
-                  0{idx + 1}
+                  {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span className={isActive ? 'text-zinc-600' : 'text-zinc-300 dark:text-zinc-700'}>/</span>
                 <IconComponent className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-zinc-500 dark:text-zinc-500'}`} />

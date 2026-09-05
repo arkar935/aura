@@ -95,6 +95,7 @@ export function useSoundscapeEngine() {
     granularDensity: 28,
     granularPitchJitter: 0.15,
     spatialDrift: true,
+    spatialFieldWidth: 0.5,
     ambientNatureEnabled: false,
     ambientNatureVolume: 0.35,
     isRecording: false,
@@ -301,7 +302,14 @@ export function useSoundscapeEngine() {
       droneVolume: preset.droneVolume,
       binauralVolume: preset.binauralVolume,
       filterCutoff: preset.filterCutoff,
-      granularTexture: preset.granularTexture ?? (mode === 'forest' ? 'forest_canopy' : prev.granularTexture),
+      granularTexture: preset.granularTexture
+        ?? (mode === 'forest'
+          ? 'forest_canopy'
+          : mode === 'glass'
+            ? 'crystal_shimmer'
+            : mode === 'abyss'
+              ? 'sub_abyss'
+              : prev.granularTexture),
     }));
   }, [engine]);
 
@@ -466,6 +474,12 @@ export function useSoundscapeEngine() {
     });
   }, [engine]);
 
+  const setSpatialFieldWidth = useCallback((width: number) => {
+    const w = Math.max(0, Math.min(1, width));
+    engine?.setSpatialFieldWidth(w);
+    setState(prev => ({ ...prev, spatialFieldWidth: w }));
+  }, [engine]);
+
   const setAmbientNature = useCallback((enabled: boolean) => {
     engine?.setAmbientNature(enabled);
     setState(prev => ({ ...prev, ambientNatureEnabled: enabled }));
@@ -505,6 +519,7 @@ export function useSoundscapeEngine() {
     if (typeof partialState.droneVolume === 'number') engine?.setDroneLevel(partialState.droneVolume);
     if (typeof partialState.granularVolume === 'number') engine?.setGranularVolume(partialState.granularVolume);
     if (typeof partialState.spatialDrift === 'boolean') engine?.setSpatialDrift(partialState.spatialDrift);
+    if (typeof partialState.spatialFieldWidth === 'number') engine?.setSpatialFieldWidth(partialState.spatialFieldWidth);
     if (typeof partialState.ambientNatureEnabled === 'boolean') engine?.setAmbientNature(partialState.ambientNatureEnabled);
     if (typeof partialState.ambientNatureVolume === 'number') engine?.setAmbientNatureVolume(partialState.ambientNatureVolume);
 
@@ -648,6 +663,9 @@ export function useSoundscapeEngine() {
         case 'Digit9':
           setMode('tide');
           break;
+        case 'Digit0':
+          setMode('glass');
+          break;
         case 'KeyM':
           toggleMute();
           break;
@@ -740,6 +758,7 @@ export function useSoundscapeEngine() {
     setGranularPitchJitter,
     setSpatialDrift,
     toggleSpatialDrift,
+    setSpatialFieldWidth,
     setAmbientNature,
     toggleAmbientNature,
     setAmbientNatureVolume,

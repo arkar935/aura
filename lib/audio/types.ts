@@ -7,7 +7,9 @@ export type SoundscapeMode =
   | 'rain'
   | 'wind'
   | 'forest'
-  | 'tide';
+  | 'tide'
+  | 'glass'
+  | 'ember';
 
 export const SOUNDSCAPE_MODES: readonly SoundscapeMode[] = [
   'focus',
@@ -19,9 +21,11 @@ export const SOUNDSCAPE_MODES: readonly SoundscapeMode[] = [
   'wind',
   'forest',
   'tide',
+  'glass',
+  'ember',
 ] as const;
 
-export type NoiseType = 'brown' | 'pink' | 'white' | 'rain' | 'wind' | 'tide';
+export type NoiseType = 'brown' | 'pink' | 'white' | 'rain' | 'wind' | 'tide' | 'ember';
 
 export type EntrainmentType = 'binaural' | 'isochronic';
 
@@ -78,6 +82,8 @@ export interface SoundEngineState {
   granularDensity: number;
   granularPitchJitter: number;
   spatialDrift?: boolean;
+  /** Headphones field width / binaural space (0–1). */
+  spatialFieldWidth?: number;
   ambientNatureEnabled?: boolean;
   ambientNatureVolume?: number;
   isRecording?: boolean;
@@ -128,6 +134,7 @@ export interface SoundscapePresetBlueprint {
     pitchJitter: number;
   };
   spatialDrift?: boolean;
+  spatialFieldWidth?: number;
   ambientNature?: {
     enabled: boolean;
     volume: number;
