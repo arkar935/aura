@@ -755,7 +755,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
               </div>
             </div>
 
-            {/* 06: Zero-Telemetry Privacy & Local Execution */}
+            {/* 06: Privacy — practice local; cookieless Vercel analytics */}
             <div className="p-6 border-r border-b border-black/10 dark:border-white/10 bg-transparent hover:bg-black/[0.015] dark:hover:bg-white/[0.015] transition-colors flex flex-col justify-between space-y-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between font-mono text-xs">
@@ -763,16 +763,16 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   <ShieldCheck className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
                 </div>
                 <h3 className="text-lg font-serif italic text-black dark:text-white font-semibold">
-                  {isBurmese ? 'ဤစက်ပေါ်တွင်သာ' : 'Stays on this device'}
+                  {isBurmese ? 'လေ့ကျင့်မှု ဤစက်ပေါ်တွင်' : 'Practice stays on device'}
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
-                    ? 'ကွတ်ကီးမရှိ။ ခြေရာခံမှုမရှိ။ ဖွင့်ပြီးနောက် အင်တာနက်မလိုဘဲ သုံးနိုင်သည်။'
-                    : 'No cookies. No tracking. Works offline after load.'}
+                    ? 'ထိုင်မှတ် မှတ်တမ်းသည် ဤစက်ပေါ်တွင်သာ။ စာမျက်နှာ အသုံးပြုမှုကို Vercel ၏ cookie မပါ Analytics ဖြင့်သာ တိုင်းတာသည်။'
+                    : 'Sitting data stays on this device. Page traffic uses Vercel’s cookieless Analytics only — no ad trackers.'}
                 </p>
               </div>
               <div className="font-mono text-[10px] text-zinc-500 pt-2 border-t border-black/5 dark:border-white/5">
-                {isBurmese ? 'ဤ browser တွင်သာ' : 'Local only · no tracking'}
+                {isBurmese ? 'လေ့ကျင့်မှု ဒေသခံ · cookieless analytics' : 'Practice local · cookieless analytics'}
               </div>
             </div>
           </div>
@@ -973,12 +973,12 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 {isBurmese ? 'ခြေရာခံမှု' : 'Tracking'}
               </span>
               <div className="text-3xl font-serif text-black dark:text-white font-medium">
-                {isBurmese ? 'မရှိ' : 'None'}
+                {isBurmese ? 'Cookie မပါ' : 'Cookieless'}
               </div>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2">
                 {isBurmese
-                  ? 'Analytics cookie နှင့် ပြင်ပ ping မရှိပါ။'
-                  : 'No analytics cookies or remote pings.'}
+                  ? 'Vercel Analytics / Speed Insights သာ — cookie မရှိ၊ ကြော်ငြာခြေရာခံမှု မရှိ။ လေ့ကျင့်မှု ဒေတာ ဤစက်ပေါ်တွင်သာ။'
+                  : 'Vercel Analytics & Speed Insights only — no cookies, no ad trackers. Practice data never leaves this device.'}
               </p>
             </div>
 

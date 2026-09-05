@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import { ThemeProvider } from '@/lib/theme/ThemeContext';
 import { LanguageProvider } from '@/lib/i18n/LanguageContext';
@@ -67,6 +69,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <LanguageProvider>
               {children}
               <PwaRegister />
+              <Analytics />
+              <SpeedInsights />
             </LanguageProvider>
           </ThemeProvider>
         </MotionProvider>
