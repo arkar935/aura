@@ -389,6 +389,10 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
       chipRunning: 'Tracking',
       intervalPhaseNotify: 'Aura · interval',
       intervalDoneNotify: 'Aura · intervals complete',
+      soundTitle: 'Soundscape',
+      soundHint: 'Play from here — no autoplay.',
+      laneLabel: 'Lane',
+      timeLabel: 'Elapsed',
     },
     meditation: {
       headerTitle: 'Meditation',
@@ -1852,6 +1856,10 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
       chipRunning: 'မှတ်နေသည်',
       intervalPhaseNotify: 'Aura · အလှည့်',
       intervalDoneNotify: 'Aura · အလှည့်များ ပြီးပြီ',
+      soundTitle: 'အသံပုံစံ',
+      soundHint: 'ဤနေရာမှ ဖွင့်ပါ — အလိုအလျောက် မဖွင့်ပါ။',
+      laneLabel: 'လမ်းကြောင်း',
+      timeLabel: 'ကြာချိန်',
     },
     meditation: {
       headerTitle: 'တရားရှုမှတ်မှု',

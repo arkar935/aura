@@ -334,6 +334,10 @@ export interface TranslationDictionary {
     chipRunning: string;
     intervalPhaseNotify: string;
     intervalDoneNotify: string;
+    soundTitle: string;
+    soundHint: string;
+    laneLabel: string;
+    timeLabel: string;
   };
 
   meditation: {

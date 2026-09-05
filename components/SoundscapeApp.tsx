@@ -1046,6 +1046,18 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
         isOpen={isTrackerOpen}
         onClose={() => setIsTrackerOpen(false)}
         tracker={tracker}
+        sound={{
+          isPlaying: state.isPlaying,
+          mode: state.mode,
+          masterVolume: state.masterVolume,
+          isMuted: state.isMuted,
+          onTogglePlay: () => {
+            void togglePlay();
+          },
+          onSelectMode: setMode,
+          onSetMasterVolume: setMasterVolume,
+          onToggleMute: toggleMute,
+        }}
       />
 
       <FocusIntervalModal

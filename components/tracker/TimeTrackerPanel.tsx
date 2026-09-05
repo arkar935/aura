@@ -12,6 +12,14 @@ import {
   Timer,
   Bell,
   BellOff,
+  Volume2,
+  VolumeX,
+  Headphones,
+  Sparkles,
+  Moon,
+  Sun,
+  Wind,
+  Layers,
 } from 'lucide-react';
 import { overlaySheet } from '@/lib/motion';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
@@ -22,13 +30,45 @@ import {
   formatElapsed,
 } from '@/lib/tracker/store';
 import type { useTimeTracker } from '@/hooks/useTimeTracker';
+import type { SoundscapeMode } from '@/lib/audio/types';
+import { PlayingDot } from '@/components/ui/PlayingDot';
 
 type TrackerApi = ReturnType<typeof useTimeTracker>;
+
+export interface TrackerSoundControls {
+  isPlaying: boolean;
+  mode: SoundscapeMode;
+  masterVolume: number;
+  isMuted: boolean;
+  onTogglePlay: () => void;
+  onSelectMode: (mode: SoundscapeMode) => void;
+  onSetMasterVolume: (vol: number) => void;
+  onToggleMute: () => void;
+}
 
 interface TimeTrackerPanelProps {
   isOpen: boolean;
   onClose: () => void;
   tracker: TrackerApi;
+  sound?: TrackerSoundControls;
+}
+
+const MODE_ORDER: SoundscapeMode[] = ['focus', 'relax', 'sleep', 'flow', 'abyss'];
+
+const MODE_ICONS: Record<SoundscapeMode, React.ComponentType<{ className?: string }>> = {
+  focus: Sun,
+  relax: Wind,
+  sleep: Moon,
+  flow: Sparkles,
+  abyss: Layers,
+};
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.14em] uppercase text-zinc-500 mb-2">
+      {children}
+    </p>
+  );
 }
 
 function GoalRing({
@@ -40,15 +80,15 @@ function GoalRing({
   label: string;
   isRunning: boolean;
 }) {
-  const size = 148;
-  const stroke = 3;
+  const size = 168;
+  const stroke = 2.5;
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const p = progress == null ? 0 : Math.min(1, Math.max(0, progress));
   const dash = c * p;
 
   return (
-    <div className="relative mx-auto w-[148px] h-[148px] flex items-center justify-center">
+    <div className="relative mx-auto w-[168px] h-[168px] flex items-center justify-center">
       <svg width={size} height={size} className="absolute inset-0 -rotate-90" aria-hidden>
         <circle
           cx={size / 2}
@@ -70,13 +110,13 @@ function GoalRing({
           strokeDasharray={`${dash} ${c - dash}`}
           className={
             isRunning
-              ? 'text-zinc-800 dark:text-zinc-100'
-              : 'text-zinc-400 dark:text-zinc-500'
+              ? 'text-zinc-800 dark:text-zinc-100 transition-[stroke-dasharray] duration-300 ease-out motion-reduce:transition-none'
+              : 'text-zinc-400 dark:text-zinc-500 transition-[stroke-dasharray] duration-300 ease-out motion-reduce:transition-none'
           }
         />
       </svg>
-      <div className="relative text-center px-2">
-        <p className="font-mono text-2xl sm:text-3xl tracking-tight tabular-nums text-black dark:text-white">
+      <div className="relative text-center px-3">
+        <p className="font-mono text-[1.75rem] leading-none sm:text-4xl tracking-tight tabular-nums text-black dark:text-white">
           {label}
         </p>
       </div>
@@ -84,7 +124,7 @@ function GoalRing({
   );
 }
 
-export function TimeTrackerPanel({ isOpen, onClose, tracker }: TimeTrackerPanelProps) {
+export function TimeTrackerPanel({ isOpen, onClose, tracker, sound }: TimeTrackerPanelProps) {
   const { t } = useLanguage();
   const tt = t.tracker;
 
@@ -115,7 +155,7 @@ export function TimeTrackerPanel({ isOpen, onClose, tracker }: TimeTrackerPanelP
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -129,87 +169,143 @@ export function TimeTrackerPanel({ isOpen, onClose, tracker }: TimeTrackerPanelP
           animate={overlaySheet.animate}
           exit={overlaySheet.exit}
           transition={overlaySheet.transition}
-          className="relative w-full max-w-md bg-white/95 dark:bg-[#0c0c0e]/95 backdrop-blur-md border border-black/15 dark:border-white/15 shadow-2xl z-10 flex flex-col max-h-[90vh] max-h-[90dvh] overflow-hidden rounded-xs text-[#0a0a0a] dark:text-[#f4f4f5]"
+          className="relative w-full max-w-md bg-white/95 dark:bg-[#0c0c0e]/95 backdrop-blur-md border border-black/15 dark:border-white/15 shadow-2xl z-10 flex flex-col max-h-[92vh] max-h-[92dvh] overflow-hidden rounded-t-lg sm:rounded-xs text-[#0a0a0a] dark:text-[#f4f4f5]"
           role="dialog"
           aria-modal="true"
           aria-label={tt.title}
         >
           {/* Header */}
-          <div className="p-4 sm:p-5 border-b border-black/10 dark:border-white/10 flex items-center justify-between bg-zinc-50/40 dark:bg-zinc-950/40">
+          <div className="px-4 pt-4 pb-3 sm:p-5 border-b border-black/10 dark:border-white/10 flex items-center justify-between bg-zinc-50/50 dark:bg-zinc-950/50 shrink-0">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-xs bg-black text-white dark:bg-white dark:text-black flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xs bg-black text-white dark:bg-white dark:text-black flex items-center justify-center shrink-0">
                 <Timer className="w-4 h-4" />
               </div>
               <div className="min-w-0">
                 <h2 className="text-base sm:text-lg font-semibold tracking-tight truncate">
                   {tt.title}
                 </h2>
-                <p className="text-sm text-zinc-500 truncate">{tt.subtitle}</p>
+                <p className="text-xs sm:text-sm text-zinc-500 truncate">{tt.subtitle}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="tap-target p-1.5 hover:bg-black/5 dark:hover:bg-white/5 border border-transparent hover:border-black/10 dark:hover:border-white/10"
+              className="tap-target p-2 hover:bg-black/5 dark:hover:bg-white/5 border border-transparent hover:border-black/10 dark:hover:border-white/10 inline-flex items-center justify-center"
               aria-label={t.common.close}
             >
               <X className="w-4 h-4 text-zinc-500" />
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
-            {/* Lane toggle */}
-            <div className="grid grid-cols-2 gap-2">
-              {([
-                { id: 'working' as const, icon: Briefcase },
-                { id: 'personal' as const, icon: Sprout },
-              ]).map(({ id, icon: Icon }) => {
-                const selected = tracker.lane === id;
-                const locked = !!tracker.active && tracker.active.lane !== id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    disabled={locked}
-                    onClick={() => tracker.setLane(id)}
-                    className={`tap-target px-3 py-2.5 border text-sm inline-flex items-center justify-center gap-2 transition-colors ${
-                      selected
-                        ? 'border-black/40 dark:border-white/40 bg-black/[0.06] dark:bg-white/[0.08] font-medium'
-                        : 'border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400'
-                    } ${locked ? 'opacity-40 cursor-not-allowed' : ''}`}
-                  >
-                    <Icon className="w-4 h-4" />
-                    {laneLabel(id)}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="flex-1 overflow-y-auto px-4 py-4 sm:p-5 space-y-6 overscroll-contain">
+            {/* Lane */}
+            <section>
+              <SectionLabel>{tt.laneLabel}</SectionLabel>
+              <div className="grid grid-cols-2 gap-2">
+                {([
+                  { id: 'working' as const, icon: Briefcase },
+                  { id: 'personal' as const, icon: Sprout },
+                ]).map(({ id, icon: Icon }) => {
+                  const selected = tracker.lane === id;
+                  const locked = !!tracker.active && tracker.active.lane !== id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      disabled={locked}
+                      onClick={() => tracker.setLane(id)}
+                      className={`tap-target min-h-[48px] px-3 py-3 border text-sm inline-flex items-center justify-center gap-2 transition-colors duration-200 motion-reduce:transition-none ${
+                        selected
+                          ? 'border-black/40 dark:border-white/40 bg-black/[0.06] dark:bg-white/[0.08] font-medium'
+                          : 'border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400'
+                      } ${locked ? 'opacity-40 cursor-not-allowed' : ''}`}
+                    >
+                      <Icon className="w-4 h-4 shrink-0" />
+                      <span className="truncate">{laneLabel(id)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
 
-            {/* Ring + elapsed */}
-            <GoalRing
-              progress={tracker.progress}
-              label={formatElapsed(tracker.elapsedMs)}
-              isRunning={tracker.isRunning}
-            />
+            {/* Big time */}
+            <section className="space-y-3">
+              <SectionLabel>{tt.timeLabel}</SectionLabel>
+              <GoalRing
+                progress={tracker.progress}
+                label={formatElapsed(tracker.elapsedMs)}
+                isRunning={tracker.isRunning}
+              />
 
-            <p className="text-center text-xs text-zinc-500 -mt-2">
-              {tracker.isRunning
-                ? tt.statusRunning
-                : tracker.isPaused
-                  ? tt.statusPaused
-                  : tt.statusIdle}
-              {tracker.active?.goalMs
-                ? ` · ${tt.goalLabel} ${tracker.active.goalMs / 60000}${tt.minSuffix}`
-                : tracker.isIdle && tracker.goalMs
-                  ? ` · ${tt.goalLabel} ${tracker.goalMs / 60000}${tt.minSuffix}`
-                  : ''}
-            </p>
-
-            {/* Soft goal chips */}
-            <div>
-              <p className="text-[11px] font-medium tracking-wide text-zinc-500 mb-1.5">
-                {tt.softGoal}
+              <p className="text-center text-xs text-zinc-500">
+                <span
+                  className={
+                    tracker.isRunning
+                      ? 'text-emerald-700 dark:text-emerald-400 font-medium'
+                      : ''
+                  }
+                >
+                  {tracker.isRunning
+                    ? tt.statusRunning
+                    : tracker.isPaused
+                      ? tt.statusPaused
+                      : tt.statusIdle}
+                </span>
+                {tracker.active?.goalMs
+                  ? ` · ${tt.goalLabel} ${tracker.active.goalMs / 60000}${tt.minSuffix}`
+                  : tracker.isIdle && tracker.goalMs
+                    ? ` · ${tt.goalLabel} ${tracker.goalMs / 60000}${tt.minSuffix}`
+                    : ''}
               </p>
+
+              {/* Transport */}
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                {tracker.isIdle && (
+                  <button
+                    type="button"
+                    onClick={() => tracker.start()}
+                    className="tap-target min-h-[48px] px-6 py-3 bg-black text-white dark:bg-white dark:text-black text-sm font-semibold inline-flex items-center gap-2 border border-black dark:border-white"
+                  >
+                    <Play className="w-4 h-4 fill-current" />
+                    {tt.start}
+                  </button>
+                )}
+                {tracker.isRunning && (
+                  <button
+                    type="button"
+                    onClick={() => tracker.pause()}
+                    className="tap-target min-h-[48px] px-6 py-3 border border-black/20 dark:border-white/20 text-sm font-medium inline-flex items-center gap-2"
+                  >
+                    <Pause className="w-4 h-4" />
+                    {tt.pause}
+                  </button>
+                )}
+                {tracker.isPaused && (
+                  <button
+                    type="button"
+                    onClick={() => tracker.resume()}
+                    className="tap-target min-h-[48px] px-6 py-3 bg-black text-white dark:bg-white dark:text-black text-sm font-semibold inline-flex items-center gap-2"
+                  >
+                    <Play className="w-4 h-4 fill-current" />
+                    {tt.resume}
+                  </button>
+                )}
+                {tracker.active && (
+                  <button
+                    type="button"
+                    onClick={() => tracker.stopAndSave()}
+                    className="tap-target min-h-[48px] px-5 py-3 border border-black/15 dark:border-white/15 text-sm inline-flex items-center gap-2 text-zinc-700 dark:text-zinc-300"
+                  >
+                    <Square className="w-3.5 h-3.5" />
+                    {tt.stopSave}
+                  </button>
+                )}
+              </div>
+            </section>
+
+            {/* Soft goal */}
+            <section>
+              <SectionLabel>{tt.softGoal}</SectionLabel>
               <div className="flex flex-wrap gap-2">
                 {goalChips.map(chip => {
                   const selected = tracker.goalMs === chip.ms;
@@ -218,7 +314,7 @@ export function TimeTrackerPanel({ isOpen, onClose, tracker }: TimeTrackerPanelP
                       key={chip.label}
                       type="button"
                       onClick={() => tracker.setGoalMs(chip.ms)}
-                      className={`tap-target px-3 py-1.5 text-xs border ${
+                      className={`tap-target min-h-[44px] px-3.5 py-2 text-xs sm:text-sm border transition-colors duration-200 motion-reduce:transition-none ${
                         selected
                           ? 'border-black/35 dark:border-white/35 bg-black/[0.05] dark:bg-white/[0.07]'
                           : 'border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400'
@@ -229,54 +325,129 @@ export function TimeTrackerPanel({ isOpen, onClose, tracker }: TimeTrackerPanelP
                   );
                 })}
               </div>
-            </div>
+            </section>
 
-            {/* Controls */}
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {tracker.isIdle && (
+            {/* Soundscape controls — reuse engine via parent callbacks */}
+            {sound && (
+              <section
+                className="border border-black/10 dark:border-white/10 p-3 sm:p-3.5 space-y-3 bg-black/[0.02] dark:bg-white/[0.03]"
+                aria-label={tt.soundTitle}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Headphones className="w-4 h-4 shrink-0 text-zinc-500" />
+                    <p className="text-[11px] font-medium tracking-wide text-zinc-500 truncate">
+                      {tt.soundTitle}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs text-zinc-500 shrink-0">
+                    {sound.isPlaying ? (
+                      <>
+                        <PlayingDot className="w-2 h-2" />
+                        <span className="text-emerald-700 dark:text-emerald-400 font-medium">
+                          {t.chrome.playing}
+                        </span>
+                      </>
+                    ) : (
+                      <span>{t.chrome.standby}</span>
+                    )}
+                  </div>
+                </div>
+
+                <p className="text-[11px] text-zinc-500 leading-relaxed -mt-1">{tt.soundHint}</p>
+
                 <button
                   type="button"
-                  onClick={() => tracker.start()}
-                  className="tap-target px-5 py-2.5 bg-black text-white dark:bg-white dark:text-black text-sm font-semibold inline-flex items-center gap-2 border border-black dark:border-white"
+                  onClick={() => sound.onTogglePlay()}
+                  aria-pressed={sound.isPlaying}
+                  aria-label={
+                    sound.isPlaying ? t.chrome.pauseSoundscape : t.chrome.playSoundscape
+                  }
+                  className={`tap-target w-full min-h-[48px] px-4 py-3 text-sm font-semibold inline-flex items-center justify-center gap-2 border transition-colors duration-200 motion-reduce:transition-none ${
+                    sound.isPlaying
+                      ? 'border-black/20 dark:border-white/20 bg-transparent'
+                      : 'border-black dark:border-white bg-black text-white dark:bg-white dark:text-black'
+                  }`}
                 >
-                  <Play className="w-4 h-4 fill-current" />
-                  {tt.start}
+                  {sound.isPlaying ? (
+                    <Pause className="w-4 h-4 fill-current" />
+                  ) : (
+                    <Play className="w-4 h-4 fill-current" />
+                  )}
+                  {sound.isPlaying ? t.chrome.pauseSoundscape : t.chrome.playSoundscape}
                 </button>
-              )}
-              {tracker.isRunning && (
-                <button
-                  type="button"
-                  onClick={() => tracker.pause()}
-                  className="tap-target px-5 py-2.5 border border-black/20 dark:border-white/20 text-sm font-medium inline-flex items-center gap-2"
+
+                {/* Compact mode chips */}
+                <div
+                  className="flex flex-wrap gap-1.5"
+                  role="group"
+                  aria-label={t.chrome.mode}
                 >
-                  <Pause className="w-4 h-4" />
-                  {tt.pause}
-                </button>
-              )}
-              {tracker.isPaused && (
-                <button
-                  type="button"
-                  onClick={() => tracker.resume()}
-                  className="tap-target px-5 py-2.5 bg-black text-white dark:bg-white dark:text-black text-sm font-semibold inline-flex items-center gap-2"
-                >
-                  <Play className="w-4 h-4 fill-current" />
-                  {tt.resume}
-                </button>
-              )}
-              {tracker.active && (
-                <button
-                  type="button"
-                  onClick={() => tracker.stopAndSave()}
-                  className="tap-target px-4 py-2.5 border border-black/15 dark:border-white/15 text-sm inline-flex items-center gap-2 text-zinc-700 dark:text-zinc-300"
-                >
-                  <Square className="w-3.5 h-3.5" />
-                  {tt.stopSave}
-                </button>
-              )}
-            </div>
+                  {MODE_ORDER.map(modeKey => {
+                    const active = sound.mode === modeKey;
+                    const Icon = MODE_ICONS[modeKey];
+                    return (
+                      <button
+                        key={modeKey}
+                        type="button"
+                        onClick={() => sound.onSelectMode(modeKey)}
+                        aria-pressed={active}
+                        className={`tap-target min-h-[40px] px-2.5 py-1.5 text-[11px] sm:text-xs border inline-flex items-center gap-1.5 transition-colors duration-200 motion-reduce:transition-none ${
+                          active
+                            ? 'border-black/40 dark:border-white/40 bg-black text-white dark:bg-white dark:text-black font-medium'
+                            : 'border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400'
+                        }`}
+                      >
+                        <Icon className="w-3 h-3 shrink-0" />
+                        <span className="truncate max-w-[4.5rem] sm:max-w-none">
+                          {t.modes[modeKey].name}
+                        </span>
+                        {active && sound.isPlaying && (
+                          <PlayingDot
+                            className={`w-1.5 h-1.5 ${active ? 'bg-white dark:bg-black' : ''}`}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Master volume */}
+                <div className="flex items-center gap-2 pt-0.5">
+                  <button
+                    type="button"
+                    onClick={() => sound.onToggleMute()}
+                    className="tap-target p-2 inline-flex items-center justify-center text-zinc-500 hover:text-black dark:hover:text-white shrink-0"
+                    aria-label={sound.isMuted ? t.common.unmute : t.common.mute}
+                  >
+                    {sound.isMuted ? (
+                      <VolumeX className="w-4 h-4" />
+                    ) : (
+                      <Volume2 className="w-4 h-4" />
+                    )}
+                  </button>
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value={sound.masterVolume}
+                    disabled={sound.isMuted}
+                    onChange={e => sound.onSetMasterVolume(parseFloat(e.target.value))}
+                    className="flex-1 min-w-0 cursor-pointer disabled:opacity-40"
+                    aria-label={t.common.masterVolume}
+                  />
+                  <span className="w-10 text-right text-[11px] text-zinc-400 tabular-nums shrink-0">
+                    {sound.isMuted
+                      ? t.common.mute
+                      : `${Math.round(sound.masterVolume * 100)}%`}
+                  </span>
+                </div>
+              </section>
+            )}
 
             {/* Notifications */}
-            <div className="border border-black/10 dark:border-white/10 p-3 space-y-2 bg-black/[0.02] dark:bg-white/[0.03]">
+            <section className="border border-black/10 dark:border-white/10 p-3 space-y-2 bg-black/[0.02] dark:bg-white/[0.03]">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-sm min-w-0">
                   {tracker.notifyEnabled ? (
@@ -296,36 +467,34 @@ export function TimeTrackerPanel({ isOpen, onClose, tracker }: TimeTrackerPanelP
                         void tracker.enableNotifications();
                       }
                     }}
-                    className="tap-target px-3 py-1.5 text-xs border border-black/15 dark:border-white/15 shrink-0"
+                    className="tap-target min-h-[40px] px-3 py-2 text-xs border border-black/15 dark:border-white/15 shrink-0"
                   >
                     {tracker.notifyEnabled ? tt.notifyDisable : tt.notifyEnable}
                   </button>
                 )}
               </div>
               <p className="text-xs text-zinc-500 leading-relaxed">{notifyHint}</p>
-            </div>
+            </section>
 
             {/* Insights */}
-            <div className="space-y-3">
-              <p className="text-[11px] font-medium tracking-wide text-zinc-500">
-                {tt.insights}
-              </p>
+            <section className="space-y-3 pb-1">
+              <SectionLabel>{tt.insights}</SectionLabel>
               <div className="grid grid-cols-2 gap-2">
-                <div className="border border-black/10 dark:border-white/10 p-3 bg-white/50 dark:bg-black/30">
-                  <p className="text-[11px] text-zinc-500 mb-1">{tt.today}</p>
-                  <p className="text-sm font-medium tabular-nums">
+                <div className="border border-black/10 dark:border-white/10 p-3 bg-white/50 dark:bg-black/30 min-w-0">
+                  <p className="text-[11px] text-zinc-500 mb-1.5">{tt.today}</p>
+                  <p className="text-sm font-medium tabular-nums truncate">
                     {tt.working}: {formatCompactDuration(tracker.insights.today.working)}
                   </p>
-                  <p className="text-sm font-medium tabular-nums text-zinc-600 dark:text-zinc-400">
+                  <p className="text-sm font-medium tabular-nums text-zinc-600 dark:text-zinc-400 truncate">
                     {tt.personal}: {formatCompactDuration(tracker.insights.today.personal)}
                   </p>
                 </div>
-                <div className="border border-black/10 dark:border-white/10 p-3 bg-white/50 dark:bg-black/30">
-                  <p className="text-[11px] text-zinc-500 mb-1">{tt.thisWeek}</p>
-                  <p className="text-sm font-medium tabular-nums">
+                <div className="border border-black/10 dark:border-white/10 p-3 bg-white/50 dark:bg-black/30 min-w-0">
+                  <p className="text-[11px] text-zinc-500 mb-1.5">{tt.thisWeek}</p>
+                  <p className="text-sm font-medium tabular-nums truncate">
                     {tt.working}: {formatCompactDuration(tracker.insights.week.working)}
                   </p>
-                  <p className="text-sm font-medium tabular-nums text-zinc-600 dark:text-zinc-400">
+                  <p className="text-sm font-medium tabular-nums text-zinc-600 dark:text-zinc-400 truncate">
                     {tt.personal}: {formatCompactDuration(tracker.insights.week.personal)}
                   </p>
                 </div>
@@ -340,7 +509,7 @@ export function TimeTrackerPanel({ isOpen, onClose, tracker }: TimeTrackerPanelP
                     {tracker.recent.map(entry => (
                       <li
                         key={entry.id}
-                        className="flex items-center justify-between gap-2 text-sm border border-black/8 dark:border-white/8 px-2.5 py-2"
+                        className="flex items-center justify-between gap-2 text-sm border border-black/8 dark:border-white/8 px-2.5 py-2.5 min-h-[44px]"
                       >
                         <span className="text-zinc-600 dark:text-zinc-400 truncate">
                           {laneLabel(entry.lane)}
@@ -353,7 +522,7 @@ export function TimeTrackerPanel({ isOpen, onClose, tracker }: TimeTrackerPanelP
                   </ul>
                 )}
               </div>
-            </div>
+            </section>
           </div>
         </motion.div>
       </div>
@@ -376,7 +545,7 @@ export function TimeTrackerChip({
     <button
       type="button"
       onClick={onOpen}
-      className="tap-target px-3 py-1.5 border border-black/10 dark:border-white/10 bg-white/80 dark:bg-black/60 backdrop-blur-md text-xs sm:text-sm inline-flex items-center gap-2 text-zinc-700 dark:text-zinc-300"
+      className="tap-target min-h-[40px] px-3 py-1.5 border border-black/10 dark:border-white/10 bg-white/80 dark:bg-black/60 backdrop-blur-md text-xs sm:text-sm inline-flex items-center gap-2 text-zinc-700 dark:text-zinc-300"
     >
       <Timer className="w-3.5 h-3.5 text-zinc-500" />
       <span>
@@ -384,6 +553,7 @@ export function TimeTrackerChip({
           ? `${t.tracker.chipRunning} ${elapsedLabel}`
           : t.chrome.tracker}
       </span>
+      {isRunning && <PlayingDot className="w-2 h-2" />}
     </button>
   );
 }
