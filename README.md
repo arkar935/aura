@@ -92,10 +92,15 @@ Each mode sets a carrier pitch and a beat frequency (the difference between left
 Install Aura to the Home Screen (standalone) for the best phone experience. After you tap **Play** (user gesture required — no autoplay):
 
 - Media Session exposes play/pause/stop on the lock screen / Control Center, with title **Aura**, artwork, and a long position state so iOS keeps controls actionable.
-- We never pause Web Audio solely on `visibilitychange` / `pagehide` / `freeze` / blur (that was killing app-switch playback). On visible / `pageshow` / `resume`, we resume a suspended `AudioContext` if you still intend to play.
-- Best-effort **silent MediaElement keep-alive**: a looping digital-silence `<audio>` starts in the same Play gesture and stops on Pause. This nudges Safari to treat the PWA as media-playing when you switch apps. It is not audible noise.
+- We never pause Web Audio solely on `visibilitychange` / `pagehide` / `freeze` / blur (that was killing app-switch playback). On visible / `pageshow` / `resume`, we resume a suspended `AudioContext` and revive MediaElements if you still intend to play.
+- Best-effort **silent MediaElement keep-alive**: a looping digital-silence `<audio>` starts **synchronously** in the same Play gesture (before awaits) and is **not** stopped on hide/freeze. Stops on Pause only.
+- **iOS speakers path:** on iPhone/iPad, engine output is routed `Analyser → createMediaStreamDestination() → HTMLAudioElement.srcObject` (playsInline, not muted), also started in the Play gesture. Desktop keeps `AudioContext.destination` to the speakers. Pause stops both the silent keep-alive and the stream element.
 
-**Honest Safari limits:** iOS can still hard-suspend or stop **pure Web Audio** while a standalone PWA is fully backgrounded (app switch), after a long lock, or when another app takes audio focus. The silent keep-alive improves odds and keeps Media Session alive; it is not a guarantee that the Web Audio graph keeps rendering. If the soundscape stops, return to Aura and tap Play (or use the lock-screen play control) to resume.
+### Honest Safari limit (tested iOS 26.6.1)
+
+Safari can still **hard-suspend the AudioContext** while a standalone PWA is fully backgrounded (app switch), after a long lock, or when another app takes audio focus. Because the MediaStreamDestination is fed by that same AudioContext, the stream MediaElement goes silent too when the context is suspended — this is a platform limit, not a missing Play wiring bug.
+
+What we ship is best-effort: Media Session + silent keep-alive + MediaElement stream routing. If the soundscape stops after an app switch, return to Aura and tap **Play** (or use Control Center play) to resume. The studio UI shows a short EN/MY note on iPhone about this.
 
 ## Privacy
 

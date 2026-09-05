@@ -76,6 +76,8 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
       continueSession: 'Continue',
       continueHint: 'Resume quietly — press Play when ready.',
       stayingAwake: 'Staying awake',
+      backgroundAudioHint:
+        'On iPhone: Keep Aura open for steady sound. App switch may pause Web Audio — tap Play or use Control Center to resume.',
     },
     common: {
       play: 'Play',
@@ -1501,6 +1503,8 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
       continueSession: 'ဆက်မည်',
       continueHint: 'တိတ်ဆိတ်စွာ ဆက်ပါ — အသင့်ဖြစ်မှ ဖွင့်မည် ကို နှိပ်ပါ။',
       stayingAwake: 'မျက်နှာပြင် နိုးနေသည်',
+      backgroundAudioHint:
+        'iPhone: အသံ တည်ငြိမ်စေရန် Aura ကို ဖွင့်ထားပါ။ အက်ပ်ပြောင်းလဲပါက Web Audio ရပ်နိုင်သည် — Play သို့မဟုတ် Control Center ဖြင့် ပြန်ဖွင့်ပါ။',
     },
     common: {
       play: 'ဖွင့်မည်',

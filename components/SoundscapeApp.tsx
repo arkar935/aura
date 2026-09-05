@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
+import React, { useEffect, useState, useCallback, useMemo, useRef, useSyncExternalStore } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useSoundscapeEngine } from '@/hooks/useSoundscapeEngine';
 import { useMeditationPacer } from '@/hooks/useMeditationPacer';
@@ -52,6 +52,7 @@ import {
   Plus,
 } from 'lucide-react';
 import { usePwaInstall } from '@/hooks/usePwaInstall';
+import { isIosDevice } from '@/lib/audio/iosDetect';
 import { useWakeLock } from '@/hooks/useWakeLock';
 import { useMediaSession } from '@/hooks/useMediaSession';
 import {
@@ -79,6 +80,11 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
   const { isDark, toggleTheme } = useTheme();
   const reduceMotion = usePrefersReducedMotion();
   const { canInstall, showIosHint, promptInstall, dismissIos } = usePwaInstall();
+  const showIosBgHint = useSyncExternalStore(
+    () => () => undefined,
+    () => isIosDevice(),
+    () => false,
+  );
 
   // Dynamic Weather Texture state
   const [weatherTexture, setWeatherTexture] = useState<WeatherTextureType>('rain');
@@ -791,6 +797,11 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
               {!state.isPlaying && (
                 <p className="pt-1 text-sm text-zinc-500">
                   {t.chrome.tip}
+                </p>
+              )}
+              {showIosBgHint && (
+                <p className="pt-1 text-xs text-zinc-500 max-w-xl leading-relaxed">
+                  {t.chrome.backgroundAudioHint}
                 </p>
               )}
             </motion.div>

@@ -75,6 +75,8 @@ export interface TranslationDictionary {
     continueSession: string;
     continueHint: string;
     stayingAwake: string;
+    /** iOS: honest note about app-switch / lock audio limits */
+    backgroundAudioHint: string;
   };
   common: {
     play: string;

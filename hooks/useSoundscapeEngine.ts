@@ -7,6 +7,12 @@ import {
   startSilentKeepAlive,
   stopSilentKeepAlive,
 } from '@/lib/audio/silentKeepAlive';
+import {
+  disposeStreamOutput,
+  reviveStreamOutput,
+  startStreamOutput,
+  stopStreamOutput,
+} from '@/lib/audio/streamOutput';
 import { MODE_PRESETS } from '@/lib/audio/presets';
 import {
   BioSchedule,
@@ -158,6 +164,8 @@ export function useSoundscapeEngine() {
   useEffect(() => {
     return () => {
       stopSilentKeepAlive();
+      stopStreamOutput();
+      disposeStreamOutput();
       engine?.destroy();
     };
   }, [engine]);
@@ -208,6 +216,7 @@ export function useSoundscapeEngine() {
           clearInterval(interval);
           if (engine) {
             stopSilentKeepAlive();
+            stopStreamOutput();
             engine.pause(5.0); // 5-second fade out
             setTimeout(() => {
               engine.playCompletionChime();
@@ -226,12 +235,20 @@ export function useSoundscapeEngine() {
   // Actions
   const play = useCallback(async () => {
     if (!engine) return;
-    // iOS: kick silent MediaElement in the same user gesture, before awaits.
+    // iOS: kick MediaElements in the same user gesture, before awaits.
+    // 1) silent keep-alive (media category / Media Session hedge)
+    // 2) ensure graph sync, then stream output if iOS (real speakers path)
     startSilentKeepAlive();
     try {
+      engine.ensureGraph();
+      if (engine.usesMediaElementOutput()) {
+        const stream = engine.getOutputStream();
+        if (stream) startStreamOutput(stream);
+      }
       await engine.play();
     } catch (err) {
       stopSilentKeepAlive();
+      stopStreamOutput();
       throw err;
     }
     setState(prev => ({ ...prev, isPlaying: true }));
@@ -251,6 +268,7 @@ export function useSoundscapeEngine() {
   const pause = useCallback((fadeDuration = 1.2) => {
     if (!engine) return;
     stopSilentKeepAlive();
+    stopStreamOutput();
     engine.pause(fadeDuration);
     setState(prev => ({ ...prev, isPlaying: false }));
     if (timer.isRunning) {
@@ -530,15 +548,16 @@ export function useSoundscapeEngine() {
 
   // iOS / standalone PWA: never pause/suspend the graph on visibilitychange,
   // pagehide, freeze, or blur — that kills background Web Audio on app-switch.
-  // Resume AudioContext + revive silent MediaElement keep-alive when allowed.
-  // Honest limit: Safari may still hard-suspend pure Web Audio while the PWA
-  // is fully backgrounded; keep-alive is best-effort (see README).
+  // Resume AudioContext + revive silent keep-alive + stream MediaElement when allowed.
+  // Honest limit: Safari may still hard-suspend the AudioContext (and thus the
+  // MediaStreamDestination feed) while fully backgrounded; see README.
   useEffect(() => {
     if (!engine) return;
 
     const resumeIfNeeded = async () => {
       if (!state.isPlaying) return;
       reviveSilentKeepAlive();
+      reviveStreamOutput();
       const ctx = engine.getAudioContext();
       if (!ctx || ctx.state !== 'suspended') return;
       try {

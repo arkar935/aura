@@ -6,7 +6,10 @@
  * Play, keeps the page in the media-playback category and helps Media
  * Session stay actionable. Digital silence (PCM zeros) — not audible noise.
  *
- * Honest limit: this does not guarantee Web Audio keeps rendering while
+ * On iOS we also route the real soundscape through MediaElement srcObject
+ * (see streamOutput.ts). This silent element remains a secondary hedge.
+ *
+ * Honest limit: neither path guarantees Web Audio keeps rendering while
  * fully backgrounded; see README "iPhone PWA / background audio".
  */
 
@@ -47,26 +50,36 @@ function ensureElement(): HTMLAudioElement {
   if (audioEl) return audioEl;
   if (!silentSrc) silentSrc = buildSilentWavDataUri();
 
-  const el = new Audio();
+  const el = document.createElement('audio');
   el.loop = true;
   el.preload = 'auto';
   el.volume = 1; // silence is silence; volume 0 can be optimized away on iOS
   el.muted = false;
   el.setAttribute('playsinline', 'true');
   el.setAttribute('webkit-playsinline', 'true');
-  // playsInline helps iOS treat this as inline media, not fullscreen video
+  el.setAttribute('aria-hidden', 'true');
   (el as HTMLAudioElement & { playsInline?: boolean }).playsInline = true;
   el.src = silentSrc;
+  // Detached Audio() is flaky on some iOS builds — keep in document, off-layout
+  el.style.cssText =
+    'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-99px;bottom:0;';
+  if (typeof document !== 'undefined' && document.body) {
+    document.body.appendChild(el);
+  }
+  try {
+    el.load();
+  } catch {
+    // ignore
+  }
   audioEl = el;
   return el;
 }
 
-/** Call synchronously from the Play user-gesture path (before awaits). */
-export function startSilentKeepAlive(): void {
-  wantPlaying = true;
-  if (typeof window === 'undefined') return;
-  const el = ensureElement();
+function kickPlay(el: HTMLAudioElement): void {
   try {
+    el.muted = false;
+    el.volume = 1;
+    if (!el.src && silentSrc) el.src = silentSrc;
     const playResult = el.play();
     if (playResult !== undefined) {
       void playResult.catch(() => {
@@ -76,6 +89,14 @@ export function startSilentKeepAlive(): void {
   } catch {
     // ignore
   }
+}
+
+/** Call synchronously from the Play user-gesture path (before awaits). */
+export function startSilentKeepAlive(): void {
+  wantPlaying = true;
+  if (typeof window === 'undefined') return;
+  const el = ensureElement();
+  kickPlay(el);
 }
 
 export function stopSilentKeepAlive(): void {

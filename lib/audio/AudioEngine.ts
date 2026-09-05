@@ -9,6 +9,7 @@ import {
   createWindNoiseBuffer,
   createAmbientNatureBuffer,
 } from './noise-generator';
+import { needsMediaElementOutput } from './iosDetect';
 
 interface DroneVoice {
   osc1: OscillatorNode;
@@ -25,11 +26,13 @@ export class AudioEngine {
   private compressor: DynamicsCompressorNode | null = null;
   private analyser: AnalyserNode | null = null;
 
-  // Recording Export Subsystem
+  // Recording Export Subsystem (+ iOS MediaElement stream speakers)
   private mediaDest: MediaStreamAudioDestinationNode | null = null;
   private mediaRecorder: MediaRecorder | null = null;
   private recordedChunks: Blob[] = [];
   private isRecordingActive = false;
+  /** When true, speakers are HTMLAudioElement(srcObject=mediaDest.stream), not ctx.destination. */
+  private mediaElementOutput = false;
 
   // Entrainment Configuration
   private entrainmentMode: EntrainmentType = 'binaural';
@@ -101,68 +104,91 @@ export class AudioEngine {
   }
 
   /**
-   * Initializes the AudioContext and graph on explicit user interaction.
+   * Synchronously create AudioContext + graph (safe inside a user gesture).
+   * Does not await resume — call init()/play() for that.
    */
-  public async init(): Promise<void> {
-    if (!this.ctx) {
-      const AudioCtxClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      this.ctx = new AudioCtxClass();
+  public ensureGraph(): void {
+    if (this.ctx) return;
 
-      // Master output pipeline: MasterGain -> MasterDuckingGain -> Compressor -> Analyser -> Destination & MediaDest
-      this.compressor = this.ctx.createDynamicsCompressor();
-      this.compressor.threshold.setValueAtTime(-18, this.ctx.currentTime);
-      this.compressor.knee.setValueAtTime(12, this.ctx.currentTime);
-      this.compressor.ratio.setValueAtTime(4, this.ctx.currentTime);
-      this.compressor.attack.setValueAtTime(0.003, this.ctx.currentTime);
-      this.compressor.release.setValueAtTime(0.25, this.ctx.currentTime);
+    const AudioCtxClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    this.ctx = new AudioCtxClass();
+    this.mediaElementOutput = needsMediaElementOutput();
 
-      this.analyser = this.ctx.createAnalyser();
-      this.analyser.fftSize = 512;
-      this.analyser.smoothingTimeConstant = 0.85;
+    // Master output pipeline: MasterGain -> MasterDuckingGain -> Compressor -> Analyser -> Destination & MediaDest
+    this.compressor = this.ctx.createDynamicsCompressor();
+    this.compressor.threshold.setValueAtTime(-18, this.ctx.currentTime);
+    this.compressor.knee.setValueAtTime(12, this.ctx.currentTime);
+    this.compressor.ratio.setValueAtTime(4, this.ctx.currentTime);
+    this.compressor.attack.setValueAtTime(0.003, this.ctx.currentTime);
+    this.compressor.release.setValueAtTime(0.25, this.ctx.currentTime);
 
-      this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+    this.analyser = this.ctx.createAnalyser();
+    this.analyser.fftSize = 512;
+    this.analyser.smoothingTimeConstant = 0.85;
 
-      this.masterDuckingGain = this.ctx.createGain();
-      this.masterDuckingGain.gain.setValueAtTime(1.0, this.ctx.currentTime);
+    this.masterGain = this.ctx.createGain();
+    this.masterGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
 
-      // Create MediaStreamDestination for lossless audio export recording
-      if (this.ctx.createMediaStreamDestination) {
-        this.mediaDest = this.ctx.createMediaStreamDestination();
-      }
+    this.masterDuckingGain = this.ctx.createGain();
+    this.masterDuckingGain.gain.setValueAtTime(1.0, this.ctx.currentTime);
 
-      this.masterGain.connect(this.masterDuckingGain);
-      this.masterDuckingGain.connect(this.compressor);
-      this.compressor.connect(this.analyser);
+    // MediaStreamDestination: recording always; on iOS also the speakers path
+    if (this.ctx.createMediaStreamDestination) {
+      this.mediaDest = this.ctx.createMediaStreamDestination();
+    }
+
+    this.masterGain.connect(this.masterDuckingGain);
+    this.masterDuckingGain.connect(this.compressor);
+    this.compressor.connect(this.analyser);
+
+    if (this.mediaElementOutput && this.mediaDest) {
+      // iOS: do NOT feed ctx.destination — speakers via HTMLAudioElement(srcObject)
+      this.analyser.connect(this.mediaDest);
+    } else {
       this.analyser.connect(this.ctx.destination);
-
       if (this.mediaDest) {
         this.analyser.connect(this.mediaDest);
       }
-
-      // Precompute noise buffers
-      this.noiseBuffers.set('white', createWhiteNoiseBuffer(this.ctx, 5));
-      this.noiseBuffers.set('pink', createPinkNoiseBuffer(this.ctx, 6));
-      this.noiseBuffers.set('brown', createBrownNoiseBuffer(this.ctx, 6));
-      this.noiseBuffers.set('rain', createRainNoiseBuffer(this.ctx, 6));
-      this.noiseBuffers.set('wind', createWindNoiseBuffer(this.ctx, 8));
-
-      // Setup Subsystems
-      this.setupBinauralSubsystem();
-      this.setupIsochronicSubsystem();
-      this.setupNoiseSubsystem();
-      this.setupDroneSubsystem();
-      this.setupAmbientNatureSubsystem();
-
-      // Setup Granular Synthesis Subsystem (connected directly to masterGain)
-      if (this.granularEngine) {
-        this.granularEngine.init(this.ctx, this.masterGain);
-      }
     }
 
-    if (this.ctx.state === 'suspended') {
+    // Precompute noise buffers
+    this.noiseBuffers.set('white', createWhiteNoiseBuffer(this.ctx, 5));
+    this.noiseBuffers.set('pink', createPinkNoiseBuffer(this.ctx, 6));
+    this.noiseBuffers.set('brown', createBrownNoiseBuffer(this.ctx, 6));
+    this.noiseBuffers.set('rain', createRainNoiseBuffer(this.ctx, 6));
+    this.noiseBuffers.set('wind', createWindNoiseBuffer(this.ctx, 8));
+
+    // Setup Subsystems
+    this.setupBinauralSubsystem();
+    this.setupIsochronicSubsystem();
+    this.setupNoiseSubsystem();
+    this.setupDroneSubsystem();
+    this.setupAmbientNatureSubsystem();
+
+    // Setup Granular Synthesis Subsystem (connected directly to masterGain)
+    if (this.granularEngine) {
+      this.granularEngine.init(this.ctx, this.masterGain);
+    }
+  }
+
+  /**
+   * Initializes the AudioContext and graph on explicit user interaction.
+   */
+  public async init(): Promise<void> {
+    this.ensureGraph();
+    if (this.ctx && this.ctx.state === 'suspended') {
       await this.ctx.resume();
     }
+  }
+
+  /** True when speakers are routed via MediaElement srcObject (iOS). */
+  public usesMediaElementOutput(): boolean {
+    return this.mediaElementOutput;
+  }
+
+  /** Live stream for iOS HTMLAudioElement.srcObject (null until ensureGraph). */
+  public getOutputStream(): MediaStream | null {
+    return this.mediaDest?.stream ?? null;
   }
 
   private setupBinauralSubsystem(): void {
@@ -1105,8 +1131,10 @@ export class AudioEngine {
     this.pause(0.2);
     this.granularEngine?.destroy();
     if (this.ctx) {
-      this.ctx.close();
+      void this.ctx.close();
       this.ctx = null;
     }
+    this.mediaDest = null;
+    this.mediaElementOutput = false;
   }
 }
