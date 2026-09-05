@@ -13,8 +13,8 @@ const siteUrl = process.env.APP_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Aura — Generative Sound & Meditation',
-  description: 'Soundscapes and quiet practice in the browser — binaural beats, drones, and guided sessions.',
+  title: 'Aura — Quiet studio',
+  description: 'Quiet soundscapes and sitting practice in the browser.',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
@@ -28,14 +28,14 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
-    title: 'Aura — Generative Sound & Meditation',
-    description: 'Soundscapes and quiet practice in the browser — binaural beats, drones, and guided sessions.',
+    title: 'Aura — Quiet studio',
+    description: 'Quiet soundscapes and sitting practice in the browser.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aura — Generative Sound & Meditation',
-    description: 'Soundscapes and quiet practice in the browser — binaural beats, drones, and guided sessions.',
+    title: 'Aura — Quiet studio',
+    description: 'Quiet soundscapes and sitting practice in the browser.',
   },
 };
 

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useSoundscapeEngine } from '@/hooks/useSoundscapeEngine';
 import { useMeditationPacer } from '@/hooks/useMeditationPacer';
@@ -53,6 +53,15 @@ import {
   Plus,
 } from 'lucide-react';
 import { usePwaInstall } from '@/hooks/usePwaInstall';
+import { useWakeLock } from '@/hooks/useWakeLock';
+import { useMediaSession } from '@/hooks/useMediaSession';
+import {
+  formatContinueLabel,
+  getLastSession,
+  lastSessionMixToState,
+  scheduleSaveLastSession,
+} from '@/lib/session/lastSession';
+import { readMixFromLocation } from '@/lib/session/mixShare';
 
 interface SoundscapeAppProps {
   onBackToLanding?: () => void;
@@ -99,6 +108,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
     setIsMixerOpen,
     setIsShortcutsOpen,
     togglePlay,
+    pause,
     setMode,
     setMasterVolume,
     toggleMute,
@@ -145,6 +155,108 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
     loadBlueprint,
     setSoundscapeMode: setMode,
     playAudio: play,
+  });
+
+  const allowPersistRef = useRef(false);
+  const [allowPersist, setAllowPersist] = useState(false);
+  const [showContinue] = useState(() => getLastSession() != null);
+  const continueLabel = useMemo(() => {
+    if (!showContinue) return null;
+    return formatContinueLabel(
+      t.modes[state.mode]?.name ?? state.mode,
+      meditationPacer.currentModule.id,
+      language,
+      t.chrome.continueSession
+    );
+  }, [
+    showContinue,
+    state.mode,
+    meditationPacer.currentModule.id,
+    language,
+    t.modes,
+    t.chrome.continueSession,
+  ]);
+
+  // Restore shared mix (hash/query wins) or last local session — never auto-play.
+  useEffect(() => {
+    const fromUrl = readMixFromLocation();
+    const last = getLastSession();
+    if (fromUrl) {
+      // Shared link wins over saved mix
+      loadBlueprint(fromUrl);
+    } else if (last) {
+      const mixState = lastSessionMixToState(last);
+      if (mixState) {
+        loadBlueprint(mixState);
+      } else if (last.mode) {
+        loadBlueprint({ mode: last.mode });
+      }
+    }
+    // Sit prefs always restore when present (mix source may be URL)
+    if (last) {
+      meditationPacer.selectModule(last.sitModuleId);
+      if (last.targetSessionMinutes != null) {
+        meditationPacer.setTargetSessionMinutes(last.targetSessionMinutes);
+      }
+    }
+
+    // Defer persist so restored state wins over defaults (also satisfies set-state-in-effect).
+    const id = window.setTimeout(() => {
+      allowPersistRef.current = true;
+      setAllowPersist(true);
+    }, 120);
+    return () => window.clearTimeout(id);
+    // Intentionally once on studio mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Keep last session fresh (debounced). Skip until hydrate so defaults do not wipe memory.
+  useEffect(() => {
+    if (!allowPersistRef.current) return;
+    scheduleSaveLastSession({
+      mode: state.mode,
+      state,
+      sitModuleId: meditationPacer.currentModule.id,
+      targetSessionMinutes: meditationPacer.targetSessionMinutes,
+    });
+  }, [
+    allowPersist,
+    state.mode,
+    state.masterVolume,
+    state.binauralVolume,
+    state.binauralCarrierFreq,
+    state.binauralBeatFreq,
+    state.noiseType,
+    state.noiseVolume,
+    state.filterCutoff,
+    state.droneVolume,
+    state.granularVolume,
+    state.granularGrainSize,
+    state.granularDensity,
+    state.granularPitchJitter,
+    state.spatialDrift,
+    state.ambientNatureEnabled,
+    state.ambientNatureVolume,
+    meditationPacer.currentModule.id,
+    meditationPacer.targetSessionMinutes,
+    state,
+  ]);
+
+  const sitActive =
+    meditationPacer.isOpen && meditationPacer.hasBegun && !meditationPacer.isPaused;
+  const keepAwake = state.isPlaying || sitActive;
+  const { held: wakeLockHeld } = useWakeLock(keepAwake);
+
+  const mediaArtist = sitActive
+    ? meditationPacer.currentModule.title.split(':')[0]?.trim() || meditationPacer.currentModule.title
+    : (t.modes[state.mode]?.name ?? state.mode);
+
+  useMediaSession({
+    title: 'Aura',
+    artist: mediaArtist,
+    isPlaying: state.isPlaying,
+    onPlay: play,
+    onPause: () => pause(1.2),
   });
 
   // Global key listener for 'z' (meditation), 'w' (weather texture), 'a' (analytics), 'i' (interval)
@@ -251,6 +363,16 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
               {state.isPlaying ? <PlayingDot /> : <span className="w-2 h-2 rounded-full bg-zinc-400" />}
               <span>{state.isPlaying ? t.chrome.playing : t.chrome.standby}</span>
             </div>
+
+            {wakeLockHeld && (
+              <span
+                className="inline-flex items-center gap-1.5 px-2 min-h-7 text-[11px] font-medium tracking-wide text-zinc-600 dark:text-zinc-400 border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04]"
+                title={t.chrome.stayingAwake}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" aria-hidden />
+                {t.chrome.stayingAwake}
+              </span>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
@@ -583,9 +705,33 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
               </div>
 
               {!state.isPlaying && (
-                <div className="p-4 border border-black/10 dark:border-white/10 bg-white/90 dark:bg-black/80 backdrop-blur-md supports-[backdrop-filter]:bg-white/80 dark:supports-[backdrop-filter]:bg-black/70 shadow-sm max-w-lg">
-                  <p className="text-sm font-medium text-black dark:text-white">{t.chrome.idleTitle}</p>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">{t.chrome.idleHint}</p>
+                <div className="p-4 border border-black/10 dark:border-white/10 bg-white/90 dark:bg-black/80 backdrop-blur-md supports-[backdrop-filter]:bg-white/80 dark:supports-[backdrop-filter]:bg-black/70 shadow-sm max-w-lg space-y-3">
+                  <div>
+                    <p className="text-sm font-medium text-black dark:text-white">{t.chrome.idleTitle}</p>
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">{t.chrome.idleHint}</p>
+                  </div>
+                  {showContinue && continueLabel && (
+                    <div className="pt-1 border-t border-black/8 dark:border-white/8 space-y-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const last = getLastSession();
+                          if (last) {
+                            meditationPacer.openSession(last.sitModuleId, 'practice', {
+                              targetSessionMinutes: last.targetSessionMinutes,
+                            });
+                          } else {
+                            meditationPacer.openSession();
+                          }
+                        }}
+                        className="tap-target px-4 bg-white/90 hover:bg-white dark:bg-black/80 dark:hover:bg-black backdrop-blur-md supports-[backdrop-filter]:bg-white/80 dark:supports-[backdrop-filter]:bg-black/70 border border-black/15 dark:border-white/15 shadow-sm text-sm text-zinc-800 dark:text-zinc-200 font-medium transition-colors inline-flex items-center gap-2"
+                      >
+                        <Compass className="w-4 h-4 text-zinc-500" />
+                        {continueLabel}
+                      </button>
+                      <p className="text-sm text-zinc-500">{t.chrome.continueHint}</p>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -869,6 +1015,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
       <MeditationOverlay
         pacer={meditationPacer}
         engine={engine}
+        wakeLockHeld={wakeLockHeld}
       />
     </div>
   );

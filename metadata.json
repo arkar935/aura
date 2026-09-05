@@ -1,6 +1,6 @@
 {
-  "name": "Aura — Generative Sound & Meditation",
-  "description": "Soundscapes and quiet practice in the browser — binaural beats, drones, and guided sessions.",
+  "name": "Aura — Quiet studio",
+  "description": "Quiet soundscapes and sitting practice in the browser.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

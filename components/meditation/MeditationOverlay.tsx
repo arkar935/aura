@@ -33,15 +33,12 @@ import {
   BarChart3,
 } from 'lucide-react';
 import {
-  ProgressionAnimations,
   CartoonSettlingMonk,
   CartoonObservingMonk,
   CartoonSamadhiMonk,
   CartoonDissolutionMonk,
   CartoonAwakeningMonk,
-  CartoonBodyScan,
-  CartoonMettaRadiance,
-  CartoonHearingField,
+  PracticeSitCartoon,
   ZenSettlingAnimation,
   ZenObservingAnimation,
   ZenBeingAnimation,
@@ -60,13 +57,15 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 interface MeditationOverlayProps {
   pacer: ReturnType<typeof useMeditationPacer>;
   engine?: AudioEngine | null;
+  /** True only while a screen wake lock sentinel is held. */
+  wakeLockHeld?: boolean;
 }
 
-export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
+export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: MeditationOverlayProps) {
   const { t, isBurmese } = useLanguage();
   const reduceMotion = usePrefersReducedMotion();
   const [studySection, setStudySection] = useState<'matrix' | 'glossary' | 'progression' | 'modules' | 'journal' | 'analytics'>('modules');
-  const [progressionStyle, setProgressionStyle] = useState<'ink' | 'blueprint'>('blueprint');
+  const [progressionStyle, setProgressionStyle] = useState<'ink' | 'blueprint'>('ink');
   const [activeProgressionTradition, setActiveProgressionTradition] = useState<'all' | 'zen' | 'theravada'>('all');
   const [expandedMilestone, setExpandedMilestone] = useState<string | null>('zen-0');
   const [newReflectionText, setNewReflectionText] = useState<string>('');
@@ -308,6 +307,16 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
             <span className="hidden sm:inline">{soundChimesEnabled ? t.meditation.chimesOn : t.meditation.chimesOff}</span>
           </button>
 
+          {wakeLockHeld && (
+            <span
+              className="inline-flex items-center gap-1.5 px-2 min-h-7 text-[10px] font-medium tracking-wide text-zinc-600 dark:text-zinc-400 border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] shrink-0"
+              title={t.chrome.stayingAwake}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" aria-hidden />
+              <span className="max-w-[7rem] truncate sm:max-w-none">{t.chrome.stayingAwake}</span>
+            </span>
+          )}
+
           {/* Close — shrink-0 so it can never be pushed off-screen */}
           <button
             onClick={() => {
@@ -347,37 +356,26 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
       {/* Main Structural Layout */}
       <div className="relative flex-1 min-h-0 flex flex-col justify-between overflow-hidden">
         {viewMode === 'practice' && !hasBegun ? (
+          <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
           <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
-          <div className="min-h-full flex flex-col items-center justify-center px-6 py-8 text-center max-w-md mx-auto space-y-5">
-            {/* Calm preview of the breath ring — same pacer, same reduced-motion rules */}
-            <div
-              className="relative flex items-center justify-center shrink-0"
-              style={{ width: breathFeel.size, height: breathFeel.size }}
-              aria-hidden="true"
-            >
-              <div
-                className="absolute rounded-full border border-black/25 dark:border-white/25 bg-black/10 dark:bg-white/10"
-                style={{
-                  inset: 6,
-                  transform: reduceMotion ? 'none' : `scale(${breathScale})`,
-                  opacity: reduceMotion
-                    ? 0.6
-                    : breathingPhase === 'rest'
-                    ? 0.3
-                    : breathingPhase === 'hold'
-                    ? 0.85
-                    : 0.65,
-                  transition: breathTransition,
-                }}
-              />
-              <div className="absolute rounded-full border border-black/10 dark:border-white/10" style={{ inset: 0, opacity: 0.45 }} />
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-serif text-black dark:text-white font-medium">
+          <div className="flex flex-col items-center justify-start px-6 pt-4 pb-3 text-center max-w-md mx-auto space-y-3">
+            <h2 className="text-2xl sm:text-3xl font-serif text-black dark:text-white font-medium">
               {t.meditation.startFiveMin}
             </h2>
-            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               {t.meditation.sitFiveHint}
             </p>
+            {/* Sit cartoon above module chips — compact so Close + Start stay on-screen at 375 */}
+            <div className="w-full max-w-md mx-auto shrink-0">
+              <PracticeSitCartoon
+                moduleId={currentModule.id}
+                breathingPhase={breathingPhase}
+                reduceMotion={reduceMotion}
+                compact
+                stepId={currentStep.id}
+              />
+            </div>
+
             <div className="flex flex-wrap justify-center gap-1.5 max-w-lg">
               {modules.map(mod => {
                 const modLoc = t.meditation.modules.find(m => m.id === mod.id);
@@ -455,7 +453,9 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                 </button>
               </div>
             </div>
-
+          </div>
+          </div>
+          <div className="shrink-0 px-6 py-3 border-t border-black/10 dark:border-white/10 bg-white/90 dark:bg-[#070709]/90 backdrop-blur-md flex justify-center">
             <button
               onClick={() => beginSit()}
               className="tap-target px-8 bg-black text-white dark:bg-white dark:text-black font-semibold text-base inline-flex items-center gap-2 border border-black dark:border-white"
@@ -469,7 +469,17 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
           /* ============================================================
              PRACTICE MODE: Asymmetrical Editorial Meditation Studio
              ============================================================ */
-          <div className="flex-1 min-h-0 flex flex-col justify-between w-full max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-6 overflow-y-auto overscroll-contain">
+          <div className="flex-1 min-h-0 flex flex-col w-full max-w-7xl mx-auto">
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-8 py-4 sm:py-6 flex flex-col justify-between">
+            <div className="w-full max-w-lg mx-auto mb-3 sm:mb-4 shrink-0 sm:max-w-xl">
+              <PracticeSitCartoon
+                moduleId={currentModule.id}
+                breathingPhase={breathingPhase}
+                reduceMotion={reduceMotion}
+                compact
+                stepId={currentStep.id}
+              />
+            </div>
             {/* Top Segmented Progress Rail */}
             <div className="w-full flex flex-col gap-2 border-b border-black/10 dark:border-white/10 pb-3 sm:pb-4">
               <div className="flex items-center justify-between text-sm">
@@ -768,71 +778,108 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
               </div>
             </div>
 
-            {/* Bottom Transport Console */}
-            <div className="w-full pt-3 sm:pt-4 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 font-mono text-xs">
-              {/* Left Utilities */}
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={toggleAutoAdvance}
-                  className={`min-h-[44px] sm:min-h-0 px-3 py-1.5 border transition-colors ${
-                    autoAdvance
-                      ? 'bg-black text-white dark:bg-zinc-800 dark:border-white/20 dark:text-white'
-                      : 'bg-white text-zinc-600 border-black/10 dark:bg-black dark:border-white/10 dark:text-zinc-500'
-                  }`}
-                >
-                  <div className="flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>{autoAdvance ? t.common.autoAdvance : t.common.autoAdvance}</span>
-                  </div>
-                </button>
+            </div>
 
+            {/* Sticky sit strip + transport — always visible at 375 without scrolling */}
+            <div className="shrink-0 border-t border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#070709]/95 backdrop-blur-md px-4 sm:px-8 pt-2 pb-3 space-y-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="flex-1 grid grid-cols-4 gap-0.5 p-0.5 bg-zinc-100 dark:bg-black border border-black/10 dark:border-white/10 text-[10px] font-mono min-w-0">
+                  {[
+                    { label: t.meditation.openSit, value: null as number | null },
+                    { label: '5', value: 5 },
+                    { label: '10', value: 10 },
+                    { label: '20', value: 20 },
+                  ].map(opt => (
+                    <button
+                      key={String(opt.value)}
+                      type="button"
+                      onClick={() => setTargetSessionMinutes(opt.value)}
+                      className={`tap-target py-1 text-center transition-colors uppercase font-medium ${
+                        targetSessionMinutes === opt.value
+                          ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
                 <button
-                  onClick={() => goToStep(0)}
-                  title={t.common.reset}
-                  className="min-h-[44px] sm:min-h-0 px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors flex items-center gap-1.5 uppercase"
+                  type="button"
+                  onClick={() => engine?.playSingingBowl(432, 5.0)}
+                  className="tap-target px-2.5 py-1 bg-zinc-50 dark:bg-[#09090b] hover:bg-zinc-100 dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-[10px] font-mono uppercase text-zinc-800 dark:text-zinc-200 transition-colors inline-flex items-center justify-center gap-1 shrink-0"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>{t.common.reset}</span>
+                  <Bell className="w-3 h-3 text-amber-600 dark:text-amber-400" />
+                  <span>{t.meditation.bowl}</span>
                 </button>
               </div>
 
-              {/* Center Stepper Controls */}
-              <div className="flex items-center justify-center gap-2">
-                <button
-                  onClick={goToPrevStep}
-                  disabled={isFirstStep}
-                  className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 px-4 py-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 disabled:opacity-30 disabled:cursor-not-allowed border border-black/10 dark:border-white/10 text-zinc-800 dark:text-zinc-300 transition-colors flex items-center justify-center"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
+              {/* Bottom Transport Console */}
+              <div className="w-full flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-4 font-mono text-xs">
+                {/* Left Utilities */}
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={toggleAutoAdvance}
+                    className={`min-h-[44px] sm:min-h-0 px-3 py-1.5 border transition-colors ${
+                      autoAdvance
+                        ? 'bg-black text-white dark:bg-zinc-800 dark:border-white/20 dark:text-white'
+                        : 'bg-white text-zinc-600 border-black/10 dark:bg-black dark:border-white/10 dark:text-zinc-500'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>{autoAdvance ? t.common.autoAdvance : t.common.autoAdvance}</span>
+                    </div>
+                  </button>
 
-                <button
-                  onClick={togglePause}
-                  className="min-h-[44px] px-6 py-2 bg-black text-white dark:bg-white dark:text-black font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
-                >
-                  {isPaused ? <Play className="w-4 h-4 fill-current" /> : <Pause className="w-4 h-4 fill-current" />}
-                  <span>{isPaused ? t.common.play : t.common.pause}</span>
-                </button>
+                  <button
+                    onClick={() => goToStep(0)}
+                    title={t.common.reset}
+                    className="min-h-[44px] sm:min-h-0 px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors flex items-center gap-1.5 uppercase"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>{t.common.reset}</span>
+                  </button>
+                </div>
 
-                <button
-                  onClick={goToNextStep}
-                  disabled={isLastStep}
-                  className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 px-4 py-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 disabled:opacity-30 disabled:cursor-not-allowed border border-black/10 dark:border-white/10 text-zinc-800 dark:text-zinc-300 transition-colors flex items-center justify-center"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
+                {/* Center Stepper Controls */}
+                <div className="flex items-center justify-center gap-2">
+                  <button
+                    onClick={goToPrevStep}
+                    disabled={isFirstStep}
+                    className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 px-4 py-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 disabled:opacity-30 disabled:cursor-not-allowed border border-black/10 dark:border-white/10 text-zinc-800 dark:text-zinc-300 transition-colors flex items-center justify-center"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
 
-              {/* Right: Mode Switch */}
-              <div className="flex justify-end">
-                <button
-                  onClick={() => setViewMode('study')}
-                  className="min-h-[44px] sm:min-h-0 px-4 py-1.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-zinc-800 dark:text-zinc-300 transition-colors flex items-center justify-center gap-2 w-full sm:w-auto"
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>{t.meditation.studyTab}</span>
-                  <ArrowRight className="w-3 h-3" />
-                </button>
+                  <button
+                    onClick={togglePause}
+                    className="min-h-[44px] px-6 py-2 bg-black text-white dark:bg-white dark:text-black font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+                  >
+                    {isPaused ? <Play className="w-4 h-4 fill-current" /> : <Pause className="w-4 h-4 fill-current" />}
+                    <span>{isPaused ? t.common.play : t.common.pause}</span>
+                  </button>
+
+                  <button
+                    onClick={goToNextStep}
+                    disabled={isLastStep}
+                    className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 px-4 py-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 disabled:opacity-30 disabled:cursor-not-allowed border border-black/10 dark:border-white/10 text-zinc-800 dark:text-zinc-300 transition-colors flex items-center justify-center"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* Right: Mode Switch */}
+                <div className="flex justify-end">
+                  <button
+                    onClick={() => setViewMode('study')}
+                    className="min-h-[44px] sm:min-h-0 px-4 py-1.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-zinc-800 dark:text-zinc-300 transition-colors flex items-center justify-center gap-2 w-full sm:w-auto"
+                  >
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>{t.meditation.studyTab}</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -1100,7 +1147,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-2 border-b border-black/10 dark:border-white/10">
                   <div>
                     <div className="font-mono text-xs text-zinc-500 uppercase tracking-widest">
-                      {'// 004. PRACTITIONER PROGRESSION ROADMAP (5 DEVELOPMENTAL MILESTONES)'}
+                      {'// 004. '}{t.meditation.progressionRoadmap}
                     </div>
                     <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
                       {t.meditation.philosophyGuide?.progression.subtitle}
@@ -1120,7 +1167,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                         }`}
                       >
                         <span>✒️</span>
-                        <span>INK STORYBOARD</span>
+                        <span>{t.meditation.styleInk}</span>
                       </button>
                       <button
                         onClick={() => setProgressionStyle('blueprint')}
@@ -1131,7 +1178,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                         }`}
                       >
                         <span>📐</span>
-                        <span>BLUEPRINT</span>
+                        <span>{t.meditation.styleBlueprint}</span>
                       </button>
                     </div>
 
@@ -1186,7 +1233,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                           </h3>
                         </div>
                         <span className="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 dark:bg-zinc-900 border border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400 uppercase">
-                          5 MILESTONES
+                          {t.meditation.milestonesFive}
                         </span>
                       </div>
 
@@ -1312,7 +1359,7 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                           </h3>
                         </div>
                         <span className="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 dark:bg-zinc-900 border border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400 uppercase">
-                          5 MILESTONES
+                          {t.meditation.milestonesFive}
                         </span>
                       </div>
 
@@ -1454,13 +1501,14 @@ export function MeditationOverlay({ pacer, engine }: MeditationOverlayProps) {
                   })}
                 </div>
 
-                {(currentModule.id === 'module-body' || currentModule.id === 'module-metta' || currentModule.id === 'module-sound') && (
-                  <div className="overflow-hidden">
-                    {currentModule.id === 'module-body' && <CartoonBodyScan />}
-                    {currentModule.id === 'module-metta' && <CartoonMettaRadiance />}
-                    {currentModule.id === 'module-sound' && <CartoonHearingField />}
-                  </div>
-                )}
+                <div className="overflow-hidden max-w-2xl">
+                  <PracticeSitCartoon
+                    moduleId={currentModule.id}
+                    breathingPhase={breathingPhase}
+                    reduceMotion={reduceMotion}
+                    stepId={currentStep.id}
+                  />
+                </div>
 
                 {/* Side-by-side Lineage Comparison Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

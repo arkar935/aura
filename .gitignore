@@ -8,3 +8,6 @@ coverage/
 .vercel
 .turbo
 *.tsbuildinfo
+
+# local visual proof captures
+.shots/

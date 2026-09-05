@@ -8,6 +8,10 @@ interface AnimationProps {
   className?: string;
   id?: string;
   onInteract?: (type: string) => void;
+  reduceMotion?: boolean;
+  breathingPhase?: 'inhale' | 'hold' | 'exhale' | 'rest';
+  compact?: boolean;
+  stepId?: string;
 }
 
 // Architectural SVG ink draw transitions matching HistoryTimeline
@@ -87,10 +91,10 @@ export function CartoonSettlingMonk({ className = 'w-full', id = 'ink-stage-01',
 
         {/* Technical Coordinate Crosshairs */}
         <div className="absolute top-2 left-2.5 font-mono text-[8px] text-zinc-400 select-none">
-          [AXIS: SAGITTAL 90° · POSTURE STABILITY]
+          [AXIS: UPRIGHT · STEADY SEAT]
         </div>
         <div className="absolute bottom-2 right-2.5 font-mono text-[8px] text-zinc-400 select-none">
-          [RESTLESS MIND → EXPIRATION STILLNESS]
+          [RESTLESS MIND → QUIET EXHALE]
         </div>
 
         <svg
@@ -225,7 +229,7 @@ export function CartoonSettlingMonk({ className = 'w-full', id = 'ink-stage-01',
       {/* Editorial Telemetry Footer */}
       <div className="pt-2 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[9px] font-mono text-zinc-500">
         <div className="flex items-center gap-2">
-          <span>PARAM: 4.5s DIAPHRAGMATIC CYCLE</span>
+          <span>PARAM: GENTLE BREATH CYCLE</span>
           <span className="text-zinc-300 dark:text-zinc-700">·</span>
           <span>POSTURE: VERTICAL SPINAL AXIS</span>
         </div>
@@ -469,7 +473,7 @@ export function CartoonSamadhiMonk({ className = 'w-full', id = 'ink-stage-03', 
 
         {/* Technical Coordinate Crosshairs */}
         <div className="absolute top-2 left-2.5 font-mono text-[8px] text-zinc-400 select-none">
-          [GOLDEN RATIO φ: 1.618 · RADIANT NIMIKKA]
+          [STILLNESS · QUIET RADIANCE]
         </div>
         <div className="absolute bottom-2 right-2.5 font-mono text-[8px] text-zinc-400 select-none">
           [SINGLE-POINTED UNWAVERING CONCENTRATION]
@@ -637,7 +641,7 @@ export function CartoonDissolutionMonk({ className = 'w-full', id = 'ink-stage-0
 
         {/* Technical Coordinate Crosshairs */}
         <div className="absolute top-2 left-2.5 font-mono text-[8px] text-zinc-400 select-none">
-          [QUANTUM MATRIX DECONSTRUCTION · ZERO SOLIDITY]
+          [SOFTENING · CHANGE IS CLEARER]
         </div>
         <div className="absolute bottom-2 right-2.5 font-mono text-[8px] text-zinc-400 select-none">
           [RUPA / NAMA → RAPID PARTICULATE DISSOLUTION]
@@ -909,49 +913,59 @@ export function CartoonAwakeningMonk({ className = 'w-full', id = 'ink-stage-05'
 
 
 /* =========================================================================
-   MODULE FIGURES: body (posture/scan), metta (radiating), sound (hearing)
-   Quiet plates — same ink language, not a rewrite of the five stages.
+   MODULE FIGURES + PRACTICE SIT CARTOONS
+   Same ink language as the five monk plates. Compact mode for the sit UI.
    ========================================================================= */
 function ModuleFigureFrame({
   id,
   label,
   hint,
   className = 'w-full',
+  compact = false,
   children,
 }: {
   id: string;
   label: string;
   hint: string;
   className?: string;
+  compact?: boolean;
   children: React.ReactNode;
 }) {
   const [replayKey, setReplayKey] = useState(0);
   return (
     <div
       id={id}
-      className={`relative border border-black/10 dark:border-white/10 bg-white dark:bg-[#0A0A0D] p-3 sm:p-4 space-y-3 transition-colors ${className}`}
+      className={`relative border border-black/10 dark:border-white/10 bg-white dark:bg-[#0A0A0D] ${
+        compact ? 'p-2 space-y-1.5' : 'p-3 sm:p-4 space-y-3'
+      } transition-colors ${className}`}
     >
-      <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 bg-zinc-400 dark:bg-zinc-500" />
-          <span className="font-medium tracking-widest text-zinc-500 dark:text-zinc-400 uppercase">
-            {label}
-          </span>
-          <span className="text-zinc-500 hidden sm:inline">{hint}</span>
+      {!compact && (
+        <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 bg-zinc-400 dark:bg-zinc-500" />
+            <span className="font-medium tracking-widest text-zinc-500 dark:text-zinc-400 uppercase">
+              {label}
+            </span>
+            <span className="text-zinc-500 hidden sm:inline">{hint}</span>
+          </div>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setReplayKey((k) => k + 1);
+            }}
+            className="px-2 py-0.5 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-700 dark:text-zinc-300 flex items-center gap-1 transition-colors cursor-pointer"
+            title="Re-ink"
+          >
+            <RotateCw className="w-2.5 h-2.5" />
+            <span>RE-INK</span>
+          </button>
         </div>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            setReplayKey(k => k + 1);
-          }}
-          className="px-2 py-0.5 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-[9px] font-mono text-zinc-700 dark:text-zinc-300 flex items-center gap-1 transition-colors cursor-pointer"
-          title="Re-ink"
-        >
-          <RotateCw className="w-2.5 h-2.5" />
-          <span>RE-INK</span>
-        </button>
-      </div>
-      <div className="w-full aspect-[16/9] max-h-[220px] flex items-center justify-center relative overflow-hidden bg-[#FDFDFD] dark:bg-[#070709] border border-black/5 dark:border-white/5">
+      )}
+      <div
+        className={`w-full aspect-[16/9] flex items-center justify-center relative overflow-hidden bg-[#FDFDFD] dark:bg-[#070709] border border-black/5 dark:border-white/5 ${
+          compact ? 'max-h-[180px]' : 'max-h-[220px]'
+        }`}
+      >
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
         <svg
           key={replayKey}
@@ -966,43 +980,395 @@ function ModuleFigureFrame({
   );
 }
 
-export function CartoonBodyScan({ className = 'w-full', id = 'ink-module-body' }: AnimationProps) {
+function inkOrStatic(reduceMotion?: boolean) {
+  if (reduceMotion) {
+    return { initial: false as const, animate: { pathLength: 1, opacity: 0.9 } };
+  }
+  return {
+    initial: { pathLength: 0, opacity: 0 },
+    animate: { pathLength: 1, opacity: 0.95 },
+  };
+}
+
+/** Breath sit — seated figure; belly/chest rise with the pacer. */
+export function CartoonBreathSit({
+  className = 'w-full',
+  id = 'ink-module-breath',
+  reduceMotion = false,
+  breathingPhase = 'inhale',
+  compact = false,
+  stepId,
+}: AnimationProps) {
+  const expanding = breathingPhase === 'inhale' || breathingPhase === 'hold';
+  const bellyScale = reduceMotion ? 1 : expanding ? 1.12 : 0.92;
+  const chestScale = reduceMotion ? 1 : expanding ? 1.06 : 0.96;
+  const phaseMs =
+    breathingPhase === 'hold' || breathingPhase === 'rest' ? 900 : 1600;
+  // Light pose hints: early sit → abdomen note → open field
+  const pose: 'sit' | 'abdomen' | 'open' =
+    stepId && /step-1-([89]|10)/.test(stepId)
+      ? 'open'
+      : stepId && /step-1-[4-7]/.test(stepId)
+        ? 'abdomen'
+        : 'sit';
+
+  const draw = inkOrStatic(reduceMotion);
+
   return (
-    <ModuleFigureFrame id={id} className={className} label="Fig. · Body" hint="| Seat · Scan · Field">
+    <ModuleFigureFrame
+      id={id}
+      className={className}
+      compact={compact}
+      label="Fig. · Breath"
+      hint="| Seat · Belly · Field"
+    >
       <motion.path
         d="M 40 190 L 420 190"
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: 0.22 }}
-        transition={{ duration: 1.1, ease: 'easeOut' }}
+        {...(reduceMotion
+          ? { initial: false, animate: { pathLength: 1, opacity: 0.22 } }
+          : { initial: { pathLength: 0, opacity: 0 }, animate: { pathLength: 1, opacity: 0.22 } })}
+        transition={{ duration: reduceMotion ? 0 : 1.1, ease: 'easeOut' }}
         strokeDasharray="4 4"
       />
       <motion.path
         d="M 175 190 C 195 182, 265 182, 285 190"
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: 0.75 }}
-        transition={{ ...inkDrawTransition, delay: 0.15 }}
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.12 }}
         style={{ strokeWidth: 2 }}
       />
+      {/* Robe / seat */}
       <motion.path
         d="M 278 188 C 270 158, 262 132, 252 108 C 246 90, 248 78, 236 68 C 226 60, 214 62, 208 74 C 200 92, 188 122, 178 150 C 170 170, 168 184, 172 190 Z"
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: 0.95 }}
-        transition={{ ...inkDrawTransition, delay: 0.3 }}
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.28 }}
         style={{ strokeWidth: 1.7 }}
       />
       <motion.circle
         cx="224"
         cy="58"
         r="14"
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: 0.85 }}
-        transition={{ ...inkDrawTransition, delay: 0.5 }}
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.45 }}
+      />
+      {/* Hands */}
+      <motion.path
+        d="M 210 148 C 220 142, 236 142, 246 148"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.55 }}
+      />
+      {/* Chest oval */}
+      <motion.ellipse
+        cx="224"
+        cy="108"
+        rx="22"
+        ry="14"
+        animate={{ scaleX: chestScale, scaleY: chestScale, opacity: pose === 'open' ? 0.35 : 0.55 }}
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { duration: phaseMs / 1000, ease: [0.4, 0, 0.2, 1] }
+        }
+        style={{ transformOrigin: '224px 108px' }}
+      />
+      {/* Belly oval — primary pacer link */}
+      <motion.ellipse
+        cx="224"
+        cy={pose === 'abdomen' ? 138 : 142}
+        rx="26"
+        ry="18"
+        animate={{
+          scaleX: bellyScale,
+          scaleY: bellyScale,
+          opacity: pose === 'sit' ? 0.45 : 0.75,
+        }}
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { duration: phaseMs / 1000, ease: [0.4, 0, 0.2, 1] }
+        }
+        style={{ transformOrigin: '224px 142px', strokeWidth: 1.6 }}
+      />
+      {pose === 'open' && (
+        <motion.circle
+          cx="224"
+          cy="120"
+          r="70"
+          initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+          animate={
+            reduceMotion
+              ? { pathLength: 1, opacity: 0.28 }
+              : { pathLength: 1, opacity: [0.15, 0.32, 0.15] }
+          }
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : { duration: 5.5, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }
+          }
+        />
+      )}
+    </ModuleFigureFrame>
+  );
+}
+
+/** Mind sit — thought-cloud appears and fades. */
+export function CartoonMindCloud({
+  className = 'w-full',
+  id = 'ink-module-mind',
+  reduceMotion = false,
+  compact = false,
+}: AnimationProps) {
+  const draw = inkOrStatic(reduceMotion);
+  return (
+    <ModuleFigureFrame
+      id={id}
+      className={className}
+      compact={compact}
+      label="Fig. · Mind"
+      hint="| Thought · Fade"
+    >
+      <motion.path
+        d="M 40 190 L 420 190"
+        initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.2 }}
+        transition={{ duration: reduceMotion ? 0 : 1.0 }}
+        strokeDasharray="4 4"
+      />
+      <motion.path
+        d="M 190 190 C 205 184, 255 184, 270 190"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.1 }}
+        style={{ strokeWidth: 2 }}
+      />
+      <motion.path
+        d="M 262 188 C 256 160, 250 138, 242 118 C 236 102, 238 90, 228 82 C 220 76, 210 78, 206 88 C 200 104, 192 128, 184 152 C 178 168, 176 182, 180 188 Z"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.25 }}
+        style={{ strokeWidth: 1.6 }}
+      />
+      <motion.circle
+        cx="220"
+        cy="72"
+        r="12"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.4 }}
+      />
+      {/* Thought cloud cluster */}
+      {[
+        { cx: 320, cy: 70, rx: 28, ry: 16, delay: 0.5 },
+        { cx: 348, cy: 58, rx: 18, ry: 12, delay: 0.65 },
+        { cx: 300, cy: 55, rx: 14, ry: 10, delay: 0.8 },
+      ].map((c) => (
+        <motion.ellipse
+          key={`${c.cx}-${c.cy}`}
+          cx={c.cx}
+          cy={c.cy}
+          rx={c.rx}
+          ry={c.ry}
+          initial={reduceMotion ? false : { opacity: 0, pathLength: 0 }}
+          animate={
+            reduceMotion
+              ? { opacity: 0.45, pathLength: 1 }
+              : { opacity: [0.1, 0.55, 0.1], pathLength: 1 }
+          }
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : {
+                  duration: 4.2,
+                  delay: c.delay,
+                  repeat: Infinity,
+                  ease: [0.4, 0, 0.2, 1],
+                }
+          }
+        />
+      ))}
+      {/* Soft link from head to cloud */}
+      <motion.path
+        d="M 232 70 Q 270 50, 300 58"
+        initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+        animate={
+          reduceMotion
+            ? { pathLength: 1, opacity: 0.3 }
+            : { pathLength: 1, opacity: [0.15, 0.4, 0.15] }
+        }
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { duration: 4.2, delay: 0.6, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }
+        }
+        strokeDasharray="3 4"
+      />
+    </ModuleFigureFrame>
+  );
+}
+
+/** History / lineage — two quiet lamps (Zen · Myanmar). */
+export function CartoonHistoryLamps({
+  className = 'w-full',
+  id = 'ink-module-history',
+  reduceMotion = false,
+  compact = false,
+}: AnimationProps) {
+  const draw = inkOrStatic(reduceMotion);
+  return (
+    <ModuleFigureFrame
+      id={id}
+      className={className}
+      compact={compact}
+      label="Fig. · Lineage"
+      hint="| Two lamps"
+    >
+      <motion.path
+        d="M 40 190 L 420 190"
+        initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.2 }}
+        transition={{ duration: reduceMotion ? 0 : 1.0 }}
+        strokeDasharray="4 4"
+      />
+      {/* Left lamp — Zen */}
+      <motion.path
+        d="M 130 190 L 130 120"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.15 }}
+        style={{ strokeWidth: 1.5 }}
+      />
+      <motion.path
+        d="M 112 120 C 112 100, 148 100, 148 120 Z"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.3 }}
+      />
+      <motion.path
+        d="M 122 100 Q 130 78, 138 100"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.45 }}
+      />
+      <motion.circle
+        cx="130"
+        cy="88"
+        r="6"
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={
+          reduceMotion
+            ? { opacity: 0.55 }
+            : { opacity: [0.35, 0.75, 0.35] }
+        }
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { duration: 3.8, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }
+        }
+        className="fill-black/25 dark:fill-white/25"
+      />
+      {/* Right lamp — Myanmar */}
+      <motion.path
+        d="M 330 190 L 330 120"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.2 }}
+        style={{ strokeWidth: 1.5 }}
+      />
+      <motion.path
+        d="M 312 120 C 312 100, 348 100, 348 120 Z"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.35 }}
+      />
+      <motion.path
+        d="M 322 100 Q 330 78, 338 100"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.5 }}
+      />
+      <motion.circle
+        cx="330"
+        cy="88"
+        r="6"
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={
+          reduceMotion
+            ? { opacity: 0.55 }
+            : { opacity: [0.35, 0.75, 0.35] }
+        }
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { duration: 3.8, delay: 0.4, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }
+        }
+        className="fill-black/25 dark:fill-white/25"
+      />
+      {/* Quiet bridge between lamps */}
+      <motion.path
+        d="M 150 150 Q 230 130, 310 150"
+        initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.35 }}
+        transition={{ duration: reduceMotion ? 0 : 1.8, delay: reduceMotion ? 0 : 0.55 }}
+        strokeDasharray="3 5"
+      />
+      {/* Two simple seated marks under each lamp */}
+      <motion.path
+        d="M 118 188 C 122 170, 138 170, 142 188"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.6 }}
+      />
+      <motion.path
+        d="M 318 188 C 322 170, 338 170, 342 188"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.7 }}
+      />
+    </ModuleFigureFrame>
+  );
+}
+
+export function CartoonBodyScan({
+  className = 'w-full',
+  id = 'ink-module-body',
+  reduceMotion = false,
+  compact = false,
+}: AnimationProps) {
+  const draw = inkOrStatic(reduceMotion);
+  return (
+    <ModuleFigureFrame
+      id={id}
+      className={className}
+      compact={compact}
+      label="Fig. · Body"
+      hint="| Seat · Scan · Field"
+    >
+      <motion.path
+        d="M 40 190 L 420 190"
+        initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.22 }}
+        transition={{ duration: reduceMotion ? 0 : 1.1, ease: 'easeOut' }}
+        strokeDasharray="4 4"
+      />
+      <motion.path
+        d="M 175 190 C 195 182, 265 182, 285 190"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.15 }}
+        style={{ strokeWidth: 2 }}
+      />
+      <motion.path
+        d="M 278 188 C 270 158, 262 132, 252 108 C 246 90, 248 78, 236 68 C 226 60, 214 62, 208 74 C 200 92, 188 122, 178 150 C 170 170, 168 184, 172 190 Z"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.3 }}
+        style={{ strokeWidth: 1.7 }}
+      />
+      <motion.circle
+        cx="224"
+        cy="58"
+        r="14"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.5 }}
       />
       <motion.path
         d="M 210 128 C 220 122, 236 122, 246 128"
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: 0.7 }}
-        transition={{ ...inkDrawTransition, delay: 0.6 }}
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.6 }}
+      />
+      {/* Vertical scan axis */}
+      <motion.path
+        d="M 224 48 L 224 178"
+        initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.25 }}
+        transition={{ duration: reduceMotion ? 0 : 1.4, delay: reduceMotion ? 0 : 0.5 }}
+        strokeDasharray="2 4"
       />
       {[58, 90, 120, 150].map((y, i) => (
         <motion.circle
@@ -1010,25 +1376,56 @@ export function CartoonBodyScan({ className = 'w-full', id = 'ink-module-body' }
           cx="224"
           cy={y}
           r={6 + i * 2}
-          initial={{ opacity: 0, scale: 0.6 }}
-          animate={{ opacity: [0.15, 0.45, 0.15], scale: [0.9, 1.05, 0.9] }}
-          transition={{ duration: 3.2, delay: 0.8 + i * 0.25, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }}
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.6 }}
+          animate={
+            reduceMotion
+              ? { opacity: 0.35, scale: 1 }
+              : { opacity: [0.15, 0.5, 0.15], scale: [0.9, 1.06, 0.9] }
+          }
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : {
+                  duration: 3.2,
+                  delay: 0.8 + i * 0.25,
+                  repeat: Infinity,
+                  ease: [0.4, 0, 0.2, 1],
+                }
+          }
         />
       ))}
     </ModuleFigureFrame>
   );
 }
 
-export function CartoonMettaRadiance({ className = 'w-full', id = 'ink-module-metta' }: AnimationProps) {
+export function CartoonMettaRadiance({
+  className = 'w-full',
+  id = 'ink-module-metta',
+  reduceMotion = false,
+  compact = false,
+}: AnimationProps) {
   return (
-    <ModuleFigureFrame id={id} className={className} label="Fig. · Mettā" hint="| Circles of friendliness">
+    <ModuleFigureFrame
+      id={id}
+      className={className}
+      compact={compact}
+      label="Fig. · Mettā"
+      hint="| Circles of friendliness"
+    >
+      {/* Quiet seated mark at center */}
+      <motion.path
+        d="M 215 150 C 220 138, 240 138, 245 150"
+        initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.55 }}
+        transition={{ duration: reduceMotion ? 0 : 1.2, delay: reduceMotion ? 0 : 0.1 }}
+      />
       <motion.circle
         cx="230"
         cy="112"
         r="10"
-        initial={{ opacity: 0 }}
+        initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 0.9 }}
-        transition={{ duration: 0.8 }}
+        transition={{ duration: reduceMotion ? 0 : 0.8 }}
         className="fill-black/20 dark:fill-white/20"
       />
       {[28, 52, 78, 108].map((r, i) => (
@@ -1037,46 +1434,68 @@ export function CartoonMettaRadiance({ className = 'w-full', id = 'ink-module-me
           cx="230"
           cy="112"
           r={r}
-          initial={{ pathLength: 0, opacity: 0 }}
+          initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 0.55 - i * 0.08 }}
-          transition={{ duration: 2.0, delay: 0.2 + i * 0.18, ease: [0.16, 1, 0.3, 1] }}
+          transition={{
+            duration: reduceMotion ? 0 : 2.0,
+            delay: reduceMotion ? 0 : 0.2 + i * 0.18,
+            ease: [0.16, 1, 0.3, 1],
+          }}
         />
       ))}
       <motion.circle
         cx="230"
         cy="112"
         r="96"
-        initial={{ scale: 0.86, opacity: 0.15 }}
-        animate={{ scale: [0.92, 1.04, 0.92], opacity: [0.12, 0.28, 0.12] }}
-        transition={{ duration: 5.5, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }}
+        initial={reduceMotion ? false : { scale: 0.86, opacity: 0.15 }}
+        animate={
+          reduceMotion
+            ? { scale: 1, opacity: 0.2 }
+            : { scale: [0.92, 1.04, 0.92], opacity: [0.12, 0.28, 0.12] }
+        }
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { duration: 5.5, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }
+        }
         style={{ transformOrigin: '230px 112px' }}
       />
     </ModuleFigureFrame>
   );
 }
 
-export function CartoonHearingField({ className = 'w-full', id = 'ink-module-sound' }: AnimationProps) {
+export function CartoonHearingField({
+  className = 'w-full',
+  id = 'ink-module-sound',
+  reduceMotion = false,
+  compact = false,
+}: AnimationProps) {
+  const draw = inkOrStatic(reduceMotion);
   return (
-    <ModuleFigureFrame id={id} className={className} label="Fig. · Hearing" hint="| Concentric listening">
+    <ModuleFigureFrame
+      id={id}
+      className={className}
+      compact={compact}
+      label="Fig. · Hearing"
+      hint="| Concentric listening"
+    >
       <motion.path
         d="M 70 112 L 150 112"
-        initial={{ pathLength: 0, opacity: 0 }}
+        initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 0.35 }}
-        transition={{ duration: 1.2, delay: 0.2 }}
+        transition={{ duration: reduceMotion ? 0 : 1.2, delay: reduceMotion ? 0 : 0.2 }}
         strokeDasharray="3 4"
       />
       <motion.path
         d="M 132 78 C 118 92, 118 132, 132 146"
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: 0.8 }}
-        transition={{ ...inkDrawTransition, delay: 0.15 }}
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.15 }}
         style={{ strokeWidth: 1.8 }}
       />
       <motion.path
         d="M 148 62 C 122 84, 122 140, 148 162"
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: 0.45 }}
-        transition={{ ...inkDrawTransition, delay: 0.3 }}
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.3 }}
       />
       {[40, 70, 100, 130].map((r, i) => (
         <motion.circle
@@ -1084,22 +1503,81 @@ export function CartoonHearingField({ className = 'w-full', id = 'ink-module-sou
           cx="230"
           cy="112"
           r={r}
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 0.5 - i * 0.08 }}
-          transition={{ duration: 2.2, delay: 0.25 + i * 0.16, ease: [0.16, 1, 0.3, 1] }}
+          initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+          animate={
+            reduceMotion
+              ? { pathLength: 1, opacity: 0.45 - i * 0.07 }
+              : {
+                  pathLength: 1,
+                  opacity: [0.2, 0.5 - i * 0.08, 0.2],
+                }
+          }
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : {
+                  duration: 3.6,
+                  delay: 0.25 + i * 0.16,
+                  repeat: Infinity,
+                  ease: [0.4, 0, 0.2, 1],
+                }
+          }
         />
       ))}
       <motion.circle
         cx="230"
         cy="112"
         r="4"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: [0.4, 0.9, 0.4] }}
-        transition={{ duration: 3.6, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }}
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={
+          reduceMotion
+            ? { opacity: 0.7 }
+            : { opacity: [0.4, 0.9, 0.4] }
+        }
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { duration: 3.6, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }
+        }
         className="fill-black/30 dark:fill-white/30"
       />
     </ModuleFigureFrame>
   );
+}
+
+/** Single helper for practice start, practice after Start, and study module cards. */
+export function PracticeSitCartoon({
+  moduleId,
+  breathingPhase = 'inhale',
+  reduceMotion = false,
+  compact = false,
+  stepId,
+  className = 'w-full',
+}: {
+  moduleId: string;
+  breathingPhase?: 'inhale' | 'hold' | 'exhale' | 'rest';
+  reduceMotion?: boolean;
+  compact?: boolean;
+  stepId?: string;
+  className?: string;
+}) {
+  const shared = { className, reduceMotion, compact, breathingPhase, stepId };
+  switch (moduleId) {
+    case 'module-breath':
+      return <CartoonBreathSit {...shared} />;
+    case 'module-mind':
+      return <CartoonMindCloud {...shared} />;
+    case 'module-history':
+      return <CartoonHistoryLamps {...shared} />;
+    case 'module-body':
+      return <CartoonBodyScan {...shared} />;
+    case 'module-metta':
+      return <CartoonMettaRadiance {...shared} />;
+    case 'module-sound':
+      return <CartoonHearingField {...shared} />;
+    default:
+      return <CartoonBreathSit {...shared} />;
+  }
 }
 
 /* =========================================================================
@@ -1113,8 +1591,7 @@ export const TheravadaDeconstructionAnimation = CartoonDissolutionMonk;
 export const TheravadaInsightAnimation = CartoonAwakeningMonk;
 
 /* =========================================================================
-   INTERACTIVE ARCHITECTURAL STORYBOARD STUDIO
-   The centerpiece interactive laboratory guiding users through the 5 milestones.
+   Interactive stage guide — quiet studio voice
    ========================================================================= */
 interface InteractiveCartoonStudioProps {
   currentStage?: number;
@@ -1130,31 +1607,37 @@ export function InteractiveCartoonStudio({
   className = '',
 }: InteractiveCartoonStudioProps) {
   const [selectedPose, setSelectedPose] = useState<number>(currentStage);
-  const [message, setMessage] = useState<string>('Foundation established. Breathe in naturally; follow the gentle rise of the belly.');
+  const [message, setMessage] = useState<string>(
+    'Stage 1 — Settle. Follow the gentle rise of the belly.'
+  );
 
   const handleStageSelect = (stage: number) => {
     setSelectedPose(stage);
     if (stage === 1) {
-      setMessage('Stage 01: Foundational Breath Settling. The restless monkey mind quiets into diaphragmatic stillness.');
+      setMessage('Stage 1 — Settle. Restless thoughts soften with the breath.');
       onPlayChime?.('bowl-432');
     } else if (stage === 2) {
-      setMessage('Stage 02: Objectless Witnessing. Sensations and thoughts rise and dissipate like ink in clear water.');
+      setMessage('Stage 2 — Watch. Sensations and thoughts rise and fade like ink in water.');
       onPlayChime?.('kyeezee');
     } else if (stage === 3) {
-      setMessage('Stage 03: Single-Pointed Samādhi. Unwavering posture and radiant inner absorption in the golden ratio.');
+      setMessage('Stage 3 — Stillness. Posture steady; attention gathers without strain.');
       onPlayChime?.('bowl-432');
     } else if (stage === 4) {
-      setMessage('Stage 04: Particulate Dissolution. Solid form deconstructs into impermanent quantum wavelets (Anicca).');
+      setMessage('Stage 4 — Soften. Form feels less solid — change is easier to see.');
       onPlayChime?.('chime-high');
     } else {
-      setMessage('Stage 05: Great Awakening & Everyday Mind. Returning to the world with open hands and boundless compassion.');
+      setMessage('Stage 5 — Return. Open hands; ordinary life again.');
       onPlayChime?.('gong');
     }
   };
 
+  // tradition reserved for future filter parity with Study
+  void tradition;
+
   return (
-    <div className={`p-4 sm:p-5 bg-white dark:bg-[#070709] border border-black/10 dark:border-white/10 space-y-4 ${className}`}>
-      {/* Header with Architectural Plate Index & Milestone Stepper */}
+    <div
+      className={`p-4 sm:p-5 bg-white dark:bg-[#070709] border border-black/10 dark:border-white/10 space-y-4 ${className}`}
+    >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-black/10 dark:border-white/10">
         <div className="flex items-center gap-2.5">
           <div className="w-7 h-7 bg-black text-white dark:bg-white dark:text-black font-mono font-bold text-xs flex items-center justify-center">
@@ -1162,20 +1645,19 @@ export function InteractiveCartoonStudio({
           </div>
           <div>
             <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-black dark:text-white flex items-center gap-2">
-              <span>CALLIGRAPHIC INK STORYBOARD STUDIO</span>
+              <span>Ink stages</span>
               <span className="text-[9px] font-normal px-1.5 py-0.5 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400">
-                5 MILESTONES
+                Five stages
               </span>
             </h4>
             <p className="text-[10px] text-zinc-500 font-mono mt-0.5">
-              Continuous vector linework chronicling internal cognitive transformation
+              Quiet linework for the practice timeline
             </p>
           </div>
         </div>
 
-        {/* 5 Milestone Stepper Buttons */}
         <div className="flex items-center gap-1 font-mono text-[10px]">
-          {[1, 2, 3, 4, 5].map(st => (
+          {[1, 2, 3, 4, 5].map((st) => (
             <button
               key={st}
               onClick={() => handleStageSelect(st)}
@@ -1192,16 +1674,24 @@ export function InteractiveCartoonStudio({
         </div>
       </div>
 
-      {/* Main Architectural Ink Storyboard Canvas */}
       <div className="relative">
-        {selectedPose === 1 && <CartoonSettlingMonk onInteract={() => onPlayChime?.('pop-thought')} />}
-        {selectedPose === 2 && <CartoonObservingMonk onInteract={() => onPlayChime?.('kyeezee')} />}
-        {selectedPose === 3 && <CartoonSamadhiMonk onInteract={() => onPlayChime?.('bowl-432')} />}
-        {selectedPose === 4 && <CartoonDissolutionMonk onInteract={() => onPlayChime?.('chime-high')} />}
-        {selectedPose === 5 && <CartoonAwakeningMonk onInteract={() => onPlayChime?.('gong')} />}
+        {selectedPose === 1 && (
+          <CartoonSettlingMonk onInteract={() => onPlayChime?.('pop-thought')} />
+        )}
+        {selectedPose === 2 && (
+          <CartoonObservingMonk onInteract={() => onPlayChime?.('kyeezee')} />
+        )}
+        {selectedPose === 3 && (
+          <CartoonSamadhiMonk onInteract={() => onPlayChime?.('bowl-432')} />
+        )}
+        {selectedPose === 4 && (
+          <CartoonDissolutionMonk onInteract={() => onPlayChime?.('chime-high')} />
+        )}
+        {selectedPose === 5 && (
+          <CartoonAwakeningMonk onInteract={() => onPlayChime?.('gong')} />
+        )}
       </div>
 
-      {/* Telemetry Footnote & Step Audio Controls */}
       <div className="p-3 bg-zinc-50 dark:bg-[#0A0A0D] border border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-xs">
         <div className="flex items-center gap-2 text-zinc-700 dark:text-zinc-300">
           <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
@@ -1219,7 +1709,7 @@ export function InteractiveCartoonStudio({
             onClick={() => handleStageSelect(selectedPose >= 5 ? 1 : selectedPose + 1)}
             className="px-3 py-1 bg-black text-white dark:bg-white dark:text-black font-semibold uppercase hover:opacity-90 transition-opacity cursor-pointer"
           >
-            NEXT STAGE →
+            NEXT →
           </button>
         </div>
       </div>
@@ -1240,9 +1730,13 @@ export const ProgressionAnimations = {
   TheravadaDeconstructionAnimation,
   TheravadaInsightAnimation,
   InteractiveCartoonStudio,
+  CartoonBreathSit,
+  CartoonMindCloud,
+  CartoonHistoryLamps,
   CartoonBodyScan,
   CartoonMettaRadiance,
   CartoonHearingField,
+  PracticeSitCartoon,
 };
 
 export default ProgressionAnimations;

@@ -1,11 +1,15 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { useTheme } from '@/lib/theme/ThemeContext';
 import { usePwaInstall } from '@/hooks/usePwaInstall';
+import {
+  formatContinueLabel,
+  getLastSession,
+} from '@/lib/session/lastSession';
 import { InteractiveHeroCanvas } from './InteractiveHeroCanvas';
 import { HistoryTimeline } from './HistoryTimeline';
 import { playHarmonicPulse, playSolfeggioTone, playModeAudition } from './audioPulse';
@@ -49,6 +53,17 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
   const [clockPhase, setClockPhase] = useState<
     'dawn' | 'morning' | 'afternoon' | 'evening' | 'night'
   >('morning');
+  const continueLabel = useMemo(() => {
+    const last = getLastSession();
+    if (!last) return null;
+    const modeName = t.modes[last.mode]?.name ?? last.mode;
+    return formatContinueLabel(
+      modeName,
+      last.sitModuleId,
+      isBurmese ? 'my' : 'en',
+      t.chrome.continueSession
+    );
+  }, [t.modes, t.chrome.continueSession, isBurmese]);
 
   const clockPhaseLabel: Record<typeof clockPhase, string> = {
     dawn: t.chrome.clockDawn,
@@ -261,19 +276,19 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             <div className="md:col-span-7 lg:col-span-7 flex flex-col justify-between space-y-6 sm:space-y-8">
               <div className="space-y-4 min-w-0">
                 <p className="text-sm text-zinc-500">
-                  {isBurmese ? 'Browser ထဲတွင် တိုက်ရိုက်ထုတ်သော အသံ' : 'Sound in the browser'}
+                  {isBurmese ? 'Browser ထဲတွင် တိတ်ဆိတ်သော အသံ' : 'Quiet sound in the browser'}
                 </p>
 
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-black dark:text-white font-medium leading-[1.15] tracking-tight overflow-wrap-anywhere">
                   {isBurmese
-                    ? 'တိတ်ဆိတ်စွာ နားဆင်ရန် အသံလှိုင်းများ'
-                    : 'Quiet soundscapes for listening and sitting.'}
+                    ? 'နားဆင်ရန်နှင့် ထိုင်ရန် တိတ်ဆိတ်သော အသံ'
+                    : 'Quiet sound for listening and sitting.'}
                 </h1>
 
                 <p className="text-base sm:text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-2xl pt-1">
                   {isBurmese
-                    ? 'ဘိုင်နော်ရယ် လှိုင်းများ၊ ဟာမိုနစ် ဒရုန်းများ၊ အသံရောစပ်ခန်းနှင့် ဇင်/မြန်မာ တရားရှုမှတ်မှု လမ်းညွှန်။ အကောင့် မလိုပါ။'
-                    : 'Binaural beats, harmonic drones, a mixer, a day-cycle overlay, and guided Zen and Theravāda sessions. Nothing to download. No account.'}
+                    ? 'လှိုင်းများ၊ ဒရုန်းများ၊ အသံရောစပ်ခန်းနှင့် လမ်းညွှန် ထိုင်ရှုမှတ်မှု။ ဒေါင်းလုဒ်မလို။ အကောင့်မလို။'
+                    : 'Beats, drones, a mixer, and guided sits. No download. No account.'}
                 </p>
               </div>
 
@@ -287,6 +302,16 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   <span>{t.chrome.launch}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
+
+                {continueLabel && (
+                  <button
+                    type="button"
+                    onClick={onLaunchEngine}
+                    className="tap-target px-6 border border-black/20 dark:border-white/20 hover:border-black dark:hover:border-white text-black dark:text-white font-semibold text-base transition-all duration-200 inline-flex items-center gap-2 bg-black/5 dark:bg-white/5"
+                  >
+                    {continueLabel}
+                  </button>
+                )}
 
                 <button
                   onClick={handleTestPulse}
@@ -457,7 +482,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 name: isBurmese ? 'အာရုံစိုက်' : 'Focus',
                 hz: '14.0 Hz',
                 carrier: '180 Hz',
-                desc: isBurmese ? 'တည်ငြိမ်သော ဘီတာ-အကွာ လှိုင်း' : 'Steady beta-range binaural pulse',
+                desc: isBurmese ? 'တည်ငြိမ်သော ၁၄ Hz' : 'Steady 14 Hz',
                 tag: 'Beta',
               },
               {
@@ -465,7 +490,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 name: isBurmese ? 'အနားယူ' : 'Relax',
                 hz: '8.5 Hz',
                 carrier: '140 Hz',
-                desc: isBurmese ? 'နူးညံ့သော အယ်လ်ဖာ လှိုင်း' : 'Softer alpha-range pulse',
+                desc: isBurmese ? 'နူးညံ့သော ၈.၅ Hz' : 'Softer 8.5 Hz',
                 tag: 'Alpha',
               },
               {
@@ -473,7 +498,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 name: isBurmese ? 'အိပ်စက်' : 'Sleep',
                 hz: '2.5 Hz',
                 carrier: '104 Hz',
-                desc: isBurmese ? 'နှေးကွေးသော ဒယ်လ်တာ လှိုင်း' : 'Slow delta-range pulse',
+                desc: isBurmese ? 'နှေးကွေးသော ၂.၅ Hz' : 'Slow 2.5 Hz',
                 tag: 'Delta',
               },
               {
@@ -481,7 +506,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 name: isBurmese ? 'စီးဆင်းမှု' : 'Flow',
                 hz: '18.5 Hz',
                 carrier: '196 Hz',
-                desc: isBurmese ? 'မြင့်သော ဘီတာ လှိုင်းနှင့် ဖလ်တာ' : 'Higher beta pulse with filters',
+                desc: isBurmese ? 'စီးဆင်းသော လှိုင်း' : 'Moving pulse',
                 tag: 'Beta',
               },
               {
@@ -489,7 +514,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 name: isBurmese ? 'နက်ရှိုင်းမှု' : 'Abyss',
                 hz: '1.8 Hz',
                 carrier: '55 Hz',
-                desc: isBurmese ? 'နိမ့်သော ဒရုန်းသံ' : 'Very slow pulse and sub-bass',
+                desc: isBurmese ? 'အလွန်နှေးသော လှိုင်း' : 'Very slow and deep',
                 tag: 'Sub-delta',
               },
             ].map(item => {
@@ -572,15 +597,15 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
 
             <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-1.5 text-center">
               {[
-                { freq: 174, name: '174 Hz', label: 'Grounding' },
-                { freq: 285, name: '285 Hz', label: 'Quantum' },
-                { freq: 396, name: '396 Hz', label: 'Liberation' },
-                { freq: 417, name: '417 Hz', label: 'Renewal' },
-                { freq: 432, name: '432 Hz', label: 'Verdi/Earth' },
-                { freq: 528, name: '528 Hz', label: 'Miracle' },
-                { freq: 639, name: '639 Hz', label: 'Connection' },
-                { freq: 741, name: '741 Hz', label: 'Intuition' },
-                { freq: 852, name: '852 Hz', label: 'Spiritual' },
+                { freq: 174, name: '174 Hz', label: 'Low' },
+                { freq: 285, name: '285 Hz', label: 'Soft' },
+                { freq: 396, name: '396 Hz', label: 'Clear' },
+                { freq: 417, name: '417 Hz', label: 'Warm' },
+                { freq: 432, name: '432 Hz', label: 'Earth' },
+                { freq: 528, name: '528 Hz', label: 'Bright' },
+                { freq: 639, name: '639 Hz', label: 'Open' },
+                { freq: 741, name: '741 Hz', label: 'High' },
+                { freq: 852, name: '852 Hz', label: 'Air' },
               ].map(sol => {
                 const isActive = activeSolfeggio === sol.freq;
                 return (
@@ -658,8 +683,8 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
-                    ? '20Hz မှ 100Hz အထိ sub-bass နှင့် 1.8Hz Sub-Delta pulse များကို တိကျစွာ ပြသပေးသော စနစ်။'
-                    : 'A spectrum view of the mix, including the low end of drones and beats.'}
+                    ? 'ရောစပ်သံ၏ ကြိမ်နှုန်းမြင်ကွင်း။'
+                    : 'A spectrum view of the mix.'}
                 </p>
               </div>
               <div className="font-mono text-[10px] text-zinc-500 pt-2 border-t border-black/5 dark:border-white/5">
@@ -675,12 +700,12 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   <Zap className="w-4 h-4 text-amber-500" />
                 </div>
                 <h3 className="text-lg font-serif italic text-black dark:text-white font-semibold">
-                {isBurmese ? '၂၄ နာရီ စက်ဝန်း' : 'Circadian rhythm'}
+                {isBurmese ? 'နေ့စဉ်စက်ဝန်း' : 'Day cycle'}
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
-                    ? 'နံနက်နိုးထချိန်မှ ညနေအိပ်ချိန်အထိ ဇီဝစွမ်းအင် အတက်အကျကို တွက်ချက် ညှိယူပေးသော စနစ်။'
-                    : 'A 24-hour curve from the wake and sleep times you set, with optional 90-minute work/rest intervals.'}
+                    ? 'နိုးထချိန်နှင့် အိပ်ချိန်မှ ၂၄ နာရီ မျဉ်းကွေး။'
+                    : 'A 24-hour curve from the wake and sleep times you set.'}
                 </p>
               </div>
               <div className="font-mono text-[10px] text-zinc-500 pt-2 border-t border-black/5 dark:border-white/5">
@@ -696,12 +721,12 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   <BookOpen className="w-4 h-4 text-emerald-500" />
                 </div>
                 <h3 className="text-lg font-serif italic text-black dark:text-white font-semibold">
-                  {isBurmese ? 'နှစ်ဖက်အယူအဆ တရားရှုမှတ်မှု' : 'Contemplative Studio'}
+                  {isBurmese ? 'တရားရှုမှတ်မှု' : 'Meditation'}
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
-                    ? 'ဂျပန် ဇင် နှင့် မြန်မာ မဟာစည် ဝိပဿနာ တရားတော်များကို နှိုင်းယှဉ်လေ့လာနိုင်သော စနစ်။'
-                    : 'Comparative scholarship and breath pacing across Sōtō Zen Shikantaza and Myanmar Mahāsi Vipassanā.'}
+                    ? 'ဇင်နှင့် ထေရဝါဒ ထိုင်ရှုမှတ်မှု၊ အသက်ရှူ လမ်းညွှန်နှင့်အတူ။'
+                    : 'Zen and Theravāda sits, with an optional breath guide.'}
                 </p>
               </div>
               <div className="font-mono text-[10px] text-zinc-500 pt-2 border-t border-black/5 dark:border-white/5">
@@ -738,12 +763,12 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   <ShieldCheck className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
                 </div>
                 <h3 className="text-lg font-serif italic text-black dark:text-white font-semibold">
-                  {isBurmese ? 'သီးသန့် အော့ဖ်လိုင်း စနစ်' : 'Zero-Telemetry Privacy'}
+                  {isBurmese ? 'ဤစက်ပေါ်တွင်သာ' : 'Stays on this device'}
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
-                    ? 'အသုံးပြုသူ အချက်အလက်များကို မည်သည့် Server သို့မျှ မပို့ဘဲ Browser ထဲတွင်သာ လုပ်ဆောင်ခြင်း။'
-                    : 'Complete acoustic autonomy. Zero cookies, zero network telemetry, and fully usable offline after load.'}
+                    ? 'ကွတ်ကီးမရှိ။ ခြေရာခံမှုမရှိ။ ဖွင့်ပြီးနောက် offline သုံးနိုင်သည်။'
+                    : 'No cookies. No tracking. Works offline after load.'}
                 </p>
               </div>
               <div className="font-mono text-[10px] text-zinc-500 pt-2 border-t border-black/5 dark:border-white/5">
@@ -773,13 +798,13 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             </p>
             <h2 className="text-3xl sm:text-4xl font-serif text-black dark:text-white font-medium mb-4">
               {isBurmese
-                ? 'တရားရှုမှတ်မှု သုတေသန နှိုင်းယှဉ်ချက်'
-                : 'Comparative Contemplative Scholarship'}
+                ? 'ဇင်နှင့် ထေရဝါဒ ဘေးချင်းကပ်'
+                : 'Zen and Theravāda, side by side'}
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
               {isBurmese
-                ? 'မဟာယာန ဇင် နှင့် မြန်မာ ထေရဝါဒ ဝိပဿနာ တရားတော်တို့၏ သဘောတရားနှင့် နည်းစနစ် နှိုင်းယှဉ်ချက်။'
-                : 'Comparative analysis of Zen non-dual presence and Myanmar Theravada Vipassanā noting.'}
+                ? 'ဇင် ရှိနေခြင်းနှင့် မြန်မာ ဝိပဿနာ မှတ်သားခြင်း။'
+                : 'Zen just-sitting and Myanmar noting, in brief.'}
             </p>
           </div>
 
@@ -808,7 +833,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 </div>
 
                 <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-light leading-relaxed">
-                  Founded upon Dōgen Zenji’s <em>Fukanzazengi</em> and the <em>Shōbōgenzō</em>. Zazen is not a method to attain enlightenment in some future moment; zazen itself is the immediate realization and practice of Buddha-nature (<em>Shushō-ittō</em>).
+                  From Dōgen’s <em>Fukanzazengi</em>: sitting is the practice — not a ladder to somewhere else.
                 </p>
 
                 <div className="space-y-2 pt-2">
@@ -816,7 +841,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     {isBurmese ? 'နည်းလမ်း' : 'How attention works'}
                   </span>
                   <div className="p-3 bg-zinc-50 dark:bg-black/60 border border-black/5 dark:border-white/5 font-mono text-xs text-zinc-800 dark:text-zinc-200">
-                    <strong>Hishiryō (非思量)</strong>: Thinking beyond thinking. Ceasing all deliberate intervention while letting phenomena arise and settle without grasping or rejection.
+                    <strong>Hishiryō (非思量)</strong>: Let thoughts pass. Do not chase or push them away.
                   </div>
                 </div>
 
@@ -865,12 +890,12 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     {isBurmese ? 'အနှစ်သာရ' : 'Premise'}
                   </span>
                   <h3 className="text-xl font-serif italic text-black dark:text-white font-medium">
-                    Sati-Sampajañña (သတိသမ္ပဇဉ်) · Empirical Noting
+                    Sati-Sampajañña (သတိသမ္ပဇဉ်) · Noting
                   </h3>
                 </div>
 
                 <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-light leading-relaxed">
-                  Anchored in the <em>Mahāsatipaṭṭhāna Sutta</em> (DN 22) and <em>Visuddhimagga</em>. The practitioner observes the physical movement of the abdomen (<em>Vāyo-dhātu</em>) with precise mental noting to pierce through the illusion of self.
+                  From the <em>Mahāsatipaṭṭhāna Sutta</em>: watch the belly rise and fall, and note what appears.
                 </p>
 
                 <div className="space-y-2 pt-2">
@@ -878,7 +903,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     {isBurmese ? 'နည်းလမ်း' : 'How attention works'}
                   </span>
                   <div className="p-3 bg-zinc-50 dark:bg-black/60 border border-black/5 dark:border-white/5 font-mono text-xs text-zinc-800 dark:text-zinc-200">
-                    <strong>Udayabbaya-ñāṇa</strong>: Direct perception of the instantaneous arising (<em>Udaya</em>) and passing away (<em>Vaya</em>) of physical and mental phenomena, realizing <em>Anicca</em>, <em>Dukkha</em>, <em>Anattā</em>.
+                    <strong>Udayabbaya-ñāṇa</strong>: See each moment arise and pass — impermanent, not a fixed self.
                   </div>
                 </div>
 
@@ -991,7 +1016,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
           <div className="flex items-center gap-2">
             <span className="font-semibold text-black dark:text-white">Aura</span>
             <span className="text-zinc-400">·</span>
-            <span>{isBurmese ? 'အသံနှင့် တရားရှုမှတ်မှု၊ ဤ browser တွင်' : 'Sound and meditation, in the browser'}</span>
+            <span>{isBurmese ? 'တိတ်ဆိတ်သော အသံ၊ ဤ browser တွင်' : 'Quiet sound, in the browser'}</span>
           </div>
           <div className="text-zinc-500">2026</div>
         </div>

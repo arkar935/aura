@@ -72,6 +72,9 @@ export interface TranslationDictionary {
     installAura: string;
     installIosHint: string;
     installDismiss: string;
+    continueSession: string;
+    continueHint: string;
+    stayingAwake: string;
   };
   common: {
     play: string;
@@ -258,6 +261,8 @@ export interface TranslationDictionary {
     loadPreset: string;
     exportPreset: string;
     importPreset: string;
+    copyMixLink: string;
+    mixLinkCopied: string;
   };
   shortcuts: {
     title: string;
@@ -321,6 +326,10 @@ export interface TranslationDictionary {
     voiceSpeaking: string;
     voiceReady: string;
     replayInstruction: string;
+    styleInk: string;
+    styleBlueprint: string;
+    progressionRoadmap: string;
+    milestonesFive: string;
     studySubtabs?: {
       modules: string;
       philosophyMatrix: string;

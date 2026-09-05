@@ -1,6 +1,6 @@
 # Aura
 
-Aura is a local, in-browser studio for generative sound and quiet practice. It builds continuous soundscapes from math and the Web Audio API — no sample library, no account, no cloud session. English and Burmese share the same UI.
+Aura is a quiet in-browser studio for sound and sitting. Soundscapes are made from math and the Web Audio API — no sample library, no account, no cloud session. English and Burmese share the same UI.
 
 This app was first sketched in Google AI Studio. The project here is the Next.js 15 source you can run yourself.
 

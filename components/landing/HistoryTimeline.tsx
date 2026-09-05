@@ -174,13 +174,13 @@ function SceneTransmission({ index, isBurmese }: SceneProps) {
           </div>
           <h3 className="text-xl sm:text-2xl font-serif italic text-black dark:text-white font-medium">
             {isBurmese
-              ? 'ဗောဓိဓမ္မ မထေရ်၏ ဇင်အစ · နံရံရှုထိုင်ခြင်း (Shikantaza)'
-              : 'The Transmission: Bodhidharma & The Non-Dual Wall'}
+              ? 'ဗောဓိဓမ္မနှင့် နံရံရှုထိုင်ခြင်း'
+              : 'Bodhidharma and the wall'}
           </h3>
           <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-light leading-relaxed">
             {isBurmese
-              ? 'အေဒီ ၅ ရာစုတွင် ဗောဓိဓမ္မသည် တရုတ်နိုင်ငံ ရှောင်လင်ကျောင်းတော်သို့ ရောက်ရှိပြီး ကျောက်ဂူနံရံကို ၉ နှစ်တိုင် မှတ်ရှုကာ ဇင်၏ “ရှိနေခြင်း သက်သက်” (Shikantaza) ကို စတင်ပျိုးထောင်ခဲ့သည်။'
-              : 'Bodhidharma brings Chan to the Shaolin Monastery, sitting in wordless contemplation before a limestone cave wall for nine years. The birth of Shikantaza—just sitting without seeking enlightenment elsewhere.'}
+              ? 'ဗောဓိဓမ္မသည် ရှောင်လင်၌ နံရံကို ၉ နှစ် ရှုထိုင်ကာ “ထိုင်ရုံသက်သက်” ကို စတင်ခဲ့သည်။'
+              : 'Bodhidharma sits nine years before a wall at Shaolin — just sitting, nowhere else to get to.'}
           </p>
         </div>
       </div>
@@ -400,13 +400,13 @@ function ScenePreservation({ index, isBurmese }: SceneProps) {
           </div>
           <h3 className="text-xl sm:text-2xl font-serif italic text-black dark:text-white font-medium">
             {isBurmese
-              ? 'ကုသိုလ်တော် ကျောက်စာရုံ ၇၂၉ ချပ်နှင့် ဝိပဿနာအခြေခံ သန့်စင်မှု'
-              : 'The Preservation: 729 Marble Stelae of Kuthodaw'}
+              ? 'ကုသိုလ်တော် ကျောက်စာ ၇၂၉ ချပ်'
+              : 'Kuthodaw’s 729 marble slabs'}
           </h3>
           <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-light leading-relaxed">
             {isBurmese
-              ? 'မင်းတုန်းမင်းတရားကြီးလက်ထက် ပဉ္စမသင်္ဂါယနာတင်ပြီး ပိဋကတ်သုံးပုံကို ကျောက်ထက်အက္ခရာတင်ကာ မြန်မာပြည်သည် ကမ္ဘာ့ဝိပဿနာတရား၏ စစ်မှန်သော ရင်းမြစ်အဖြစ် တည်တံ့ခိုင်မြဲစေခဲ့သည်။'
-              : 'The preservation of the Pāli Tipiṭaka in stone. Convened under King Mindon, 729 marble slabs codified the exact phenomenological teachings, anchoring Myanmar as the global crucible for pure Vipassanā insight.'}
+              ? 'မင်းတုန်းမင်းလက်ထက် ပိဋကတ်ကို ကျောက်ပေါ် ရေးထိုးခဲ့သည်။'
+              : 'Under King Mindon, the Pāli Tipiṭaka was carved in stone at Kuthodaw.'}
           </p>
         </div>
       </div>
@@ -675,19 +675,19 @@ export function HistoryTimeline() {
         <div className="max-w-3xl mb-14 sm:mb-20">
           <div className="flex items-center gap-2 font-mono text-[10px] text-zinc-500 uppercase tracking-widest mb-2">
             <span className="text-black dark:text-white font-bold">{'// 003.'}</span>
-            <span>HISTORICAL LINEAGE GENEALOGY</span>
+            <span>LINEAGE</span>
             <span className="text-zinc-300 dark:text-zinc-700">|</span>
-            <span>EDITORIAL INK STORYBOARDS</span>
+            <span>INK</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif italic text-black dark:text-white font-medium mb-4">
             {isBurmese
-              ? 'ရှေးဟောင်း ဉာဏ်ပညာ လမ်းစဉ်များ၏ သမိုင်းစဉ် ရေးဆွဲချက်'
-              : 'Chronology of Contemplative Lineages'}
+              ? 'မျိုးဆက် နှစ်ခု၏ လမ်းကြောင်း'
+              : 'Two lineages, one path'}
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
             {isBurmese
-              ? 'ဗောဓိဓမ္မ ၏ ဇင်နံရံရှုထိုင်မှု မှသည် မန္တလေး ကုသိုလ်တော် ကျောက်စာရုံများ နှင့် ခေတ်သစ် သင်္ချာဆိုင်ရာ အသံလှိုင်း ဖန်တီးခန်း အထိ အချိန်နှင့်တစ်ပြေးညီ ပေါ်ပေါက်လာသော ဆက်စပ်မှုများ။'
-              : 'Continuous-line architectural storyboards chronicling the fifteen-century evolution from Bodhidharma’s silent wall-gazing to the stone preservation of the Pāli canon, converging into procedural digital acoustics.'}
+              ? 'ဗောဓိဓမ္မ၏ နံရံရှုထိုင်မှုမှ ကုသိုလ်တော် ကျောက်စာရုံအထိ — ယနေ့ အသံနှင့် ပေါင်းစည်းသည်။'
+              : 'From Bodhidharma’s wall-gazing to the Kuthodaw marble canon — meeting quiet sound here.'}
           </p>
         </div>
 

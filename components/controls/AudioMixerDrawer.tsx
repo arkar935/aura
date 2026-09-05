@@ -11,6 +11,7 @@ import {
   getCircadianSmartPreset,
   parseBlueprintToState,
 } from '@/lib/audio/presets';
+import { copyMixShareLink } from '@/lib/session/mixShare';
 import { overlaySheet } from '@/lib/motion';
 import { PlayingDot } from '@/components/ui/PlayingDot';
 import {
@@ -23,6 +24,7 @@ import {
   Square,
   Download,
   Upload,
+  Link2,
   Check,
   Headphones,
   Speaker,
@@ -179,6 +181,7 @@ export function AudioMixerDrawer({
   const [activeTab, setActiveTab] = useState<'sound' | 'space' | 'record'>('sound');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [copiedBlueprint, setCopiedBlueprint] = useState(false);
+  const [copiedMixLink, setCopiedMixLink] = useState(false);
   const [importJsonText, setImportJsonText] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
   const [importSuccess, setImportSuccess] = useState(false);
@@ -202,6 +205,15 @@ export function AudioMixerDrawer({
       setTimeout(() => setCopiedBlueprint(false), 2000);
     });
   };
+
+  const handleCopyMixLink = async () => {
+    const ok = await copyMixShareLink(state);
+    if (ok) {
+      setCopiedMixLink(true);
+      setTimeout(() => setCopiedMixLink(false), 2000);
+    }
+  };
+
 
   const handleApplyBlueprint = () => {
     try {
@@ -301,6 +313,26 @@ export function AudioMixerDrawer({
 
             {activeTab === 'sound' && (
               <div className="mt-2">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-black/8 dark:border-white/8">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-black dark:text-white">{t.mixer.copyMixLink}</p>
+                    <p className="text-xs text-zinc-500 mt-0.5">
+                      {isBurmese ? 'လက်ရှိ ရောစပ်မှု လင့်ခ်ကို ကူးယူပါ' : 'Share the current mix as a link'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyMixLink}
+                    className={`tap-target px-4 text-sm font-semibold inline-flex items-center gap-2 border shrink-0 ${
+                      copiedMixLink
+                        ? 'bg-emerald-600 text-white border-emerald-600'
+                        : 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white'
+                    }`}
+                  >
+                    {copiedMixLink ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
+                    {copiedMixLink ? t.mixer.mixLinkCopied : t.mixer.copyMixLink}
+                  </button>
+                </div>
                 <MixerRow
                   label={t.mixer.masterGain}
                   value={state.isMuted ? t.mixer.muted : `${Math.round(state.masterVolume * 100)}%`}
@@ -719,13 +751,24 @@ export function AudioMixerDrawer({
                       ))}
                     </div>
                     <div className="space-y-2 pt-2 border-t border-black/8 dark:border-white/8">
-                      <button
-                        onClick={handleCopyBlueprint}
-                        className="tap-target px-4 text-sm font-medium border border-black/15 dark:border-white/15 inline-flex items-center gap-1.5"
-                      >
-                        {copiedBlueprint ? <Check className="w-3.5 h-3.5" /> : <Upload className="w-3.5 h-3.5" />}
-                        {copiedBlueprint ? t.common.done : t.mixer.exportPreset}
-                      </button>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={handleCopyBlueprint}
+                          className="tap-target px-4 text-sm font-medium border border-black/15 dark:border-white/15 inline-flex items-center gap-1.5"
+                        >
+                          {copiedBlueprint ? <Check className="w-3.5 h-3.5" /> : <Upload className="w-3.5 h-3.5" />}
+                          {copiedBlueprint ? t.common.done : t.mixer.exportPreset}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleCopyMixLink}
+                          className="tap-target px-4 text-sm font-medium border border-black/15 dark:border-white/15 inline-flex items-center gap-1.5"
+                        >
+                          {copiedMixLink ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
+                          {copiedMixLink ? t.mixer.mixLinkCopied : t.mixer.copyMixLink}
+                        </button>
+                      </div>
                       <textarea
                         value={importJsonText}
                         onChange={e => setImportJsonText(e.target.value)}

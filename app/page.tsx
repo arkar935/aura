@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { LandingPage } from '@/components/landing/LandingPage';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
+import { hasMixInLocation } from '@/lib/session/mixShare';
 
 function StudioLoading() {
   const { t, isBurmese } = useLanguage();
@@ -39,8 +40,18 @@ const SoundscapeApp = dynamic(
   }
 );
 
+function initialView(): 'landing' | 'app' {
+  if (typeof window === 'undefined') return 'landing';
+  try {
+    if (hasMixInLocation()) return 'app';
+  } catch {
+    // ignore
+  }
+  return 'landing';
+}
+
 export default function Home() {
-  const [currentView, setCurrentView] = useState<'landing' | 'app'>('landing');
+  const [currentView, setCurrentView] = useState<'landing' | 'app'>(initialView);
 
   return (
     <main className="w-full min-h-screen min-h-[100dvh] overflow-x-clip bg-[#F9F9F8] dark:bg-[#070709] transition-colors duration-200">

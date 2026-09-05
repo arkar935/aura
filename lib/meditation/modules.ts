@@ -123,13 +123,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-1-1',
         stepNumber: 1,
-        title: 'Spinal Alignment & Grounding',
+        title: 'Find Your Seat',
         tradition: 'comparative',
         traditionLabel: 'Foundational Posture (Āsana / Zazen)',
         instruction:
-          'Settle into your meditation posture. Ground your sit-bones evenly into the cushion or chair. Lengthen your spine upward, aligning the crown of your head with the sky while relaxing the shoulders downward.',
+          'Sit evenly on the cushion or chair. Lengthen the spine and let the shoulders soften.',
         subtext:
-          'In both Dōgen’s Fukanzazengi and the Visuddhimagga, the upright physical posture is the stable container for mental liberation.',
+          'Upright posture is shared ground in both Fukanzazengi and the Visuddhimagga.',
         durationSeconds: 45,
         breathingPace: 'natural',
         keyConcept: 'Kāya-Ujukatā (Spinal Rectitude)',
@@ -142,13 +142,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-1-2',
         stepNumber: 2,
-        title: 'Three Harmonizing Cleansing Breaths',
+        title: 'Three Settling Breaths',
         tradition: 'comparative',
         traditionLabel: 'Transition to Stillness',
         instruction:
-          'Take three deep, full inhalations through your nose, expanding the chest and belly. Exhale slowly and softly through parted lips, letting go of all physiological and cognitive tension.',
+          'Take three slow breaths in through the nose. Exhale gently through soft lips and release what you can.',
         subtext:
-          'Releasing external worldly preoccupations. Acknowledge your intention to cultivate pure awareness.',
+          'A quiet bridge from the day into the sit.',
         durationSeconds: 45,
         breathingPace: 'slow',
         keyConcept: 'Passaddhi (Tranquility)',
@@ -156,13 +156,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-1-3',
         stepNumber: 3,
-        title: 'Sensory Contact at the Nostril Tip',
+        title: 'Feel the Nostril Tip',
         tradition: 'theravada',
         traditionLabel: 'Myanmar Theravada (Phassa Awareness)',
         instruction:
-          'Rest your attention at the threshold of the nostrils or upper lip. Notice the subtle friction of the incoming cool air and the outgoing warm air without altering the rhythm.',
+          'Rest attention at the nostrils or upper lip. Notice cool air in, warmer air out — without forcing the breath.',
         subtext:
-          'This is the classical Pa-Auk / Anāpānasati touch-point (phassa), sharpening the mind like the tip of a needle.',
+          'A classical Anāpānasati touch-point (phassa).',
         durationSeconds: 60,
         breathingPace: 'natural',
         keyConcept: 'Phassa (Sensory Contact)',
@@ -175,13 +175,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-1-4',
         stepNumber: 4,
-        title: 'Locating the Abdominal Expansion',
+        title: 'Feel the Belly Move',
         tradition: 'theravada',
         traditionLabel: 'Mahāsi Vipassanā Tradition',
         instruction:
-          'Shift your primary awareness downward into the abdomen, two inches below the navel. Feel the physical expansion as you inhale, and the deflation as you exhale.',
+          'Shift awareness to the abdomen. Feel it expand on the in-breath and settle on the out-breath.',
         subtext:
-          'You are not visualizing the stomach; you are feeling the actual somatic sensations of pressure, tautness, and warmth.',
+          'Sense pressure and movement — not an image of the stomach.',
         durationSeconds: 60,
         breathingPace: 'natural',
         keyConcept: 'Vāyo-dhātu (Wind Element)',
@@ -189,13 +189,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-1-5',
         stepNumber: 5,
-        title: 'Applying Mental Noting: "Rising, Falling"',
+        title: 'Note Rising, Falling',
         tradition: 'theravada',
         traditionLabel: 'Mahāsi Noting Method (မဟာစည် မှတ်နည်း)',
         instruction:
-          'As the abdomen expands, mentally note softly inside your mind: "Rising". As the abdomen contracts, mentally note: "Falling". Keep the mental label synchronized with the physical movement.',
+          'As the belly expands, softly note “rising.” As it settles, note “falling.” Keep the label with the movement.',
         subtext:
-          'The mental note acts as a guide wire, preventing the monkey-mind from straying into past memories or future anxieties.',
+          'Mahāsi noting as a light guide wire for attention.',
         durationSeconds: 75,
         breathingPace: 'noting',
         keyConcept: 'Nāmakaraṇa (Mental Noting)',
@@ -208,13 +208,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-1-6',
         stepNumber: 6,
-        title: 'Dissecting the Beginning, Middle, & End',
+        title: 'Beginning, Middle, End',
         tradition: 'theravada',
         traditionLabel: 'Insight into Momentariness (Khaṇika)',
         instruction:
-          'Look closer at each "Rising". Can you feel where the movement starts? Where it reaches peak tension? Where it dissolves? Observe that "Rising" is not one solid thing, but a stream of micro-sensations.',
+          'Within one rising, notice where it starts, peaks, and fades. See it as a stream of small sensations.',
         subtext:
-          'Here begins Sammasana-ñāṇa: the direct realization that the physical world is composed of rapidly rising and dissolving sparks of energy.',
+          'A first taste of moment-to-moment change (udayabbaya).',
         durationSeconds: 75,
         breathingPace: 'noting',
         keyConcept: 'Udayabbaya (Arising and Passing Away)',
@@ -222,13 +222,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-1-7',
         stepNumber: 7,
-        title: 'Releasing the Verbal Label',
+        title: 'Drop the Labels',
         tradition: 'comparative',
         traditionLabel: 'Bridge: Moving Beyond Language',
         instruction:
-          'Gently quiet the internal words "Rising" and "Falling". Retain the direct, vivid feeling of the breath moving through your lower dantian / hara without speaking internally.',
+          'Quiet the words “rising” and “falling.” Stay with the felt movement of the breath itself.',
         subtext:
-          'Stepping from conceptual designation (Paññatti) to pure experiential reality (Paramattha).',
+          'From naming toward bare sensation.',
         durationSeconds: 60,
         breathingPace: 'natural',
         keyConcept: 'Paramattha Dhamma (Ultimate Reality)',
@@ -236,13 +236,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-1-8',
         stepNumber: 8,
-        title: 'Expanding the Field: Sōtō Shikantaza',
+        title: 'Open the Field',
         tradition: 'zen',
         traditionLabel: 'Zen Shikantaza (只管打坐)',
         instruction:
-          'Drop the focal point entirely. Do not confine awareness to the abdomen or the nose. Allow awareness to expand like the open sky, encompassing the whole body, sounds in the room, and the subtle movement of breath.',
+          'Widen beyond nose or belly. Include whole body, room sounds, and breath as one open field.',
         subtext:
-          'Dōgen taught: "Do not try to make a Buddha. Sitting itself is the total dynamic unfolding of reality (Genjōkōan)."',
+          'Shikantaza: sitting as the practice, not a means to elsewhere.',
         durationSeconds: 90,
         breathingPace: 'open',
         keyConcept: 'Genjōkōan (Actualization of Reality)',
@@ -255,13 +255,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-1-9',
         stepNumber: 9,
-        title: 'Non-Dual Breath: The Universe Breathes',
+        title: 'Breath Breathing Itself',
         tradition: 'zen',
         traditionLabel: 'Zen / Shinjin Datsuraku',
         instruction:
-          'Notice that you do not "breathe". The breath simply occurs. There is no inside meditator and outside world. The whole cosmos breathes through this open posture.',
+          'Notice the breath happening on its own. No need to manage it — just sit in what is already moving.',
         subtext:
-          'Rest in Hishiryō (thinking of not-thinking). Pure, unconditioned presence without seeking any result.',
+          'Hishiryō: thinking of not-thinking, without chasing a result.',
         durationSeconds: 90,
         breathingPace: 'open',
         keyConcept: 'Shinjin Datsuraku (Dropping Body & Mind)',
@@ -269,13 +269,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-1-10',
         stepNumber: 10,
-        title: 'Integration & Dedication of Merit',
+        title: 'Return and Share',
         tradition: 'comparative',
         traditionLabel: 'Puññadāna / Bodhisattva Dedication',
         instruction:
-          'Gently deepen your breath. Bring awareness back to the contact of your hands and feet. Quietly dedicate the clarity, peace, and merit of this sitting to the liberation of all sentient beings.',
+          'Deepen the breath a little. Feel hands and feet again. Offer the ease of this sit outward with a quiet wish for others.',
         subtext:
-          'Theravada: "Sabbe sattā sukhi hontu" (May all beings be well). Zen: "Sentient beings are numberless; I vow to save them all."',
+          '“May all beings be well” — a soft closing, not a claim.',
         durationSeconds: 60,
         breathingPace: 'slow',
         keyConcept: 'Pattidāna (Sharing of Merit)',
@@ -404,13 +404,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-2-1',
         stepNumber: 1,
-        title: 'Establishing the Calm Observer',
+        title: 'Take the Observer’s Seat',
         tradition: 'comparative',
         traditionLabel: 'Citta-Visuddhi (Purity of Mind)',
         instruction:
-          'Rest comfortably in upright stillness. Turn your inner gaze inward, regarding your mind not as a battlefield, but as a vast, quiet hall.',
+          'Sit upright and turn gently inward. Regard the mind as a quiet hall — not a battle to win.',
         subtext:
-          'We do not seek to stop thinking; we simply establish a seat of non-reactive witness consciousness.',
+          'We are not stopping thought; we are learning to watch.',
         durationSeconds: 60,
         breathingPace: 'natural',
         keyConcept: 'Sati (Mindfulness / Smṛti)',
@@ -418,13 +418,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-2-2',
         stepNumber: 2,
-        title: 'Catching the First Ripple of Thought',
+        title: 'Catch the First Thought',
         tradition: 'theravada',
         traditionLabel: 'Myanmar Cittānupassanā',
         instruction:
-          'Wait quietly like a cat at a mousehole. Notice the very first impulse of a mental image, phrase, memory, or storyline starting to form.',
+          'When a thought appears, notice it at once — like a ripple on still water — without following the story.',
         subtext:
-          'Awareness becomes so sharp that you see the thought before it fully forms into a complex narrative.',
+          'See the arising before the narrative takes over.',
         durationSeconds: 60,
         breathingPace: 'natural',
         keyConcept: 'Uppāda (Arising Phase)',
@@ -437,13 +437,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-2-3',
         stepNumber: 3,
-        title: 'Precision Noting: "Thinking, Thinking"',
+        title: 'Note Thinking, Thinking',
         tradition: 'theravada',
         traditionLabel: 'Mahāsi Noting Method (စိတ်မှတ်နည်း)',
         instruction:
-          'The moment a thought forms, immediately apply a soft, objective mental label: "Thinking, thinking" or "Planning, planning". Observe what happens to the thought the instant you name it.',
+          'Label the event softly: “thinking, thinking.” Then return to the seat of watching.',
         subtext:
-          'Notice how the mental note acts like a gentle touch of a finger to a soap bubble—the thought instantly dissolves.',
+          'Noting keeps attention honest without argument.',
         durationSeconds: 75,
         breathingPace: 'noting',
         keyConcept: 'Sampaññāna (Clear Comprehension)',
@@ -451,13 +451,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-2-4',
         stepNumber: 4,
-        title: 'Observing the Dissolution: Anicca',
+        title: 'Watch It Dissolve',
         tradition: 'theravada',
         traditionLabel: 'Bhaṅga-ñāṇa Contemplation (ဘင်္ဂဉာဏ်)',
         instruction:
-          'Pay close attention to where the thought goes after it dissolves. Notice that it does not leave a residue. It simply vanishes into empty space. This is the truth of Anicca (Impermanence).',
+          'Stay with the thought until it thins and leaves. Notice that it does not need to be pushed away.',
         subtext:
-          'Everything that has the nature to arise also has the nature to cease. Rest in the quiet gap after the thought disappears.',
+          'Anicca: what arises also passes.',
         durationSeconds: 75,
         breathingPace: 'noting',
         keyConcept: 'Anicca (Impermanence)',
@@ -465,13 +465,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-2-5',
         stepNumber: 5,
-        title: 'Investigating Non-Self: Anattā',
+        title: 'No Owner of Thought',
         tradition: 'theravada',
         traditionLabel: 'Anattā-Lakkhaṇa Contemplation (အနတ္တ)',
         instruction:
-          'Inquire deeply: Did "you" command that thought to appear? Can you prevent the next thought from arising? Recognize that thoughts are natural weather patterns arising from past conditions, not a personal "self".',
+          'Ask lightly: who owns this thought? Look for a solid thinker — and notice only events arising and fading.',
         subtext:
-          'When non-ownership is understood, you no longer feel guilty or agitated by random thoughts.',
+          'Anattā as a patient look, not a conclusion to force.',
         durationSeconds: 75,
         breathingPace: 'natural',
         keyConcept: 'Anattā (Non-Self / Non-Ownership)',
@@ -484,13 +484,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-2-6',
         stepNumber: 6,
-        title: 'Transition to Zen: Releasing the Note',
+        title: 'Release the Note',
         tradition: 'comparative',
         traditionLabel: 'Bridge: Moving into Objectless Stillness',
         instruction:
-          'Now, release the verbal labeling "thinking, thinking". Step back from active deconstruction into pure, effortless panoramic awareness.',
+          'Let the verbal note go. Keep a soft, wordless watch as thoughts come and go.',
         subtext:
-          'Moving from the sharp scalpel of Vipassanā into the open sky of Chan / Zen.',
+          'A bridge from noting into open presence.',
         durationSeconds: 60,
         breathingPace: 'natural',
         keyConcept: 'Śūnyatā (Boundless Emptiness)',
@@ -498,13 +498,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-2-7',
         stepNumber: 7,
-        title: 'The Mirror Mind: Zen Mushin (無心)',
+        title: 'Mirror Mind',
         tradition: 'zen',
         traditionLabel: 'Zen Mushin / Unfettered Mind',
         instruction:
-          'Allow your mind to be like a clear mirror. A mirror reflects a red flower when it appears, and a white flower when it appears. When the flower leaves, the mirror keeps no color. It remains pristinely clear.',
+          'Rest like a clear mirror. Thoughts may appear; they need not stick. You need not polish them away.',
         subtext:
-          'Takuan Sōhō: "The mind that does not abide anywhere is the true mind."',
+          'Mushin: mind without clinging.',
         durationSeconds: 90,
         breathingPace: 'open',
         keyConcept: 'Mushin (No-Mind / Unfixed Awareness)',
@@ -517,13 +517,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-2-8',
         stepNumber: 8,
-        title: 'Clouds in the Open Sky: Wunian (無念)',
+        title: 'Clouds in Open Sky',
         tradition: 'zen',
         traditionLabel: 'Platform Sutra / Huineng',
         instruction:
-          'Thoughts may pass through awareness like geese flying across an autumn sky. The sky has no intention to receive the geese; the geese have no desire to leave a reflection. Let everything pass freely.',
+          'Let thoughts drift like clouds across open sky. The sky does not chase or reject them.',
         subtext:
-          'Do not push thoughts away; do not invite them in. Simply allow awareness to remain open and untainted.',
+          'Wunian: awareness without grasping at each cloud.',
         durationSeconds: 90,
         breathingPace: 'open',
         keyConcept: 'Wunian (No-Thought / Non-Abiding)',
@@ -531,13 +531,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-2-9',
         stepNumber: 9,
-        title: 'Resting in the Luminous Silence',
+        title: 'Rest in Quiet',
         tradition: 'zen',
         traditionLabel: 'Original Face (Honrai no Menmoku)',
         instruction:
-          'Notice the boundless silence in which thoughts appear and dissolve. This silence is your Original Nature. Unborn, undying, eternally at peace.',
+          'When the field softens, simply rest. No need to manufacture silence — stay with what is already here.',
         subtext:
-          'Rest in this radiant stillness for several quiet breaths.',
+          'Luminous quiet as experience, not a trophy.',
         durationSeconds: 90,
         breathingPace: 'slow',
         keyConcept: 'Prabhāsvara (Luminosity of Mind)',
@@ -545,13 +545,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-2-10',
         stepNumber: 10,
-        title: 'Seamless Integration into Daily Action',
+        title: 'Carry It Into the Day',
         tradition: 'comparative',
         traditionLabel: 'Everyday Zen & Sati in Activity',
         instruction:
-          'Take a slow, nourishing breath. Feel your physical body sitting here, grounded and clear. Bring this open, non-clinging mind forward into every conversation and movement today.',
+          'Open the eyes slowly. Keep a thread of this watching as you stand and return to ordinary movement.',
         subtext:
-          'Master Nanquan: "Ordinary mind is the Tao." Mahāsi Sayadaw: "Maintain noting in all four postures."',
+          'Practice continues in walking, speaking, and work.',
         durationSeconds: 60,
         breathingPace: 'natural',
         keyConcept: 'Sammā-Sati (Right Mindfulness in Action)',
@@ -680,13 +680,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-3-1',
         stepNumber: 1,
-        title: 'Recollection of the Lineage Stream',
+        title: 'Remember the Stream',
         tradition: 'comparative',
         traditionLabel: 'Saṅghānussati / Ancestral Reverence',
         instruction:
-          'Sit in upright, grounded posture. Bring to mind the unbroken 2,600-year stream of dedicated practitioners, forest monks, hermits, and lay masters who preserved this path for you today.',
+          'Sit quietly and recall that this practice was handed down — teachers, texts, and ordinary people before you.',
         subtext:
-          'You are not sitting alone; you are supported by millions who sat before you in bamboo groves, caves, and mountain monasteries.',
+          'Lineage as gratitude, not costume.',
         durationSeconds: 60,
         breathingPace: 'natural',
         keyConcept: 'Saṅghānussati (Recollection of the Noble Sangha)',
@@ -694,13 +694,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-3-2',
         stepNumber: 2,
-        title: 'Myanmar Theravada: Homage to the Tipiṭaka',
+        title: 'Homage to the Tipiṭaka',
         tradition: 'theravada',
         traditionLabel: 'Dhammānussati (Purity of the Pāli Canon)',
         instruction:
-          'Feel gratitude for the tireless preservation of the Pāli Canon in the pagodas and monasteries of Myanmar—carved in marble, recited in councils, keeping the Buddha’s exact instructions alive.',
+          'Bow inwardly to the Buddhist canon and the Myanmar teachers who kept these methods alive.',
         subtext:
-          '"Svākkhāto Bhagavatā Dhammo" — The Dhamma is well-expounded, directly visible, timeless, inviting investigation.',
+          'Respect for the texts without turning them into a lecture.',
         durationSeconds: 60,
         breathingPace: 'natural',
         keyConcept: 'Dhammānussati (Recollection of the Dhamma)',
@@ -708,13 +708,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-3-3',
         stepNumber: 3,
-        title: 'Contemplating the Three Jewels (Ti-ratana)',
+        title: 'The Three Jewels',
         tradition: 'theravada',
         traditionLabel: 'Taking Refuge in Direct Experience',
         instruction:
-          'Silently anchor in your heart: Refuge in the Buddha (Awakened Consciousness), Refuge in the Dhamma (Universal Truth), Refuge in the Sangha (Harmonious Community of Practitioners).',
+          'Rest with Buddha, Dhamma, and Saṅgha as refuges — a direction for the heart, not a quiz.',
         subtext:
-          'Refuge is not external worship; it is recognizing the sanctuary of truth within your own awareness.',
+          'Ti-ratana held lightly in the sit.',
         durationSeconds: 60,
         breathingPace: 'slow',
         keyConcept: 'Ti-ratana (The Three Refuges)',
@@ -722,13 +722,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-3-4',
         stepNumber: 4,
-        title: 'Zen Lineage: Transmission Beyond Words',
+        title: 'Transmission Beyond Words',
         tradition: 'zen',
         traditionLabel: 'Chan / Zen Lineage Connection',
         instruction:
-          'Connect with the lineage of Bodhidharma facing the wall at Shaolin, Huineng pounding rice, and Dōgen studying in the cold mountain winds of Eihei-ji. Recognize that the same awakened mind is looking through your eyes right now.',
+          'Sense the Zen side of the stream: mind-to-mind care that words alone cannot carry.',
         subtext:
-          'Mind to mind, heart to heart. Beyond scripture and doctrine.',
+          'A reminder that sitting itself transmits more than talk.',
         durationSeconds: 75,
         breathingPace: 'open',
         keyConcept: 'Ishin Denshin (Heart to Heart Transmission)',
@@ -741,13 +741,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-3-5',
         stepNumber: 5,
-        title: 'The Living Stream in Your Own Heart',
+        title: 'The Stream in Your Heart',
         tradition: 'comparative',
         traditionLabel: 'Embodied Lineage',
         instruction:
-          'Rest in quiet breathing. See that this present moment is the exact meeting point where both ancient traditions converge—right here in your honest, attentive sitting.',
+          'Feel that this lineage is not only history — it lives in your own attention, here on this seat.',
         subtext:
-          'The historical lineage becomes alive only when you embody it in this very breath.',
+          'Continuity without self-importance.',
         durationSeconds: 75,
         breathingPace: 'natural',
         keyConcept: 'Ekayāna (The Single Vehicle of Awakening)',
@@ -755,13 +755,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-3-6',
         stepNumber: 6,
-        title: 'Radiating Mettā: Myanmar Loving-Kindness',
+        title: 'Offer Loving-Kindness',
         tradition: 'theravada',
         traditionLabel: 'Mettā Bhāvanā (မေတ္တာဘာဝနာ)',
         instruction:
-          'Radiate boundless goodwill from your heart center in all directions—east, west, north, south, above, and below. Silently chant internally: "Sabbe sattā averā hontu, abyāpajjhā hontu, anīghā hontu, sukhi attānaṁ pariharantu."',
+          'Quietly wish ease for yourself, then for others — a warm, simple mettā without forcing feeling.',
         subtext:
-          '"May all beings be free from hatred, free from oppression, free from physical pain, and may they live happily."',
+          'Myanmar mettā as a gentle companion to insight.',
         durationSeconds: 90,
         breathingPace: 'slow',
         keyConcept: 'Mettā (Loving-Kindness)',
@@ -774,13 +774,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-3-7',
         stepNumber: 7,
-        title: 'The Four Great Bodhisattva Vows',
+        title: 'Four Great Vows',
         tradition: 'zen',
         traditionLabel: 'Zen Shiguseigan (四弘誓願)',
         instruction:
-          'Quietly reaffirm the Bodhisattva aspiration: "Sentient beings are numberless, I vow to save them all. Delusions are inexhaustible, I vow to transform them all. Dharma gates are boundless, I vow to enter them all. The Buddha Way is unsurpassable, I vow to embody it completely."',
+          'Face the four vows softly: beings numberless; delusions many; gates endless; the way unsurpassed. Let them orient, not overwhelm.',
         subtext:
-          'A vow not made by the ego, but made as an expression of infinite compassionate nature.',
+          'Bodhisattva vows as compass, not performance.',
         durationSeconds: 90,
         breathingPace: 'slow',
         keyConcept: 'Shiguseigan (Four Bodhisattva Vows)',
@@ -788,13 +788,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-3-8',
         stepNumber: 8,
-        title: 'Universal Reverence & Closing Bow',
+        title: 'Close with a Bow',
         tradition: 'comparative',
         traditionLabel: 'Vandanā & Gasshō (အမျှဝေခြင်း / 合掌)',
         instruction:
-          'Bring your palms together at your heart center in Gasshō / Añjali. Take a deep, grounded breath and make a slow, reverent bow honoring the Dhamma, your teachers, and all beings in the cosmos.',
+          'Bow once — to the seat, the teachers, and this moment. End without display.',
         subtext:
-          'Theravada: "A-mhya, A-mhya, A-mhya! Sādhu, Sādhu, Sādhu!" (Share the merit! Well done!). Zen: "Gasshō."',
+          'Reverence that fits in a single gesture.',
         durationSeconds: 60,
         breathingPace: 'slow',
         keyConcept: 'Sādhu (Well Done / Praise)',
@@ -927,9 +927,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'comparative',
         traditionLabel: 'Āsana / Zazen seat',
         instruction:
-          'Feel the contact of your sit-bones with the cushion or chair. Let the weight drop. You are not arranging a display of posture — you are arriving on the seat.',
+          'Feel the sit-bones on the cushion or chair. Let the weight drop. You are already here.',
         subtext:
-          'The sit begins where the body meets the ground. Nothing to improve. Just this contact.',
+          'The body is the first ground of practice.',
         durationSeconds: 50,
         breathingPace: 'natural',
         keyConcept: 'Nisajja (Sitting)',
@@ -946,9 +946,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'zen',
         traditionLabel: 'Zazen upright ease',
         instruction:
-          'Lengthen the spine as if a thread were lifting the crown, and let the shoulders fall. The face is soft. Upright is not stiff. Ease is not slump.',
+          'Lengthen the spine as if a soft thread lifts the crown. Let the shoulders fall.',
         subtext:
-          'Dōgen: sit in the meditation posture and cease the ten thousand involvements. The body can be dignified without being held.',
+          'Alert and easeful at once.',
         durationSeconds: 60,
         breathingPace: 'slow',
         keyConcept: 'Upright ease',
@@ -965,9 +965,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'theravada',
         traditionLabel: 'Phassa — seat, hands, feet',
         instruction:
-          'Notice three simple contacts: the seat under you, the hands resting, the feet or legs touching. Stay with the actual pressure or warmth. If the mind comments, return to contact.',
+          'Notice three contacts: seat under you, hands resting, feet or legs touching support.',
         subtext:
-          'Kāyagatāsati begins at touch. Contact is already complete; you do not need to make it more.',
+          'Simple anchors before the scan.',
         durationSeconds: 60,
         breathingPace: 'natural',
         keyConcept: 'Phassa (Contact)',
@@ -984,9 +984,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'theravada',
         traditionLabel: 'Kāyagatāsati scan',
         instruction:
-          'Bring attention to the head and face as they are: the weight of the skull, the softness around the eyes, the jaw. No need to change the expression. Just know this region.',
+          'Attend to head and face as they are — weight of the skull, softness around the eyes and jaw.',
         subtext:
-          'Scanning is visiting, not grooming. If you find tension, know it. You are not here to repair the face.',
+          'Include without fixing.',
         durationSeconds: 55,
         breathingPace: 'slow',
         keyConcept: 'Mukha (Face as body)',
@@ -994,13 +994,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-4-5',
         stepNumber: 5,
-        title: 'Torso: Chest, Back, Belly',
+        title: 'Chest, Back, Belly',
         tradition: 'theravada',
         traditionLabel: 'Body in the body',
         instruction:
-          'Move attention through the torso — the back against space, the chest, the belly. Rising and falling may be here. Follow what is actually moving, without coaching the breath.',
+          'Move through the torso — back, chest, belly. Rising and falling may be here; simply know it.',
         subtext:
-          'The torso is not a machine to regulate. It is a field of pressure, warmth, and motion.',
+          'Tour the middle without commentary.',
         durationSeconds: 60,
         breathingPace: 'natural',
         keyConcept: 'Kāya (Torso as field)',
@@ -1012,9 +1012,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'theravada',
         traditionLabel: 'Noting contact',
         instruction:
-          'Rest attention in the hands. If they touch each other or the legs, note the contact softly: “touching.” Then simply stay. The hands do not have to perform a mudra perfectly.',
+          'Rest attention in the hands. If they touch, note the contact softly, then stay.',
         subtext:
-          'Mahāsi: when touch is distinct, note “touching,” then return. The label is a light finger on the map.',
+          'Small sensations, clear knowing.',
         durationSeconds: 50,
         breathingPace: 'noting',
         keyConcept: 'Phusana (Touching)',
@@ -1031,9 +1031,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'theravada',
         traditionLabel: 'Lower body as seat',
         instruction:
-          'Include the legs and feet. Feel heaviness, warmth, or the meeting with floor or cushion. If numbness or restlessness appears, know it as sensation — not as a verdict on the sit.',
+          'Include legs and feet — heaviness, warmth, or meeting with floor or cushion.',
         subtext:
-          'The lower body is the ground of sitting. Noting “sitting” or “touching” can keep you close without argument.',
+          'Complete the body’s map.',
         durationSeconds: 55,
         breathingPace: 'noting',
         keyConcept: 'Iriyāpatha (Posture known)',
@@ -1041,13 +1041,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-4-8',
         stepNumber: 8,
-        title: 'Zen Whole-Body Field',
+        title: 'Whole-Body Field',
         tradition: 'zen',
         traditionLabel: 'Shikantaza — body as field',
         instruction:
-          'Drop the tour of parts. Let the whole body sit at once — seat, spine, face, hands, the room around the skin. There is no inspector walking through rooms. Sitting sits.',
+          'Drop the tour of parts. Let the whole body sit at once — seat, spine, face, hands, the room around.',
         subtext:
-          'Shinjin datsuraku: dropping body and mind is not leaving the body. It is releasing the one who manages it.',
+          'Zen open field after the scan.',
         durationSeconds: 75,
         breathingPace: 'open',
         keyConcept: 'Shinjin Datsuraku',
@@ -1060,13 +1060,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-4-9',
         stepNumber: 9,
-        title: 'Mahāsi Body Noting',
+        title: 'Note Sitting',
         tradition: 'theravada',
         traditionLabel: '“Sitting, sitting”',
         instruction:
-          'Return to a simple note of the posture: “sitting, sitting.” If a strong sensation pulls you, note it once or twice — “pressure,” “warmth,” “itching” — and come back to sitting.',
+          'Return to a simple note of posture: “sitting, sitting.” If a strong sensation pulls you, note it, then return.',
         subtext:
-          'The note coincides with the event. You are not narrating the body. You are touching it with a short name.',
+          'Mahāsi body noting, kept light.',
         durationSeconds: 70,
         breathingPace: 'noting',
         keyConcept: 'Nāmakaraṇa (Mental noting)',
@@ -1083,9 +1083,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'comparative',
         traditionLabel: 'Ease in the seat',
         instruction:
-          'Let the scan and the notes go quiet. Remain as this sitting body — weight in the seat, breath happening, the room around you. Rest is still body, not absence of body.',
+          'Let scan and notes go quiet. Remain as this sitting body — weight in the seat, breath wherever it is.',
         subtext:
-          'Zen and Theravāda meet here: the body is not a problem. It is the place you have been sitting all along.',
+          'Nothing to improve; just sit.',
         durationSeconds: 60,
         breathingPace: 'open',
         keyConcept: 'Passaddhi (Calm of body)',
@@ -1218,9 +1218,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'comparative',
         traditionLabel: 'Seat before phrases',
         instruction:
-          'Sit as you are. Feel the seat, the hands, a few breaths. Friendliness will be invited from a body that has already arrived — not from a performance of being kind.',
+          'Sit as you are. Feel the seat, the hands, a few breaths. Friendliness begins from here.',
         subtext:
-          'Mettā that skips the seat becomes an idea. Begin here.',
+          'No need to manufacture a mood.',
         durationSeconds: 45,
         breathingPace: 'natural',
         keyConcept: 'Arrival',
@@ -1228,13 +1228,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-5-2',
         stepNumber: 2,
-        title: 'Friendliness Toward Yourself',
+        title: 'Friendliness to Yourself',
         tradition: 'theravada',
         traditionLabel: 'Mettā — oneself',
         instruction:
-          'Offer yourself a simple wish: “May I be at ease.” This is friendliness, not inflation. You are not making yourself special. You are including the one who sits.',
+          'Offer yourself a simple wish: “May I be at ease.” Soft, not inflated.',
         subtext:
-          'The Visuddhimagga begins with oneself so the wish is not only aimed outward as a pose.',
+          'Mettā starts close to home.',
         durationSeconds: 70,
         breathingPace: 'slow',
         keyConcept: 'Attā (Oneself as recipient)',
@@ -1251,9 +1251,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'theravada',
         traditionLabel: 'Mettā — dear person',
         instruction:
-          'Bring to mind someone for whom friendliness is easy. Wish them ease. Keep the image light. If stories about them arise, return to the wish.',
+          'Bring to mind someone for whom friendliness is easy. Wish them ease. Keep the image light.',
         subtext:
-          'A friend is a clear channel. Stay with the wish rather than the biography.',
+          'Warmth without clinging to the story.',
         durationSeconds: 65,
         breathingPace: 'slow',
         keyConcept: 'Piyapuggala (Dear person)',
@@ -1265,9 +1265,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'theravada',
         traditionLabel: 'Mettā — neither dear nor difficult',
         instruction:
-          'Now someone you neither cherish nor resist — a person passed on a street, a name without charge. Offer the same simple wish. Notice if the heart is thinner here, and stay anyway.',
+          'Include someone you neither cherish nor resist — a passerby, a name without charge. Wish them ease.',
         subtext:
-          'Neutral is where friendliness is tested as more than preference.',
+          'Evenness of heart.',
         durationSeconds: 65,
         breathingPace: 'natural',
         keyConcept: 'Majjhatta (Neutral person)',
@@ -1279,9 +1279,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'theravada',
         traditionLabel: 'Mettā without forcing warmth',
         instruction:
-          'If it feels possible, include someone difficult. Wish them ease without rehearsing the conflict. If warmth will not come, keep the intention and do not force a glow. Safety first: you may keep this brief.',
+          'If it feels possible, include someone difficult. Wish them ease without rehearsing the conflict.',
         subtext:
-          'Mettā is not a command to feel fond. It is a refusal to feed ill-will. Forcing sweetness is another kind of strain.',
+          'Stretch carefully; never force.',
         durationSeconds: 70,
         breathingPace: 'slow',
         keyConcept: 'Byāpāda loosened',
@@ -1294,13 +1294,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-5-6',
         stepNumber: 6,
-        title: 'Zen Boundless Heart',
+        title: 'Boundless Heart',
         tradition: 'zen',
         traditionLabel: 'Jihi — without a roster',
         instruction:
-          'Set the sequence down. Sit in a heart without a list. Friendliness is the weather of the room — not a beam you aim. No one is the project. The field includes you and not-you.',
+          'Set the sequence down. Sit in a heart without a list. Friendliness as the weather of the room.',
         subtext:
-          'Boundless is not bigger feeling. It is fewer borders around who deserves ease.',
+          'Zen boundlessness after the circles.',
         durationSeconds: 70,
         breathingPace: 'open',
         keyConcept: 'Jihi (Compassion)',
@@ -1313,13 +1313,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-5-7',
         stepNumber: 7,
-        title: 'Four Vows as Orientation',
+        title: 'Four Vows',
         tradition: 'zen',
         traditionLabel: 'Shiguseigan — facing, not magic',
         instruction:
-          'Quietly face the four vows: beings numberless; delusions inexhaustible; dharma gates boundless; the way unsurpassable. You are not casting a spell. You are turning the sit toward a horizon larger than mood.',
+          'Quietly face the four vows — beings, delusions, gates, the way. Let them orient the sit.',
         subtext:
-          'A vow is a direction of the heart, not a claim that you will finish the infinite.',
+          'Orientation, not a speech.',
         durationSeconds: 75,
         breathingPace: 'slow',
         keyConcept: 'Shiguseigan',
@@ -1332,13 +1332,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-5-8',
         stepNumber: 8,
-        title: 'Radiating to All Beings',
+        title: 'Wish for All Beings',
         tradition: 'theravada',
         traditionLabel: 'Sabbe sattā — all beings',
         instruction:
-          'Widen the wish in all directions — near and far, known and unknown. “May all beings be at ease.” Let it be simple. You do not have to feel cosmic. You only have to include.',
+          'Widen the wish in all directions — near and far. “May all beings be at ease.”',
         subtext:
-          'Karaṇīya Mettā Sutta: a boundless heart toward all beings. Inclusion is the practice; intensity is optional.',
+          'Radiance without display.',
         durationSeconds: 80,
         breathingPace: 'slow',
         keyConcept: 'Sabbe sattā',
@@ -1355,9 +1355,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'comparative',
         traditionLabel: 'Friendliness in this body',
         instruction:
-          'Come back to the cushion, the hands, this room. Friendliness that cannot return to the seat stays abstract. Feel that the wish lives in a sitting body.',
+          'Come back to cushion, hands, this room. Friendliness that can return home stays honest.',
         subtext:
-          'The circles close without being cancelled. You are still here.',
+          'Ground the heart again.',
         durationSeconds: 50,
         breathingPace: 'natural',
         keyConcept: 'Return',
@@ -1369,9 +1369,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'comparative',
         traditionLabel: 'A quiet ending',
         instruction:
-          'Let the phrases rest. Sit a few breaths without improving the heart. If palms meet, let it be small. The sit is complete without a performance of goodness.',
+          'Let the phrases rest. Sit a few breaths without improving the heart. If palms meet, let it be simple.',
         subtext:
-          'This was a full mettā practice — not the brief closing bow of the lineage module.',
+          'End quietly.',
         durationSeconds: 50,
         breathingPace: 'open',
         keyConcept: 'Completion',
@@ -1504,9 +1504,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'comparative',
         traditionLabel: 'Receiving the mix',
         instruction:
-          'If headphones help you hear Aura’s mix, wear them loosely. If you prefer the room, let the speakers or the quiet be enough. Nothing required. You are preparing to listen, not to be treated.',
+          'If headphones help you hear Aura’s mix, wear them loosely. If you prefer the room, leave them off.',
         subtext:
-          'The sit is hearing. Gear is only a door. Sound does not complete you.',
+          'Tools serve the sit; they are not the sit.',
         durationSeconds: 40,
         breathingPace: 'natural',
         keyConcept: 'Receiving',
@@ -1518,9 +1518,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'comparative',
         traditionLabel: 'Open hearing',
         instruction:
-          'Open to whatever is here: the live mix, a chair creak, traffic, your own breath. Do not rank them. Let the field of hearing be larger than the track.',
+          'Open to whatever is here: the live mix, a chair creak, traffic, your breath. Do not rank them.',
         subtext:
-          'Studio sound is one weather among others. Include it without making it the hero.',
+          'Hearing includes the whole field.',
         durationSeconds: 55,
         breathingPace: 'open',
         keyConcept: 'Field of hearing',
@@ -1532,9 +1532,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'zen',
         traditionLabel: 'Who is hearing?',
         instruction:
-          'Stop hunting for a particular layer. Let sound arrive. If you look for the one who hears, you may find only hearing. Rest there. No need to name the instruments.',
+          'Stop hunting for a particular layer. Let sound arrive. If you look for the hearer, notice only hearing.',
         subtext:
-          'Dōgen: valley sounds are already the way. The mix, too, can be ordinary.',
+          'Open ear, no quarry.',
         durationSeconds: 70,
         breathingPace: 'open',
         keyConcept: 'Kannongyō',
@@ -1547,13 +1547,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-6-4',
         stepNumber: 4,
-        title: 'Note “Sound, Sound”',
+        title: 'Note Sound, Sound',
         tradition: 'theravada',
         traditionLabel: 'Sadda noting',
         instruction:
-          'When a sound is clear, note softly: “sound, sound.” Then stop naming. If another sound appears, note again. The label touches the event; it does not describe a concert.',
+          'When a sound is clear, note softly: “sound, sound.” Then stop naming and listen again.',
         subtext:
-          'Mahāsi: note hearing when it is distinct, then return. Do not follow the story of the sound.',
+          'Mahāsi-style noting for hearing.',
         durationSeconds: 65,
         breathingPace: 'noting',
         keyConcept: 'Sadda',
@@ -1570,9 +1570,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'theravada',
         traditionLabel: 'Noting then return',
         instruction:
-          'Notice when the mind leaves hearing to explain, remember, or plan. Note “thinking,” and come back to sound or to the seat. The mix will continue without your commentary.',
+          'When the mind leaves hearing to explain or plan, note “thinking,” and come back to sound.',
         subtext:
-          'Return is the practice. Sound does not need you to manage it.',
+          'Story is extra; hearing is enough.',
         durationSeconds: 55,
         breathingPace: 'noting',
         keyConcept: 'Return to sota-dvāra',
@@ -1584,9 +1584,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'zen',
         traditionLabel: 'The gap in hearing',
         instruction:
-          'Give as much attention to the spaces between sounds as to the sounds. Silence is not an empty failure of the mix. It is also heard.',
+          'Give as much attention to the spaces between sounds as to the sounds themselves.',
         subtext:
-          'When tone falls away, knowing remains. Rest in that.',
+          'Silence is part of the field.',
         durationSeconds: 60,
         breathingPace: 'open',
         keyConcept: 'Stillness in the ear',
@@ -1594,13 +1594,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-6-7',
         stepNumber: 7,
-        title: 'Like and Dislike of Sound',
+        title: 'Like and Dislike',
         tradition: 'theravada',
         traditionLabel: 'Vedanā at the ear',
         instruction:
-          'When you prefer one layer or resist another, know “liking” or “disliking.” Then return to the sound itself. Preference is extra. The tone does not owe you pleasure.',
+          'When you prefer one layer or resist another, know “liking” or “disliking.” Then return to hearing.',
         subtext:
-          'Pleasant, unpleasant, or neither — all are heard. None of this is a verdict on the sit.',
+          'Preference seen, not obeyed.',
         durationSeconds: 60,
         breathingPace: 'noting',
         keyConcept: 'Sota-vedanā',
@@ -1613,13 +1613,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-6-8',
         stepNumber: 8,
-        title: 'The Whole Field of Hearing',
+        title: 'Whole Field of Hearing',
         tradition: 'comparative',
         traditionLabel: 'Open ear, named or not',
         instruction:
-          'Let noting go quiet if you wish. Sit in the whole field: mix, room, silence, the body that hears. Nothing to catch. Nothing to fix in the sound.',
+          'Let noting go quiet if you wish. Sit in the whole field: mix, room, silence, the body that hears.',
         subtext:
-          'Zen field and Theravāda ear-door can share this wide hearing. The audio remains companion, not cure.',
+          'Open awareness of sound.',
         durationSeconds: 70,
         breathingPace: 'open',
         keyConcept: 'Appamāṇa hearing',
@@ -1631,9 +1631,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'comparative',
         traditionLabel: 'Closing the ear-sit',
         instruction:
-          'Let practice become simple again: sitting, hearing, breathing. If you remove headphones later, the room will still be sound. Rest without improving the mix.',
+          'Let practice become simple: sitting, hearing, breathing. If you remove headphones later, keep the same ear.',
         subtext:
-          'You heard what was here. That is enough.',
+          'Carry quiet listening outward.',
         durationSeconds: 50,
         breathingPace: 'natural',
         keyConcept: 'Rest',

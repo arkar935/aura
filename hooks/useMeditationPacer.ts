@@ -225,7 +225,11 @@ export function useMeditationPacer({
   }, [isOpen, viewMode, isPaused, targetSessionMinutes, goToNextStep]);
 
   // Start / Open Session
-  const openSession = useCallback(async (moduleId?: string, initialMode: MeditationViewMode = 'practice') => {
+  const openSession = useCallback(async (
+    moduleId?: string,
+    initialMode: MeditationViewMode = 'practice',
+    options?: { targetSessionMinutes?: number | null }
+  ) => {
     if (moduleId) {
       setSelectedModuleId(moduleId);
     }
@@ -235,7 +239,11 @@ export function useMeditationPacer({
     setViewMode(initialMode);
     setIsPaused(true);
     setHasBegun(false);
-    setTargetSessionMinutes(5);
+    const minutes =
+      options && 'targetSessionMinutes' in options
+        ? options.targetSessionMinutes ?? 5
+        : 5;
+    setTargetSessionMinutes(minutes);
     setIsOpen(true);
 
     if (initialMode === 'study') {
@@ -244,7 +252,8 @@ export function useMeditationPacer({
   }, [selectedModuleId]);
 
   const beginSit = useCallback(async () => {
-    setTargetSessionMinutes(5);
+    // Keep any restored / user-chosen session length; default only if unset
+    setTargetSessionMinutes(prev => (prev == null ? 5 : prev));
     setHasBegun(true);
     setIsPaused(false);
     setSoundscapeMode('relax');
@@ -282,6 +291,7 @@ export function useMeditationPacer({
   return {
     isOpen,
     viewMode,
+    selectedModuleId,
     currentModule,
     currentStep,
     currentStepIndex,
