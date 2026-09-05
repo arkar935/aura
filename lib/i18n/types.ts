@@ -77,6 +77,7 @@ export interface TranslationDictionary {
     stayingAwake: string;
     /** iOS: honest note about app-switch / lock audio limits */
     backgroundAudioHint: string;
+    tracker: string;
   };
   common: {
     play: string;
@@ -299,6 +300,42 @@ export interface TranslationDictionary {
     sprint45_15: string;
     micro20_5: string;
   };
+  tracker: {
+    title: string;
+    subtitle: string;
+    working: string;
+    personal: string;
+    start: string;
+    pause: string;
+    resume: string;
+    stopSave: string;
+    softGoal: string;
+    goalOpen: string;
+    goalLabel: string;
+    minSuffix: string;
+    statusIdle: string;
+    statusRunning: string;
+    statusPaused: string;
+    insights: string;
+    today: string;
+    thisWeek: string;
+    recent: string;
+    noSessions: string;
+    notifyTitle: string;
+    notifyEnable: string;
+    notifyDisable: string;
+    notifyOn: string;
+    notifyOff: string;
+    notifyDenied: string;
+    notifyUnsupported: string;
+    goalCompleteTitle: string;
+    goalCompleteBodyWorking: string;
+    goalCompleteBodyPersonal: string;
+    chipRunning: string;
+    intervalPhaseNotify: string;
+    intervalDoneNotify: string;
+  };
+
   meditation: {
     headerTitle: string;
     headerSubtitle: string;

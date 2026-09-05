@@ -14,6 +14,7 @@ import {
   INTERVAL_RATIO_PRESETS,
 } from '@/lib/audio/intervalPresets';
 import { useProgressionStore } from '@/lib/progression/store';
+import { showLocalNotification } from '@/hooks/useLocalNotify';
 
 interface UseFocusIntervalProps {
   engine: AudioEngine | null;
@@ -189,6 +190,11 @@ export function useFocusInterval({
         `Transitioned to ${restPresetRef.current.name} · Ambient Rest for ${curConfig.restMinutes}m`,
         'rest'
       );
+      showLocalNotification(
+        'Aura · interval',
+        `Focus ${curConfig.workMinutes}m complete · rest ${curConfig.restMinutes}m`,
+        'aura-focus-interval'
+      );
 
       // Record to progression store
       try {
@@ -222,6 +228,11 @@ export function useFocusInterval({
           `All ${curConfig.targetCycles} Focus Intervals Complete!`,
           `Great work. Enjoy continued open ambient synthesis.`,
           'work'
+        );
+        showLocalNotification(
+          'Aura · intervals complete',
+          `All ${curConfig.targetCycles} focus intervals finished.`,
+          'aura-focus-interval-done'
         );
         return;
       }

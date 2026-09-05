@@ -61,6 +61,10 @@ Each mode sets a carrier pitch and a beat frequency (the difference between left
 
 `X` opens the mixer: master gain, binaural carrier and beat, noise type and level, harmonic drone, filter cutoff, granular sub-layer, spatial drift, and a quiet nature layer. You can record a mix in the browser and download it.
 
+### Time tracker
+
+Menu → Session → Time (or `T`): Working / Personal timer with soft goals, local insights, and optional browser notifications. Data stays on-device.
+
 ### Circadian
 
 `B` shows a 24-hour energy curve from the wake and sleep times you set (`E`). It suggests a mode for the current hour. It is a schedule overlay, not a medical circadian assessment.
@@ -81,6 +85,7 @@ Each mode sets a carrier pitch and a beat frequency (the difference between left
 | E | Wake / sleep times |
 | A | Local practice history |
 | I | Work / rest interval |
+| T | Time tracker |
 | V | Visualizer |
 | W | Weather texture |
 | M | Mute |
@@ -101,6 +106,21 @@ Install Aura to the Home Screen (standalone) for the best phone experience. Afte
 Safari can still **hard-suspend the AudioContext** while a standalone PWA is fully backgrounded (app switch), after a long lock, or when another app takes audio focus. Because the MediaStreamDestination is fed by that same AudioContext, the stream MediaElement goes silent too when the context is suspended — this is a platform limit, not a missing Play wiring bug.
 
 What we ship is best-effort: Media Session + silent keep-alive + MediaElement stream routing. If the soundscape stops after an app switch, return to Aura and tap **Play** (or use Control Center play) to resume. The studio UI shows a short EN/MY note on iPhone about this.
+
+
+## Time tracker
+
+Working and Personal lanes with Start / Pause / Resume / Stop & save. Soft goals (25 / 50 / 90 minutes or open). Active session and history stay in `localStorage` and self-heal from wall clock after refresh, kill, or background — no account.
+
+Local notifications (optional): enable from the tracker panel (user gesture). When a soft goal completes — or a work/rest interval phase ends — Aura may show a browser Notification if permission was granted.
+
+### Honest notification limits
+
+- Desktop browsers generally support the Notification API when the site is open or installed.
+- **iOS Safari / Home Screen PWAs:** local Notification support is limited or unavailable depending on iOS version; there is no push server or FCM in Aura. The timer still runs and self-heals; treat alerts as best-effort.
+- Permission is requested only when you tap **Enable** — never on page load.
+
+Open from Studio **Menu → Session → Time**, the idle-card chip, or keyboard `T`.
 
 ## Privacy
 

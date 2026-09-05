@@ -15,6 +15,9 @@ import { SessionTimer } from '@/components/controls/SessionTimer';
 import { AudioMixerDrawer } from '@/components/controls/AudioMixerDrawer';
 import { ShortcutsModal } from '@/components/controls/ShortcutsModal';
 import { FocusIntervalModal } from '@/components/controls/FocusIntervalModal';
+import { TimeTrackerPanel, TimeTrackerChip } from '@/components/tracker/TimeTrackerPanel';
+import { useTimeTracker } from '@/hooks/useTimeTracker';
+import { formatElapsed, TrackerLane } from '@/lib/tracker/store';
 import { EnergyCurveGraph } from '@/components/bio/EnergyCurveGraph';
 import { CircadianSettingsModal } from '@/components/bio/CircadianSettingsModal';
 import { SessionAnalyticsModal } from '@/components/analytics/SessionAnalyticsModal';
@@ -50,6 +53,7 @@ import {
   X,
   Layers,
   Plus,
+  Timer,
 } from 'lucide-react';
 import { usePwaInstall } from '@/hooks/usePwaInstall';
 import { isIosDevice } from '@/lib/audio/iosDetect';
@@ -255,9 +259,28 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
     state,
   ]);
 
+
+  const [isTrackerOpen, setIsTrackerOpen] = useState(false);
+
+  const goalCompleteBody = useCallback(
+    (lane: TrackerLane, minutes: number) => {
+      const template =
+        lane === 'working'
+          ? t.tracker.goalCompleteBodyWorking
+          : t.tracker.goalCompleteBodyPersonal;
+      return template.replace('{minutes}', String(minutes));
+    },
+    [t.tracker.goalCompleteBodyWorking, t.tracker.goalCompleteBodyPersonal]
+  );
+
+  const tracker = useTimeTracker({
+    goalCompleteTitle: t.tracker.goalCompleteTitle,
+    goalCompleteBody,
+  });
+
   const sitActive =
     meditationPacer.isOpen && meditationPacer.hasBegun && !meditationPacer.isPaused;
-  const keepAwake = state.isPlaying || sitActive;
+  const keepAwake = state.isPlaying || sitActive || tracker.isRunning;
   const { held: wakeLockHeld } = useWakeLock(keepAwake);
 
   const mediaArtist = sitActive
@@ -302,6 +325,8 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
         setIsAnalyticsOpen(prev => !prev);
       } else if (e.key.toLowerCase() === 'i') {
         focusInterval.setIsConfigModalOpen(prev => !prev);
+      } else if (e.key.toLowerCase() === 't') {
+        setIsTrackerOpen(prev => !prev);
       }
     };
     window.addEventListener('keydown', handleGlobalKey);
@@ -483,6 +508,15 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
                       className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
                     >
                       <BarChart3 className="w-4 h-4" /> {t.chrome.analytics}
+                    </button>
+                    <button
+                      onClick={() => { setMobileMenuOpen(false); setIsTrackerOpen(true); }}
+                      className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center gap-2"
+                    >
+                      <Timer className="w-4 h-4" />
+                      {tracker.isRunning
+                        ? `${t.chrome.tracker} ${formatElapsed(tracker.elapsedMs)}`
+                        : t.chrome.tracker}
                     </button>
                   </div>
                 </div>
@@ -738,6 +772,11 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
                     <p className="text-sm font-medium text-black dark:text-white">{t.chrome.idleTitle}</p>
                     <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">{t.chrome.idleHint}</p>
                   </div>
+                  <TimeTrackerChip
+                    onOpen={() => setIsTrackerOpen(true)}
+                    isRunning={tracker.isRunning}
+                    elapsedLabel={tracker.isRunning ? formatElapsed(tracker.elapsedMs) : undefined}
+                  />
                   {showContinue && continueLabel && (
                     <div className="pt-1 border-t border-black/8 dark:border-white/8 space-y-2">
                       <button
@@ -1001,6 +1040,12 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
       <SessionAnalyticsModal
         isOpen={isAnalyticsOpen}
         onClose={() => setIsAnalyticsOpen(false)}
+      />
+
+      <TimeTrackerPanel
+        isOpen={isTrackerOpen}
+        onClose={() => setIsTrackerOpen(false)}
+        tracker={tracker}
       />
 
       <FocusIntervalModal
