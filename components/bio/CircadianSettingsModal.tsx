@@ -109,7 +109,7 @@ export function CircadianSettingsModal({
           {/* Schedule Presets Grid */}
           <div className="mt-5">
             <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block mb-2">
-              [SCHEDULE PRESETS]
+              {isBurmese ? 'အချိန်ဇယား ပုံစံများ' : 'Schedule Presets'}
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-zinc-200 dark:bg-white/10 border border-zinc-200 dark:border-white/10">
               {PRESET_SCHEDULES.map(preset => {
@@ -173,12 +173,12 @@ export function CircadianSettingsModal({
           {/* Real-time Telemetry Summary */}
           <div className="mt-4 p-3 bg-zinc-50 dark:bg-black border border-black/5 dark:border-white/5 flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
             <div>
-              <span className="text-[10px] text-zinc-500 uppercase tracking-widest block">RHYTHM</span>
+              <span className="text-[10px] text-zinc-500 uppercase tracking-widest block">{isBurmese ? 'စည်းချက်' : 'Rhythm'}</span>
               <span className="text-black dark:text-white font-medium">{chronotype}</span>
             </div>
             <div className="text-right">
-              <span className="text-[10px] text-zinc-500 uppercase tracking-widest block">SLEEP WINDOW</span>
-              <span className="text-black dark:text-white font-medium">{sleepDurationHours}h window</span>
+              <span className="text-[10px] text-zinc-500 uppercase tracking-widest block">{isBurmese ? 'အိပ်စက်ချိန်' : 'Sleep Window'}</span>
+              <span className="text-black dark:text-white font-medium">{sleepDurationHours} {isBurmese ? 'နာရီ' : 'h'}</span>
             </div>
           </div>
 

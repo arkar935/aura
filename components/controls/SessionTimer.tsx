@@ -165,11 +165,11 @@ export function SessionTimer({
                   {focusInterval.intervalState.isActive
                     ? isIntervalWork
                       ? isBurmese
-                        ? 'အာရုံစူးစိုက်ချိန် (WORK)'
-                        : 'FOCUS INTERVAL (WORK)'
+                        ? 'အာရုံစိုက်ချိန်'
+                        : 'Focus'
                       : isBurmese
-                      ? 'စိတ်အေးလက်အေး အနားယူချိန် (REST)'
-                      : 'AMBIENT REST (RECOVERY)'
+                      ? 'အနားယူချိန်'
+                      : 'Rest'
                     : isBurmese
                     ? 'အသင့်'
                     : 'Ready'}
@@ -184,8 +184,8 @@ export function SessionTimer({
                     }`}
                   >
                     {isIntervalWork
-                      ? `${focusInterval.config.workMinutes}M WORK`
-                      : `${focusInterval.config.restMinutes}M REST`}
+                      ? `${focusInterval.config.workMinutes}m ${isBurmese ? 'အလုပ်' : 'work'}`
+                      : `${focusInterval.config.restMinutes}m ${isBurmese ? 'အနား' : 'rest'}`}
                   </span>
                 )}
 
@@ -218,13 +218,19 @@ export function SessionTimer({
             <div className="flex justify-between text-[10px] text-zinc-500">
               <span>
                 {focusInterval.intervalState.isActive
-                  ? `${Math.round(intervalProgress)}% ELAPSED`
-                  : 'AUTOFADE TRANSITIONS'}
+                  ? `${Math.round(intervalProgress)}%`
+                  : isBurmese
+                  ? 'အလိုအလျောက် အသံကူးပြောင်းမှု'
+                  : 'Gentle transitions'}
               </span>
               <span>
                 {isIntervalWork
-                  ? `NEXT: REST (${focusInterval.config.restMinutes}M)`
-                  : `NEXT: FOCUS (${focusInterval.config.workMinutes}M)`}
+                  ? isBurmese
+                    ? `နောက်: အနား (${focusInterval.config.restMinutes} မိနစ်)`
+                    : `Next: Rest (${focusInterval.config.restMinutes}m)`
+                  : isBurmese
+                    ? `နောက်: အလုပ် (${focusInterval.config.workMinutes} မိနစ်)`
+                    : `Next: Focus (${focusInterval.config.workMinutes}m)`}
               </span>
             </div>
             <div className="w-full h-1.5 bg-zinc-200 dark:bg-zinc-800 border border-black/5 dark:border-white/5 overflow-hidden">
@@ -273,12 +279,12 @@ export function SessionTimer({
               {focusInterval.intervalState.isRunning ? (
                 <>
                   <Pause className="w-3.5 h-3.5 fill-current" />
-                  <span>PAUSE</span>
+                  <span>{isBurmese ? 'ရပ်မည်' : 'Pause'}</span>
                 </>
               ) : (
                 <>
                   <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>{focusInterval.intervalState.isActive ? 'RESUME' : 'START'}</span>
+                  <span>{focusInterval.intervalState.isActive ? (isBurmese ? 'ဆက်မည်' : 'Resume') : (isBurmese ? 'စတင်မည်' : 'Start')}</span>
                 </>
               )}
             </button>
@@ -287,7 +293,7 @@ export function SessionTimer({
             {focusInterval.intervalState.isActive && (
               <button
                 onClick={focusInterval.skipPhase}
-                title="Skip to Next Phase (Work ↔ Rest)"
+                title={isBurmese ? 'နောက်တစ်ဆင့်သို့ ကူးမည်' : 'Skip phase'}
                 className="p-2 bg-zinc-50 hover:bg-zinc-100 dark:bg-black dark:hover:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-700 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors flex items-center justify-center"
               >
                 <SkipForward className="w-3.5 h-3.5" />
@@ -298,7 +304,7 @@ export function SessionTimer({
             {focusInterval.intervalState.isActive && (
               <button
                 onClick={focusInterval.resetCurrentPhase}
-                title="Reset Phase Timer"
+                title={isBurmese ? 'အချိန် ပြန်စမည်' : 'Reset phase'}
                 className="p-2 bg-zinc-50 hover:bg-zinc-100 dark:bg-black dark:hover:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-700 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors flex items-center justify-center"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -322,8 +328,8 @@ export function SessionTimer({
                       ? 'အချိန်အကန့်အသတ်မဲ့'
                       : 'Continuous'
                     : isBurmese
-                    ? 'အချိန်မှတ်စက်'
-                      : 'Chronometer'}
+                    ? 'အချိန်မှတ်'
+                    : 'Timer'}
                 </span>
                 {timer.isRunning && (
                   <span className="text-[9px] font-mono px-1.5 py-0.2 bg-black dark:bg-white text-white dark:text-black font-semibold uppercase">

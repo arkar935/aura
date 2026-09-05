@@ -28,7 +28,7 @@ interface SessionAnalyticsModalProps {
 }
 
 export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModalProps) {
-  const { isBurmese } = useLanguage();
+  const { t, isBurmese } = useLanguage();
   const {
     totalSessions,
     totalMinutes,
@@ -206,45 +206,45 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="p-3.5 bg-zinc-50 dark:bg-black border border-black/10 dark:border-white/10 flex flex-col justify-between">
                   <div className="flex items-center justify-between text-zinc-500">
-                    <span className="text-[10px] uppercase tracking-wider font-mono">TOTAL TIME</span>
+                    <span className="text-sm font-medium">{isBurmese ? 'စုစုပေါင်း အချိန်' : 'Total time'}</span>
                     <Clock className="w-3.5 h-3.5" />
                   </div>
                   <div className="mt-2">
-                    <div className="text-xl font-bold tracking-tight">{analyticsStats.totalMins} <span className="text-xs font-normal text-zinc-500">mins</span></div>
-                    <div className="text-[10px] text-zinc-500 mt-0.5">{totalSessions} sessions</div>
+                    <div className="text-xl font-bold tracking-tight">{analyticsStats.totalMins} <span className="text-xs font-normal text-zinc-500">{isBurmese ? 'မိနစ်' : 'mins'}</span></div>
+                    <div className="text-[10px] text-zinc-500 mt-0.5">{totalSessions} {isBurmese ? 'ကြိမ် ပြီးမြောက်' : 'sessions'}</div>
                   </div>
                 </div>
 
                 <div className="p-3.5 bg-zinc-50 dark:bg-black border border-black/10 dark:border-white/10 flex flex-col justify-between">
                   <div className="flex items-center justify-between text-zinc-500">
-                    <span className="text-sm text-zinc-500">Streak</span>
+                    <span className="text-sm font-medium">{isBurmese ? 'ဆက်တိုက်ရက်များ' : 'Streak'}</span>
                     <Clock className="w-3.5 h-3.5 text-zinc-500" />
                   </div>
                   <div className="mt-2">
-                    <div className="text-xl font-bold tracking-tight text-amber-600 dark:text-amber-400">{analyticsStats.streak} <span className="text-xs font-normal text-zinc-500">days</span></div>
-                    <div className="text-[10px] text-zinc-500 mt-0.5">Consecutive days</div>
+                    <div className="text-xl font-bold tracking-tight text-amber-600 dark:text-amber-400">{analyticsStats.streak} <span className="text-xs font-normal text-zinc-500">{isBurmese ? 'ရက်' : 'days'}</span></div>
+                    <div className="text-[10px] text-zinc-500 mt-0.5">{isBurmese ? 'ဆက်တိုက် ထိုင်မှု' : 'Consecutive days'}</div>
                   </div>
                 </div>
 
                 <div className="p-3.5 bg-zinc-50 dark:bg-black border border-black/10 dark:border-white/10 flex flex-col justify-between">
                   <div className="flex items-center justify-between text-zinc-500">
-                    <span className="text-sm text-zinc-500">Stage</span>
+                    <span className="text-sm font-medium">{isBurmese ? 'အဆင့်' : 'Stage'}</span>
                     <CheckCircle2 className="w-3.5 h-3.5 text-zinc-500" />
                   </div>
                   <div className="mt-2">
-                    <div className="text-xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400">Stage {currentStage}</div>
-                    <div className="text-[10px] text-zinc-500 mt-0.5">{leavesCount} Bodhi leaves</div>
+                    <div className="text-xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400">{isBurmese ? `အဆင့် ${currentStage}` : `Stage ${currentStage}`}</div>
+                    <div className="text-[10px] text-zinc-500 mt-0.5">{leavesCount} {isBurmese ? 'ဗောဓိရွက်' : 'Bodhi leaves'}</div>
                   </div>
                 </div>
 
                 <div className="p-3.5 bg-zinc-50 dark:bg-black border border-black/10 dark:border-white/10 flex flex-col justify-between">
                   <div className="flex items-center justify-between text-zinc-500">
-                    <span className="text-[10px] uppercase tracking-wider font-mono">AVG DURATION</span>
+                    <span className="text-sm font-medium">{isBurmese ? 'ပျမ်းမျှ ကြာချိန်' : 'Average sit'}</span>
                     <TrendingUp className="w-3.5 h-3.5 text-sky-500" />
                   </div>
                   <div className="mt-2">
-                    <div className="text-xl font-bold tracking-tight">{analyticsStats.avgMins} <span className="text-xs font-normal text-zinc-500">min/session</span></div>
-                    <div className="text-[10px] text-zinc-500 mt-0.5">{isBurmese ? 'ပျမ်းမျှ ကြာချိန်' : 'Average sit'}</div>
+                    <div className="text-xl font-bold tracking-tight">{analyticsStats.avgMins} <span className="text-xs font-normal text-zinc-500">{isBurmese ? 'မိနစ်/အကြိမ်' : 'min/session'}</span></div>
+                    <div className="text-[10px] text-zinc-500 mt-0.5">{isBurmese ? 'ပျမ်းမျှ ထိုင်ချိန်' : 'Average sit'}</div>
                   </div>
                 </div>
               </div>
@@ -255,18 +255,18 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                   <div className="flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-emerald-500" />
                     <span className="text-xs uppercase font-semibold tracking-wider">
-                      35-DAY PRACTICE CALENDAR
+                      {isBurmese ? '၃၅ ရက် လေ့ကျင့်မှု ပြကွက်' : '35-day practice calendar'}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 text-[10px] font-mono text-zinc-500">
-                    <span>LESS</span>
+                    <span>{isBurmese ? 'နည်း' : 'Less'}</span>
                     <div className="flex gap-1 items-center">
                       <div className="w-3 h-3 bg-zinc-200 dark:bg-zinc-900 border border-black/5 dark:border-white/5" />
                       <div className="w-3 h-3 bg-emerald-300 dark:bg-emerald-950/80 border border-emerald-500/30" />
                       <div className="w-3 h-3 bg-emerald-500 dark:bg-emerald-700/80 border border-emerald-500/50" />
                       <div className="w-3 h-3 bg-emerald-600 dark:bg-emerald-400 border border-emerald-400" />
                     </div>
-                    <span>MORE</span>
+                    <span>{isBurmese ? 'များ' : 'More'}</span>
                   </div>
                 </div>
 
@@ -311,16 +311,16 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                   <div className="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
                     <span className="text-xs uppercase font-semibold tracking-wider flex items-center gap-1.5">
                       <Layers className="w-3.5 h-3.5 text-zinc-500" />
-                      TRADITIONS
+                      {isBurmese ? 'အစဉ်အလာများ' : 'Traditions'}
                     </span>
-                    <span className="text-[10px] font-mono text-zinc-500">{journalEntries.length} SESSIONS</span>
+                    <span className="text-[10px] font-mono text-zinc-500">{journalEntries.length} {isBurmese ? 'ကြိမ်' : 'SESSIONS'}</span>
                   </div>
 
                   <div className="space-y-2.5 text-xs">
                     <div>
                       <div className="flex justify-between text-[11px] mb-1">
-                        <span className="font-semibold">Zen Shikantaza (Just Sitting)</span>
-                        <span className="text-zinc-500 font-mono">{analyticsStats.zenCount} sessions</span>
+                        <span className="font-semibold">{isBurmese ? 'ဆိုတို ဇင် (ထိုင်ရုံသက်သက်)' : 'Zen Shikantaza (Just Sitting)'}</span>
+                        <span className="text-zinc-500 font-mono">{analyticsStats.zenCount} {isBurmese ? 'ကြိမ်' : 'sessions'}</span>
                       </div>
                       <div className="w-full h-2 bg-zinc-200 dark:bg-zinc-800">
                         <div
@@ -332,8 +332,8 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
 
                     <div>
                       <div className="flex justify-between text-[11px] mb-1">
-                        <span className="font-semibold">Myanmar Theravada (Sati & Samatha)</span>
-                        <span className="text-zinc-500 font-mono">{analyticsStats.theraCount} sessions</span>
+                        <span className="font-semibold">{isBurmese ? 'မြန်မာ ထေရဝါဒ (သတိနှင့် သမထ)' : 'Myanmar Theravada (Sati & Samatha)'}</span>
+                        <span className="text-zinc-500 font-mono">{analyticsStats.theraCount} {isBurmese ? 'ကြိမ်' : 'sessions'}</span>
                       </div>
                       <div className="w-full h-2 bg-zinc-200 dark:bg-zinc-800">
                         <div
@@ -345,8 +345,8 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
 
                     <div>
                       <div className="flex justify-between text-[11px] mb-1">
-                        <span className="font-semibold">Open Acoustic & Soundscape</span>
-                        <span className="text-zinc-500 font-mono">{analyticsStats.secularCount} sessions</span>
+                        <span className="font-semibold">{isBurmese ? 'တိတ်ဆိတ်သော အသံ' : 'Open Acoustic & Soundscape'}</span>
+                        <span className="text-zinc-500 font-mono">{analyticsStats.secularCount} {isBurmese ? 'ကြိမ်' : 'sessions'}</span>
                       </div>
                       <div className="w-full h-2 bg-zinc-200 dark:bg-zinc-800">
                         <div
@@ -363,22 +363,24 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                   <div className="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
                     <span className="text-xs uppercase font-semibold tracking-wider flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                      SESSION RHYTHM
+                      {isBurmese ? 'လေ့ကျင့်မှု စည်းချက်' : 'Session rhythm'}
                     </span>
-                    <span className="text-[10px] font-mono text-emerald-500 uppercase">STEADY</span>
+                    <span className="text-[10px] font-mono text-emerald-500 uppercase">{isBurmese ? 'တည်ငြိမ်' : 'STEADY'}</span>
                   </div>
 
                   <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">
-                    Sessions are spaced across early morning and evening hours, matching a natural daily rhythm.
+                    {isBurmese
+                      ? 'နံနက်စောစောနှင့် ညနေပိုင်းများတွင် သဘာဝနေ့စဉ်စည်းချက်အတိုင်း မှန်မှန်လေ့ကျင့်ထားသည်။'
+                      : 'Sessions are spaced across early morning and evening hours, matching a natural daily rhythm.'}
                   </p>
 
                   <div className="grid grid-cols-2 gap-2 pt-1 text-xs font-mono">
                     <div className="p-2 bg-white dark:bg-zinc-950 border border-black/5 dark:border-white/5">
-                      <span className="text-[9px] text-zinc-500 uppercase block">Circadian Match</span>
+                      <span className="text-[9px] text-zinc-500 uppercase block">{isBurmese ? 'နေ့စဉ်စည်းချက် ကိုက်ညီမှု' : 'Circadian Match'}</span>
                       <strong className="text-emerald-500 text-sm">96.4%</strong>
                     </div>
                     <div className="p-2 bg-white dark:bg-zinc-950 border border-black/5 dark:border-white/5">
-                      <span className="text-[9px] text-zinc-500 uppercase block">Calm Baseline</span>
+                      <span className="text-[9px] text-zinc-500 uppercase block">{isBurmese ? 'တည်ငြိမ်မှု အဆင့်' : 'Calm Baseline'}</span>
                       <strong className="text-black dark:text-white text-sm">4.8 / 5.0</strong>
                     </div>
                   </div>
@@ -390,7 +392,7 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="text-xs uppercase font-semibold tracking-wider">
-                      HISTORICAL LOGS ({filteredEntries.length})
+                      {isBurmese ? `လတ်တလော မှတ်တမ်းများ (${filteredEntries.length})` : `HISTORICAL LOGS (${filteredEntries.length})`}
                     </span>
                   </div>
 
@@ -404,7 +406,7 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                           : 'text-zinc-500 hover:text-black dark:hover:text-white'
                       }`}
                     >
-                      ALL
+                      {isBurmese ? 'အားလုံး' : 'ALL'}
                     </button>
                     <button
                       onClick={() => setFilterTradition('zen')}
@@ -414,7 +416,7 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                           : 'text-zinc-500 hover:text-black dark:hover:text-white'
                       }`}
                     >
-                      ZEN
+                      {isBurmese ? 'ဇင်' : 'ZEN'}
                     </button>
                     <button
                       onClick={() => setFilterTradition('theravada')}
@@ -424,7 +426,7 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                           : 'text-zinc-500 hover:text-black dark:hover:text-white'
                       }`}
                     >
-                      THERAVADA
+                      {isBurmese ? 'ထေရဝါဒ' : 'THERAVADA'}
                     </button>
                     <button
                       onClick={() => setFilterTradition('secular')}
@@ -434,14 +436,16 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                           : 'text-zinc-500 hover:text-black dark:hover:text-white'
                       }`}
                     >
-                      SECULAR
+                      {isBurmese ? 'အသံ' : 'SECULAR'}
                     </button>
                   </div>
                 </div>
 
                 {filteredEntries.length === 0 ? (
                   <div className="p-8 text-center bg-zinc-50 dark:bg-black border border-black/10 dark:border-white/10 text-xs text-zinc-500">
-                    No session logs found for this filter. Complete a meditation or soundscape session to record data.
+                    {isBurmese
+                      ? 'ဤစစ်ထုတ်မှုအတွက် မှတ်တမ်း မရှိသေးပါ။ ထိုင်ရှုမှတ်မှု ပြီးမြောက်ပါက ဤနေရာတွင် မှတ်တမ်းပေါ်လာပါမည်။'
+                      : 'No session logs found for this filter. Complete a meditation or soundscape session to record data.'}
                   </div>
                 ) : (
                   <div className="space-y-2">
@@ -475,7 +479,7 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                         <div className="flex items-center gap-4 text-xs font-mono text-zinc-500">
                           <div className="flex items-center gap-1">
                             <Clock className="w-3 h-3 text-zinc-400" />
-                            <span>{entry.durationMinutes} mins</span>
+                            <span>{entry.durationMinutes} {isBurmese ? 'မိနစ်' : 'mins'}</span>
                           </div>
                           <span>{new Date(entry.timestamp).toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>
                         </div>
@@ -489,13 +493,13 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
             {/* Footer */}
             <div className="p-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between bg-zinc-50 dark:bg-black">
               <span className="text-[10px] text-zinc-500 font-mono">
-                DATA STORED IN LOCALSTORAGE · NO CLOUD TELEMETRY
+                {isBurmese ? 'ဤစက်ပေါ်တွင်သာ သိမ်းဆည်းသည် · ခြေရာခံခြင်း မရှိ' : 'DATA STORED IN LOCALSTORAGE · NO CLOUD TELEMETRY'}
               </span>
               <button
                 onClick={onClose}
                 className="min-h-[38px] px-6 py-1.5 bg-black dark:bg-white text-white dark:text-black text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition-opacity"
               >
-                CLOSE ANALYTICS
+                {t.common.close}
               </button>
             </div>
           </motion.div>

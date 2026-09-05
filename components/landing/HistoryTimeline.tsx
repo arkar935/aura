@@ -179,7 +179,7 @@ function SceneTransmission({ index, isBurmese }: SceneProps) {
           </h3>
           <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-light leading-relaxed">
             {isBurmese
-              ? 'ဗောဓိဓမ္မသည် ရှောင်လင်၌ နံရံကို ၉ နှစ် ရှုထိုင်ကာ “ထိုင်ရုံသက်သက်” ကို စတင်ခဲ့သည်။'
+              ? 'ဗောဓိဓမ္မသည် ရှောင်လင်၌ နံရံကို ၉ နှစ် မျက်နှာမူ ထိုင်ရှုမှတ်ခဲ့သည် — အခြား မည်သည့်နေရာသို့မျှ ရောက်ရန်မရှိ၊ ထိုင်ရုံသက်သက်။'
               : 'Bodhidharma sits nine years before a wall at Shaolin — just sitting, nowhere else to get to.'}
           </p>
         </div>
@@ -405,7 +405,7 @@ function ScenePreservation({ index, isBurmese }: SceneProps) {
           </h3>
           <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-light leading-relaxed">
             {isBurmese
-              ? 'မင်းတုန်းမင်းလက်ထက် ပိဋကတ်ကို ကျောက်ပေါ် ရေးထိုးခဲ့သည်။'
+              ? 'မင်းတုန်းမင်းလက်ထက် ပိဋကတ်တော်ကို ကုသိုလ်တော်၌ ကျောက်ထက် အက္ခရာ တင်ခဲ့သည်။'
               : 'Under King Mindon, the Pāli Tipiṭaka was carved in stone at Kuthodaw.'}
           </p>
         </div>
@@ -608,12 +608,12 @@ function SceneSynthesis({ index, isBurmese }: SceneProps) {
           </div>
           <h3 className="text-xl sm:text-2xl font-serif italic text-black dark:text-white font-medium">
             {isBurmese
-              ? 'တရားရှုမှတ်မှုနှင့် အသံကို အတူတကွ'
+              ? 'တရားရှုမှတ်မှုနှင့် တိတ်ဆိတ်သော အသံ'
               : 'Practice and sound, together'}
           </h3>
           <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-light leading-relaxed">
             {isBurmese
-              ? 'ဗောဓိပင်ရိပ်၊ သမာဓိနှင့် ဝိပဿနာကို ဤစက်ပေါ်တွင် တိုက်ရိုက်ထွက်သော အသံနှင့် ပေါင်းစပ်ထားသည်။'
+              ? 'ဗောဓိရွက်မှ စတင်ကာ ဤစက်ပေါ်တွင် တိုက်ရိုက် ထွက်ပေါ်လာသော အသံ — လှိုင်းသံ၊ အခြေခံသံ နှင့် နေ့ည စည်းချက်တို့ အတူတကွ ရှိနေသည်။'
               : 'Quiet practice drawn in a Bodhi leaf, then as live sound on this device — noise, tone, and a day-night rhythm you can hear.'}
           </p>
         </div>
@@ -681,12 +681,12 @@ export function HistoryTimeline() {
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif italic text-black dark:text-white font-medium mb-4">
             {isBurmese
-              ? 'မျိုးဆက် နှစ်ခု၏ လမ်းကြောင်း'
+              ? 'အစဉ်အလာ နှစ်ခု၊ တူညီသော လမ်းကြောင်း'
               : 'Two lineages, one path'}
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
             {isBurmese
-              ? 'ဗောဓိဓမ္မ၏ နံရံရှုထိုင်မှုမှ ကုသိုလ်တော် ကျောက်စာရုံအထိ — ယနေ့ အသံနှင့် ပေါင်းစည်းသည်။'
+              ? 'ဗောဓိဓမ္မ၏ နံရံရှုထိုင်မှုမှ ကုသိုလ်တော် ကျောက်စာတော်များအထိ — ဤနေရာတွင် တိတ်ဆိတ်သော အသံနှင့် ဆုံတွေ့သည်။'
               : 'From Bodhidharma’s wall-gazing to the Kuthodaw marble canon — meeting quiet sound here.'}
           </p>
         </div>

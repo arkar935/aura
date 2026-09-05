@@ -20,34 +20,34 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       title: 'Phenomenology of the Breath: Shikantaza vs. Mahāsi Noting',
       subtitle: 'The Non-Dual Horizon of Dōgen vs. The Analytical Precision of the Mahāsatipaṭṭhāna Sutta',
       overview:
-        'Meditation upon the breath represents the primary gateway in both Buddhist traditions, yet their epistemological approaches diverge radically. Zen treats the breath not as an object to be monitored by a subject, but as the natural manifestation of inherent Buddha-nature. Myanmar Theravada treats the breath as a dynamic tactile aggregate of the wind element (vayo-dhātu), to be systematically noted to dismantle the illusion of a solid self.',
+        'The breath is a foundational doorway in both traditions, yet approached with distinct orientations. Sōtō Zen meets the breath not as an object to be monitored by a separate watcher, but as the natural expression of seated presence. Myanmar Theravada attends to the breath as tactile movement of the wind element (vāyo-dhātu), quietly noted to discern impermanence and release self-grasping.',
       zenPerspective: {
         traditionName: 'Sōtō Zen / Chan Buddhism',
         lineageOrigin: 'Eihei Dōgen (1200–1253 CE), Master Hongzhi Zhengjue, Master Baizhang Huaihai',
         coreConcept: 'Shikantaza (只管打坐) & Shinjin Datsuraku (身心脱落 — Dropping Body and Mind)',
         canonicalBasis: 'Fukanzazengi (Universal Guide to Zazen), Shōbōgenzō (Treasury of the True Dharma Eye), Sandōkai',
         practicalMethod:
-          'Sit in upright stillness. Do not count the breaths; do not fixate on the nostrils or the belly. Allow the breath to breathe itself. When thoughts arise, do not pursue them or push them away. Awareness is spacious, panoramic, and non-grasping. Zazen is not a method to attain enlightenment; sitting itself is the actualization of enlightenment (shusho itto).',
+          'Sit in upright stillness. Neither count the breath nor force attention on a single spot. Let the breath settle naturally. When thoughts arise, neither follow them nor turn them away. Awareness remains open and ungrasping. Zazen is not a means to acquire a future state; sitting itself is the actualization of realization (shushō-ittō).',
         philosophicalAim:
-          'Realization of Non-Duality (Advaya) and Original Enlightenment (Hongaku). The illusion of a meditator watching a breath collapses into unified reality.',
+          'Realization of non-duality and original wholeness. The divide between a meditator and an observed breath dissolves into undivided sitting.',
         primaryKeyTerms: [
           {
             term: 'Shikantaza',
             script: '只管打坐',
             transliteration: 'Shikan-taza',
-            definition: 'Nothing but precisely sitting; objectless, purposeless seated meditation.',
+            definition: 'Nothing but precisely sitting; objectless, open seated meditation.',
           },
           {
             term: 'Shinjin Datsuraku',
             script: '身心脱落',
             transliteration: 'Shinjin datsuraku',
-            definition: 'The casting off of body and mind; total liberation from self-grasping.',
+            definition: 'The casting off of body and mind; release from self-grasping.',
           },
           {
             term: 'Hishiryō',
             script: '非思量',
             transliteration: 'Hi-shiryō',
-            definition: 'Thinking of not-thinking; pure awareness beyond conceptual cognition.',
+            definition: 'Beyond thinking and not-thinking; clear awareness unfixated on thoughts.',
           },
         ],
         quotes: [
@@ -69,27 +69,27 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         coreConcept: 'Anāpānasati (Mindfulness of Breathing) & Nāmakaraṇa (Mental Noting of Vayo-dhātu)',
         canonicalBasis: 'Mahāsatipaṭṭhāna Sutta (Dīgha Nikāya 22), Anāpānasati Sutta (Majjhima Nikāya 118), Visuddhimagga',
         practicalMethod:
-          'Anchor attention firmly on the physical expansion and contraction of the abdomen caused by the breath. Mentally note "rising" from the start to the end of the expansion, and "falling" from the start to the end of contraction. If an itch, sound, thought, or sensation arises, turn awareness toward it, note it 2–3 times (e.g., "itching, itching", "thinking, thinking"), and immediately return to the primary anchor.',
+          'Anchor attention on the rise and fall of the abdomen with each breath. Mentally note “rising” through the duration of expansion, and “falling” through contraction. When a distinct sensation, sound, or thought appears, notice it briefly with a silent label (such as “touching” or “thinking”), then return directly to the rise and fall.',
         philosophicalAim:
-          'Systematic development of Momentary Concentration (Khanika Samādhi) to penetrate the Five Aggregates (Khandhas) and directly realize the Three Marks of Existence (Anicca, Dukkha, Anattā), culminating in the 16 Stages of Insight Knowledge (Vipassanā-ñāṇa).',
+          'Cultivation of momentary concentration (khaṇika samādhi) to discern the five aggregates and directly recognize the marks of impermanence, unsatisfactoriness, and non-self (anicca, dukkha, anattā).',
         primaryKeyTerms: [
           {
             term: 'Anāpānasati',
             script: 'အာနာပါနဿတိ',
             transliteration: 'Ānāpānasati',
-            definition: 'Mindfulness of in-and-out breathing; direct sensory tracking of breath dynamics.',
+            definition: 'Mindfulness of breathing; direct observation of the in-and-out breath.',
           },
           {
             term: 'Vayo-dhātu',
             script: 'ဝါယောဓာတ်',
             transliteration: 'Vāyo-dhātu',
-            definition: 'The Wind/Air element; the tactile qualities of pressure, movement, tension, and release.',
+            definition: 'The wind element; physical sensations of pressure, motion, tension, and release.',
           },
           {
             term: 'Sammasana-ñāṇa',
             script: 'သမ္မသနဉာဏ်',
             transliteration: 'Sammasana-ñāṇa',
-            definition: 'Knowledge of comprehension; discerning the momentary rise and fall of all sensations.',
+            definition: 'Knowledge of comprehension; clear discernment of the rising and passing of phenomena.',
           },
         ],
         quotes: [
@@ -107,19 +107,19 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       },
       comparativeSynthesis: {
         epistemologicalComparison:
-          'Where Myanmar Theravada employs high-resolution micro-analysis (deconstructing phenomena into distinct discrete temporal frames through active noting), Zen applies radical holistic synthesis (resting in the undivided field before the split of subject and object).',
+          'Where Myanmar Theravada attends to the discrete arrival and passing of sensations through silent noting, Sōtō Zen rests in the undivided field before subject and object separate.',
         convergentInsights: [
-          'Both reject intellectual rumination in favor of immediate, somatic direct experience in the present instant.',
-          'Both reveal that there is no independent, solid "soul" or "ego" controlling the respiratory mechanism.',
-          'Both establish unshakeable inner equanimity (Upekkhā / Upekkha) towards pleasant, unpleasant, and neutral physical feelings.',
+          'Both set aside intellectual rumination in favor of direct experience in the present moment.',
+          'Both recognize that no independent self directs or owns the breath.',
+          'Both cultivate equanimity (upekkhā) toward pleasant, unpleasant, and neutral bodily sensations.',
         ],
         divergentNuances: [
-          'Anchor vs. Field: Myanmar style uses a strict local anchor (the abdominal wall or nasal tip); Sōtō Zen drops the anchor into the entire bodily-environmental field.',
-          'Active Labeling vs. Wordless Presence: Mahāsi utilizes silent descriptive naming ("rising", "falling") as an energetic tether; Zen strictly avoids any secondary verbalization.',
-          'Linear Stages vs. Sudden Wholeness: Theravada maps a progressive staircase of 16 Vipassanā knowledges; Zen emphasizes that every single seated breath is complete in itself.',
+          'Anchor vs. Field: The Mahāsi approach begins with a specific physical anchor (the abdominal movement); Sōtō Zen opens to the whole bodily and environmental field.',
+          'Silent Labeling vs. Wordless Presence: Mahāsi practice uses light mental noting (“rising”, “falling”) to steady attention; Zen rests without secondary verbalization.',
+          'Progressive Stages vs. Immediate Wholeness: Theravada maps progressive stages of insight; Zen emphasizes that each seated breath is already complete.',
         ],
         scholarlyNote:
-          'Practitioners frequently discover that starting a meditation session with the Myanmar noting technique quickly cuts through mental agitation, creating the concentrated foundation upon which Zen objectless open awareness can naturally blossom.',
+          'Many practitioners find that gentle breath noting quiets mental turbulence, providing a steady foundation for open, objectless awareness.',
       },
     },
     practiceSteps: [
@@ -301,34 +301,34 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       title: 'Epistemology of Thought: The Mirror vs. The Stream',
       subtitle: 'Zen Non-Abiding (Wunian) compared to Theravada Phenomenological Decomposition',
       overview:
-        'When thoughts, emotions, and memories surge during meditation, how should the practitioner respond? Zen points directly to the pristine nature of the Mind itself—like a mirror that reflects mountains and rivers without being stained by them. Myanmar Theravada directs the practitioner to turn the laser of mindfulness onto the thought itself, noting its arising (uppāda), observing its instantaneous decay (bhaṅga), and recognizing that no thinker exists behind the thought.',
+        'When thoughts, emotions, and memories arise during sitting, how does the practitioner respond? Zen points to the clear nature of awareness itself—like a mirror that reflects forms without grasping or being stained by them. Myanmar Theravada meets the thought directly, noting its arising (uppāda), observing its passing (bhaṅga), and recognizing that no separate thinker stands behind it.',
       zenPerspective: {
         traditionName: 'Chan / Rinzai & Sōtō Zen Traditions',
         lineageOrigin: 'The Sixth Patriarch Huineng (638–713 CE), Master Linji Yixuan, Master Takuan Sōhō',
         coreConcept: 'Mushin (無心 — No-Mind), Wunian (無念 — No-Thought), & Apratiṣṭhita (Non-Abiding)',
         canonicalBasis: 'The Platform Sutra of Huineng, The Diamond Sutra (Vajracchedikā Prajñāpāramitā), The Heart Sutra',
         practicalMethod:
-          'Do not suppress thoughts; do not cling to thoughts. Let thoughts arise and vanish like clouds drifting across the blue sky. The sky is never harmed by clouds. Huineng declared: "To have thought while remaining free from thought is called No-Thought (Wunian). In the midst of all situations, the mind remains unattached."',
+          'Neither suppress thoughts nor cling to them. Allow thoughts to arise and pass like clouds drifting across an open sky. Huineng taught that no-thought (wunian) does not mean stopping mental activity, but remaining unattached and unentangled in the midst of all occurrences.',
         philosophicalAim:
-          'Direct realization of Emptiness (Śūnyatā) and Original Luminous Mind (Prabhāsvara-citta). Transcending conceptual dualism between thinker and thought.',
+          'Direct realization of emptiness (śūnyatā) and clarity of mind, setting down the dualism between thinker and thought.',
         primaryKeyTerms: [
           {
             term: 'Mushin',
             script: '無心',
             transliteration: 'Mu-shin / Wuxin',
-            definition: 'State of mind unaffected by emotion or conceptual bias; fluid, spontaneous, unfettered.',
+            definition: 'A clear, responsive state of mind free from conceptual clinging; fluid and unfixated.',
           },
           {
             term: 'Wunian',
             script: '無念',
             transliteration: 'Wu-nian',
-            definition: 'No-thought; awareness devoid of attachment and conceptual fabrication.',
+            definition: 'No-thought; awareness free from grasping and conceptual fabrication.',
           },
           {
             term: 'Fudōshin',
             script: '不動心',
             transliteration: 'Fu-dō-shin',
-            definition: 'Immovable mind; stability that is not rigid, but like flowing water.',
+            definition: 'Immovable mind; stability that is not rigid, but settled and unshaken.',
           },
         ],
         quotes: [
@@ -350,27 +350,27 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         coreConcept: 'Tilakkhaṇa (Three Characteristics): Anicca (Impermanence), Dukkha, & Anattā (Non-Self)',
         canonicalBasis: 'Abhidhamma Piṭaka (Dhammasaṅgaṇī & Paṭṭhāna), Mahāsatipaṭṭhāna Sutta (Cittānupassanā)',
         practicalMethod:
-          'Observe the mental event the instant it occurs. Note it precisely: "thinking, thinking", "remembering, remembering", "planning, planning". Observe that the thought is an ephemeral wave of consciousness (citta) with its mental factors (cetasikas). Note how it appears, lingers for a fraction of a second, and dissolves into nothingness. See that there is no "self" owning the thought.',
+          'Acknowledge each mental event as it arises with a calm mental note: “thinking”, “remembering”, or “planning”. Observe that a thought is an impermanent mental event (citta and cetasikas) that appears, holds for a moment, and dissolves. See directly that no independent self owns or authors the thought.',
         philosophicalAim:
-          'Cittānupassanā (Contemplation of the Mind). Severing the illusion of continuity (Santati-paññatti) to extinguish clinging and attain Nibbāna (the unconditioned peace).',
+          'Contemplation of mind (cittānupassanā), seeing through the illusion of unbroken continuity (santati-paññatti) to extinguish clinging and discover unconditioned peace.',
         primaryKeyTerms: [
           {
             term: 'Anicca',
             script: 'အနိစ္စ',
             transliteration: 'A-nicca',
-            definition: 'The fundamental truth of impermanence, inconstancy, and relentless flux.',
+            definition: 'The fundamental truth of impermanence, inconstancy, and continuous change.',
           },
           {
             term: 'Anattā',
             script: 'အနတ္တ',
             transliteration: 'An-attā',
-            definition: 'Non-self; the total absence of a permanent, unchanging soul or independent controller.',
+            definition: 'Non-self; the absence of a permanent, unchanging core or independent controller.',
           },
           {
             term: 'Bhaṅga-ñāṇa',
             script: 'ဘင်္ဂဉာဏ်',
             transliteration: 'Bhaṅga-ñāṇa',
-            definition: 'Insight knowledge into dissolution: directly witnessing the continuous vanishing of phenomena.',
+            definition: 'Insight knowledge into dissolution: directly witnessing the continuous passing away of phenomena.',
           },
         ],
         quotes: [
@@ -388,19 +388,19 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       },
       comparativeSynthesis: {
         epistemologicalComparison:
-          'Zen treats thoughts as ripples upon an ocean of primordial clarity, advising the meditator to remain as the vast water rather than wrestling with the ripples. Myanmar Theravada provides the scientific microscope, encouraging the meditator to dissect the chemical composition of each ripple until its illusory substance evaporates.',
+          'Zen treats thoughts as ripples upon an ocean of primordial clarity, resting as the vast water rather than wrestling with ripples. Myanmar Theravada provides methodical observation, encouraging the meditator to discern the moment-to-moment arising and dissolving of each ripple until its solid appearance clears.',
         convergentInsights: [
-          'Both agree that thoughts are empty of inherent, permanent existence.',
-          'Both emphasize that suffering arises from clinging to pleasant thoughts and resisting unpleasant thoughts.',
-          'Both teach that you are not your thoughts—consciousness is fundamentally unobstructed.',
+          'Both recognize that thoughts lack inherent, permanent solidity.',
+          'Both observe that suffering arises from clinging to pleasant thoughts and resisting unpleasant thoughts.',
+          'Both teach that awareness is not confined to or defined by passing thoughts.',
         ],
         divergentNuances: [
-          'Direct Deconstruction vs. Radiant Non-Interference: Mahāsi directly confronts the thought with a naming note ("planning", "imagining"); Zen treats the thought as transparent smoke, allowing it to dissipate without any intervention.',
-          'Abhidhamma Psychological Taxonomy vs. Poetic Radical Directness: Theravada relies on sophisticated psychological mapping (cittas, cetasikas); Zen cuts through all conceptual analysis with paradoxical koans and silent presence.',
-          'Linear Stages of Insight vs. Everyday Mind is the Way: Theravada cultivates progressive stages of insight leading up to cessation; Zen asserts that ordinary, unstained awareness in daily tasks (chopping wood, carrying water) is itself enlightenment.',
+          'Gentle Noting vs. Silent Non-Interference: The Mahāsi method notes the mental event directly (“planning”, “remembering”); Zen allows thoughts to dissipate without adding a label.',
+          'Analytical Clarity vs. Direct Presence: Theravada delineates consciousness moments and mental factors; Zen points directly to immediate presence beyond analysis.',
+          'Progressive Realization vs. Everyday Mind: Theravada cultivates sequential stages of insight; Zen emphasizes that unstained awareness in ordinary activity is itself the practice.',
         ],
         scholarlyNote:
-          'When intense emotional rumination or intrusive thoughts arise, the Myanmar noting technique is uniquely potent for breaking compulsive thought loops. Once calm is re-established, transitioning into Zen Mushin provides boundless ease and mental spaciousness.',
+          'When thoughts become entangled, gentle noting provides immediate clarity by naming what is occurring. As the mind settles, resting in open presence brings natural spaciousness and ease.',
       },
     },
     practiceSteps: [
@@ -577,34 +577,34 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       title: 'Lineage, Transmission, and the Global Dhamma',
       subtitle: 'The Mountain Hermitages of Chan/Zen & The Forest Monasteries of Myanmar',
       overview:
-        'Both Zen and Myanmar Theravada are ancient streams descending from the historical Shakyamuni Buddha, but their modes of preservation reflect distinct cultural genii. Zen emphasized the direct heart-to-heart transmission outside scriptures (Jikishi ninshin, kenshō jōbutsu). Myanmar Theravada took on the sacred civilizational duty of preserving the exact words of the Pāli Canon with absolute fidelity, while pioneering the modern mass Vipassanā meditation movement that transformed global mindfulness.',
+        'Both Zen and Myanmar Theravada trace their lineage to the historical Buddha, yet each developed a distinctive approach to preservation. Zen emphasized direct mind-to-mind transmission outside scriptural formulations (jikishi ninshin, kenshō jōbutsu). Myanmar Theravada maintained meticulous preservation of the Pāli Canon across centuries while fostering the widespread practice of insight meditation.',
       zenPerspective: {
         traditionName: 'Chan / Zen Lineage Transmission',
         lineageOrigin: 'Bodhidharma (5th–6th c. CE), Dazu Huike, Sengcan, Daoxin, Hongren, Huineng (6th Patriarch), Eihei Dōgen',
         coreConcept: 'Kyōge Betsuden (教外別傳 — A Special Transmission Outside the Scriptures)',
         canonicalBasis: 'Lankāvatāra Sūtra, Platform Sūtra, Shōbōgenzō, The Gateless Gate (Mumonkan), Blue Cliff Record (Hekiganroku)',
         practicalMethod:
-          'Direct pointing to the human mind. Transmission from master to disciple verified through interviews (Dokusan / Sanzen), solving koans, and rigorous monastic retreats (Sesshin). Dōgen traveled to Song China in 1223, returned to Japan, and founded Eihei-ji in 1244, teaching that zazen is the universal gate open to all beings.',
+          'Direct pointing to the human mind. Transmission from teacher to student verified through interviews (dokusan), engagement with koans, and intensive retreats (sesshin). Dōgen traveled to China in 1223, returned to Japan, and established Eihei-ji in 1244, teaching that zazen is an open doorway for all beings.',
         philosophicalAim:
-          'Kenshō (見性 — Seeing into one’s true nature) and Living as the Bodhisattva in the world. Embodying wisdom and compassion without rigid scholasticism.',
+          'Kenshō (seeing into one’s true nature) and embodying wisdom and compassion in ordinary life, free from rigid intellectual attachment.',
         primaryKeyTerms: [
           {
             term: 'Kyōge Betsuden',
             script: '教外別傳',
             transliteration: 'Kyōge-betsuden',
-            definition: 'A special transmission outside the doctrinal teachings; not founded upon words and letters.',
+            definition: 'A special transmission outside doctrinal teachings; not dependent upon written words.',
           },
           {
             term: 'Kenshō',
             script: '見性',
             transliteration: 'Ken-shō',
-            definition: 'Seeing into one’s fundamental Buddha-nature; the awakening experience.',
+            definition: 'Seeing into one’s true nature; direct awakening.',
           },
           {
             term: 'Dharma Transmission',
             script: '法脈',
             transliteration: 'Shiho / Hōmyaku',
-            definition: 'The unbroken lineage of awakened mind passed from master to successor.',
+            definition: 'The living lineage of teaching and realization passed from teacher to student.',
           },
         ],
         quotes: [
@@ -626,27 +626,27 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         coreConcept: 'Sāsana Preservation (သာသနာပြု) & Pariyatti-Patipatti-Pativedha (Study, Practice, Realization)',
         canonicalBasis: 'The Pāli Tipiṭaka (Vinaya, Sutta, Abhidhamma), Mahāsaṅgāyanā Councils (Fifth in Mandalay 1871, Sixth in Yangon 1954–1956)',
         practicalMethod:
-          'Preservation through uncompromising memorization, recitation, and scholastic mastery (Pariyatti), linked immediately to experiential forest and hermitage meditation (Patipatti). King Mindon convened the Fifth Council carving the entire Canon on 729 marble stelae at Kuthodaw Pagoda. Ledi Sayadaw opened Vipassanā to laypeople. Mahāsi Sayadaw systematized intensive retreats that spread to Thailand, Sri Lanka, Europe, and America.',
+          'Preservation through memorization, recitation, and textual study (pariyatti), united with practical hermitage and forest meditation (paṭipatti). King Mindon convened the Fifth Council, inscribing the Canon on 729 marble slabs at Kuthodaw Pagoda. Ledi Sayadaw opened insight practice to laypeople, and Mahāsi Sayadaw systematized retreat methods that spread worldwide.',
         philosophicalAim:
-          'Total liberation from Samsāra through the eradication of mental defilements (Kilesas) and the realization of Nibbāna, preserving the Sāsana (Dharma dispension) for 5,000 years.',
+          'Liberation from suffering through the release of mental defilements (kilesas) and realization of Nibbāna, preserving the living Dhamma (Sāsana) for future generations.',
         primaryKeyTerms: [
           {
             term: 'Sāsana',
             script: 'သာသနာ',
             transliteration: 'Sāsana',
-            definition: 'The Buddhist Dispensation; the living lineage of the Buddha’s teaching and practice.',
+            definition: 'The Buddhist Dispensation; the living teaching and practice of the Dhamma.',
           },
           {
             term: 'Tipiṭaka',
             script: 'တိပိဋက',
             transliteration: 'Ti-piṭaka',
-            definition: 'The Three Baskets of the Pāli Canon: Vinaya (Discipline), Sutta (Discourses), Abhidhamma (Philosophy).',
+            definition: 'The Three Baskets of the Pāli Canon: Vinaya (monastic discipline), Sutta (discourses), and Abhidhamma (analytical philosophy).',
           },
           {
             term: 'Saṅgāyanā',
             script: 'သံဂါယနာ',
             transliteration: 'Saṅgāyanā',
-            definition: 'Great Buddhist Council of Elder Monks reciting and reciting the Dhamma for pristine authenticity.',
+            definition: 'Great Buddhist Council of elders reciting and verifying the Dhamma.',
           },
         ],
         quotes: [
@@ -664,19 +664,19 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       },
       comparativeSynthesis: {
         epistemologicalComparison:
-          'Myanmar preserved the architectural blueprint and precise linguistic vehicle of Early Buddhism with legendary accuracy; Zen stripped away institutional complexity to express the fiery, poetic immediacy of awakening in direct dialogue and seated silence.',
+          'Myanmar preserved the structural framework and textual fidelity of Early Buddhism across generations; Zen set aside formal scholastic complexity to cultivate direct presence through teacher-student dialogue and seated silence.',
         convergentInsights: [
-          'Both lineages survived centuries of political turmoil, colonialism, and modernization by returning relentlessly to silent practice.',
-          'Both lineages birthed the modern global mindfulness revolution—Theravada through Vipassanā retreats (MBSR, Insight Meditation Society) and Zen through Western zendos, literature, and art.',
+          'Both lineages sustained practice through centuries of change by returning to silent seated meditation.',
+          'Both lineages influenced modern contemplative practice—Theravada through Vipassanā retreats and centers worldwide, and Zen through zendos, translation, and art.',
           'Both honor the historical Buddha not as a mythological deity, but as a human being who discovered the universal path out of suffering.',
         ],
         divergentNuances: [
-          'Scriptural Canonical Anchor vs. Iconoclastic Directness: Myanmar monks memorize the entire 40+ volumes of the Tipiṭaka word-for-word; Zen masters frequently burn commentaries or create playful koans to shock students out of bookish attachment.',
-          'Forest & Monastery Monasticism vs. Lay Practice Integration: Myanmar has historically sustained vast monastic universities; Zen adapted fluidly into samurai culture, tea ceremony (Chadō), martial arts, and secular householder practice.',
-          'Monastic Councils vs. Patriarchal Lineage Charts: Theravada validates truth through collective Sangha consensus (Saṅgāyanā); Zen validates truth through individual mind-to-mind transmission (Inka Shōmei).',
+          'Scriptural Fidelity vs. Direct Pointing: Theravada places deep trust in verbatim canonical recitation; Zen warns against mistaking written formulations for living realization.',
+          'Monastic Centers vs. Everyday Integration: Theravada historically centered monastic study alongside lay devotion; Zen integrated into monastic life and secular arts alike.',
+          'Communal Consensus vs. Lineage Confirmation: Theravada authenticates teachings through collective Sangha councils; Zen confirms understanding through individual teacher-to-student transmission.',
         ],
         scholarlyNote:
-          'Today, contemporary contemplative science draws equally from Myanmar Theravada’s precise cognitive categorization of mental states and Zen’s embodied non-dual neuroscience of flow and presence.',
+          'Both traditions continue to inform contemporary practice: Myanmar Theravada through systematic discernment of mental states, and Zen through its emphasis on non-dual presence in daily activity.',
       },
     },
     practiceSteps: [
@@ -841,7 +841,7 @@ export const MEDITATION_MODULES: MeditationModule[] = [
             term: 'Shinjin Datsuraku',
             script: '身心脱落',
             transliteration: 'Shinjin datsuraku',
-            definition: 'Dropping body and mind; releasing the grip of a manager-self.',
+            definition: 'The casting off of body and mind; release from self-grasping.',
           },
           {
             term: 'Kajō',
@@ -1111,16 +1111,16 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       title: 'Friendliness as Practice: Mettā Bhāvanā and Zen Boundless Vow',
       subtitle: 'Widening circles of goodwill beside non-dual compassion and the four vows',
       overview:
-        'Theravāda mettā is trained in a sequence: oneself, a friend, a neutral person, a difficult person, then all beings. The phrases are a vehicle for the tone of friendliness, not a demand that feeling appear on cue. Zen approaches the same horizon as boundless heart and as vow — “sentient beings are numberless” — an orientation of sitting rather than a technique for producing warmth. This module is a full sit, not the short dedication that closes the history practice.',
+        'Theravāda mettā is cultivated in widening circles: oneself, a friend, a neutral person, a difficult person, and all beings. The phrases are a vehicle for goodwill, not a demand for forced emotion. Zen approaches this horizon through boundless heart and the bodhisattva vow — “sentient beings are numberless” — an orientation of sitting rather than a technique for producing warmth. This module offers a full sit, distinct from the short dedication in the lineage practice.',
       zenPerspective: {
         traditionName: 'Mahāyāna Zen / Bodhisattva vow',
         lineageOrigin: 'Four Bodhisattva Vows; Dōgen; Chan boundless compassion (jihi / karuṇā)',
         coreConcept: 'Boundless heart and shiguseigan — vow as orientation of sitting',
         canonicalBasis: 'Shiguseigan (四弘誓願), Metta in Mahāyāna as mahākaruṇā, Fukanzazengi’s ease',
         practicalMethod:
-          'Sit with the body as it is. Let friendliness be the climate of the field rather than a spotlight on one person. The four vows are recited as a facing, not as a claim that you will accomplish the infinite. Boundless does not mean forced sweetness.',
+          'Sit with the body as it is. Let friendliness be the climate of the field rather than a spotlight on one person. The four vows are recited as an orientation, not as a claim of individual accomplishment. Boundless heart does not require manufactured sweetness.',
         philosophicalAim:
-          'Compassion without a manager who is being good. Vow orients the sit toward all beings without turning the heart into a project of self-improvement.',
+          'Compassion free from a managing self. Vow orients the sit toward all beings without turning the heart into a project of self-improvement.',
         primaryKeyTerms: [
           {
             term: 'Shiguseigan',
@@ -1135,10 +1135,10 @@ export const MEDITATION_MODULES: MeditationModule[] = [
             definition: 'Compassion and kindness as the climate of practice.',
           },
           {
-            term: 'Mujō',
+            term: 'Muhen',
             script: '無辺',
-            transliteration: 'Mu-hen / boundless',
-            definition: 'Without edge; friendliness not confined to the liked.',
+            transliteration: 'Mu-hen',
+            definition: 'Without border; friendliness not confined to the liked.',
           },
         ],
         quotes: [
@@ -1160,9 +1160,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         coreConcept: 'Mettā — unbound friendliness cultivated in widening circles',
         canonicalBasis: 'Karaṇīya Mettā Sutta (Sn 1.8), Visuddhimagga mettā chapter, Paṭisambhidāmagga',
         practicalMethod:
-          'Begin with oneself, then a friend, a person toward whom you are neutral, someone difficult, then all beings. Use a simple phrase if it helps: “May you be at ease.” If warmth does not come, stay with the intention without forcing a feeling. Do not skip the difficult person by inflating the self.',
+          'Begin with oneself, then a friend, a neutral person, someone difficult, and finally all beings. A simple phrase may support the sit: “May you be at ease.” If warmth does not arise, remain with the intention without forcing a feeling. Meet the difficult person honestly without inflating the self.',
         philosophicalAim:
-          'To soften ill-will (byāpāda) and to sit in a heart that can include more than the preferred circle — without pretending that difficulty has vanished.',
+          'To soften ill-will (byāpāda) and dwell in a heart that includes more than the preferred circle, without ignoring genuine difficulty.',
         primaryKeyTerms: [
           {
             term: 'Mettā',
@@ -1198,7 +1198,7 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       },
       comparativeSynthesis: {
         epistemologicalComparison:
-          'Theravāda trains friendliness as a sequence of objects so the heart can include more. Zen often sits already in boundlessness and lets vow name that orientation. Both refuse friendliness as self-congratulation.',
+          'Theravāda cultivates friendliness through sequential circles so the heart expands naturally. Zen sits in boundlessness and lets vow express that orientation. Both reject friendliness as mere self-congratulation.',
         convergentInsights: [
           'Both aim at a heart that is not only for the liked.',
           'Both treat phrases and vows as supports, not as proof of attainment.',
@@ -1397,14 +1397,14 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       title: 'Hearing as Path: Zen Ear and Sota-Noting',
       subtitle: 'Open listening beside sound as a noted sense-object, with live audio as companion',
       overview:
-        'Sound is already happening: the room, the mix, a distant voice, the gap between tones. Zen often lets hearing hear — no hunter, no captured object. Myanmar satipaṭṭhāna treats sound as a sense-door event: it arises, is noted, and passes. Aura’s live layers can be part of the field. Use headphones if they help you hear; sitting with speakers or quiet is also complete. Nothing here claims that a frequency repairs, treats, or completes a person.',
+        'Sound is already present: the room, the live soundscape, a distant passing car, the space between sounds. Zen allows hearing to simply hear — no hunter, no captured object. Myanmar satipaṭṭhāna treats sound as an event at the ear-door: arising, noted, and passing away. Aura’s subtle soundscape can serve as companion in the field. Headphones can help with listening, but sitting with open room sound is equally complete. Practice here is attention to sound as it is, without claiming that sound repairs or treats the person.',
       zenPerspective: {
         traditionName: 'Chan / Sōtō hearing',
         lineageOrigin: '“Who is hearing?” (guanyin / kannon inquiry); Dōgen on sound of the valley; shikantaza',
         coreConcept: 'Hearing as undivided event; the ear not chasing an object',
         canonicalBasis: 'Śūraṅgama hearing practice (Avalokiteśvara); Dōgen “Keisei Sanshoku”; ordinary zazen',
         practicalMethod:
-          'Let sound come and go without turning it into a task. Do not hunt for a special tone in the mix. When you notice you are judging the sound, drop the judge. Hearing includes silence. The mix is weather, not medicine.',
+          'Allow sound to come and go without making it a task. Do not search for a special tone in the soundscape. When you notice yourself judging the sound, let the judgment drop. Hearing includes silence. The soundscape is background weather, not medicine.',
         philosophicalAim:
           'To rest as the field in which sound appears, without a listener standing outside it.',
         primaryKeyTerms: [
@@ -1446,9 +1446,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         coreConcept: 'Sadda as a sense object — noted, then released',
         canonicalBasis: 'Mahāsatipaṭṭhāna (sense bases), Saḷāyatana-vibhaṅga, Mahāsi sound-noting',
         practicalMethod:
-          'When a sound is distinct, note “sound, sound.” Do not build a story about it. When it fades, know the quiet. If like or dislike appears, note that too, then return to hearing or to the body. The mix in the headphones is one more object — not a treatment.',
+          'When a sound becomes prominent, note “hearing, hearing” or “sound, sound.” Refrain from building a narrative around it. When it fades, recognize the quiet. If liking or disliking arises, note that gently as well, then return to hearing or to the breath. The soundscape is another transient object of awareness, not a treatment.',
         philosophicalAim:
-          'To see sound as an event at the ear-door: arisen, felt, gone — without a owner who is improved by it.',
+          'To see sound as an event at the ear-door: arisen, felt, and passed away — without an owner who is altered or improved by it.',
         primaryKeyTerms: [
           {
             term: 'Sota',

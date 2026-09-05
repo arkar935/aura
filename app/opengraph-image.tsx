@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Aura — generative sound and quiet practice in the browser';
+export const alt = 'Aura — quiet soundscapes and sitting practice in the browser';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -71,7 +71,7 @@ export default function OpenGraphImage() {
               fontFamily: 'system-ui, sans-serif',
             }}
           >
-            Soundscapes and quiet practice, in the browser.
+            Quiet soundscapes and sitting practice in the browser.
           </div>
         </div>
       </div>

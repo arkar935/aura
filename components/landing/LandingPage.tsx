@@ -287,7 +287,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
 
                 <p className="text-base sm:text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-2xl pt-1">
                   {isBurmese
-                    ? 'လှိုင်းများ၊ ဒရုန်းများ၊ အသံရောစပ်ခန်းနှင့် လမ်းညွှန် ထိုင်ရှုမှတ်မှု။ ဒေါင်းလုဒ်မလို။ အကောင့်မလို။'
+                    ? 'စည်းချက်များ၊ ဒရုန်းသံ၊ အသံရောစပ်မှုနှင့် လမ်းညွှန် ထိုင်ရှုမှတ်မှု။ ဒေါင်းလုဒ်မလို၊ အကောင့်မလို။'
                     : 'Beats, drones, a mixer, and guided sits. No download. No account.'}
                 </p>
               </div>
@@ -506,7 +506,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 name: isBurmese ? 'စီးဆင်းမှု' : 'Flow',
                 hz: '18.5 Hz',
                 carrier: '196 Hz',
-                desc: isBurmese ? 'စီးဆင်းသော လှိုင်း' : 'Moving pulse',
+                desc: isBurmese ? 'စီးဆင်းသော စည်းချက်' : 'Moving pulse',
                 tag: 'Beta',
               },
               {
@@ -514,7 +514,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 name: isBurmese ? 'နက်ရှိုင်းမှု' : 'Abyss',
                 hz: '1.8 Hz',
                 carrier: '55 Hz',
-                desc: isBurmese ? 'အလွန်နှေးသော လှိုင်း' : 'Very slow and deep',
+                desc: isBurmese ? 'နက်ရှိုင်းပြီး နှေးကွေးသော အသံ' : 'Very slow and deep',
                 tag: 'Sub-delta',
               },
             ].map(item => {
@@ -552,7 +552,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                         isAuditioning ? 'text-zinc-300 dark:text-zinc-700' : 'text-zinc-500'
                       }`}
                     >
-                      Carrier: {item.carrier}
+                      {isBurmese ? 'အခြေခံသံ' : 'Tone'}: {item.carrier}
                     </div>
                     <p
                       className={`text-[11px] leading-snug font-sans ${
@@ -581,17 +581,17 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             })}
           </div>
 
-          {/* Sacred Solfeggio & Harmonic Tuning Bar */}
+          {/* Harmonic Tuning Bar */}
           <div className="p-4 sm:p-5 border border-black/10 dark:border-white/10 bg-white/70 dark:bg-[#09090C] space-y-3 font-mono">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
               <div className="flex items-center gap-2">
                 <Music className="w-3.5 h-3.5 text-zinc-500" />
                 <span className="font-semibold tracking-tight text-black dark:text-white">
-                  {isBurmese ? 'ညှိစရာ ကြိမ်နှုန်းများ' : 'Tuning tones'}
+                  {isBurmese ? 'ညှိသံ ကြိမ်နှုန်းများ' : 'Tuning tones'}
                 </span>
               </div>
               <span className="text-xs text-zinc-500">
-                {isBurmese ? 'စင်ကြယ်သော ဆိုင်းသံ + ပဲ့တင်သံ' : 'Sine tone with a harmonic overtone'}
+                {isBurmese ? 'စင်ကြယ်သော သံလှိုင်းနှင့် တိတ်ဆိတ်သော ပဲ့တင်သံ' : 'Sine tone with a quiet harmonic overtone'}
               </span>
             </div>
 
@@ -612,7 +612,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   <button
                     key={sol.freq}
                     onClick={() => handlePlaySolfeggio(sol.freq)}
-                    title={`Synthesize ${sol.name} (${sol.label})`}
+                    title={`Play ${sol.name} (${sol.label})`}
                     className={`min-h-11 py-2 px-1 border transition-all text-left flex flex-col items-center justify-center gap-0.5 ${
                       isActive
                         ? 'bg-black text-white border-black dark:bg-white dark:text-black dark:border-white font-semibold'
@@ -662,7 +662,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
-                    ? 'အသံဖိုင်မလို။ Brownian နှင့် pink noise ကို နားထောင်နေစဉ် ထုတ်လုပ်သည်။'
+                    ? 'အသံဖိုင် မလိုပါ။ တိတ်ဆိတ်သော လှိုင်းသံများကို နားဆင်နေစဉ် တိုက်ရိုက် ထုတ်ပေးသည်။'
                     : 'No audio files. Brownian and pink noise, built as you listen.'}
                 </p>
               </div>
@@ -679,11 +679,11 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   <Activity className="w-4 h-4 text-sky-500" />
                 </div>
                 <h3 className="text-lg font-serif italic text-black dark:text-white font-semibold">
-                  {isBurmese ? 'အချိန်နှင့်တပြေးညီ ကြိမ်နှုန်းပြကွက်' : 'Spectrum'}
+                  {isBurmese ? 'ကြိမ်နှုန်း မြင်ကွင်း' : 'Spectrum'}
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
-                    ? 'ရောစပ်သံ၏ ကြိမ်နှုန်းမြင်ကွင်း။'
+                    ? 'ရောစပ်ထားသော အသံ၏ လှိုင်းပြကွက်။'
                     : 'A spectrum view of the mix.'}
                 </p>
               </div>
@@ -704,7 +704,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
-                    ? 'နိုးထချိန်နှင့် အိပ်ချိန်မှ ၂၄ နာရီ မျဉ်းကွေး။'
+                    ? 'သတ်မှတ်ထားသော နိုးထချိန်နှင့် အိပ်ချိန်အတိုင်း ချိန်ညှိပေးသည့် ၂၄ နာရီ မျဉ်းကွေး။'
                     : 'A 24-hour curve from the wake and sleep times you set.'}
                 </p>
               </div>
@@ -725,7 +725,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
-                    ? 'ဇင်နှင့် ထေရဝါဒ ထိုင်ရှုမှတ်မှု၊ အသက်ရှူ လမ်းညွှန်နှင့်အတူ။'
+                    ? 'ဇင်နှင့် ထေရဝါဒ ထိုင်ရှုမှတ်မှု၊ စိတ်ကြိုက် သုံးနိုင်သော အသက်ရှူ လမ်းညွှန်နှင့်အတူ။'
                     : 'Zen and Theravāda sits, with an optional breath guide.'}
                 </p>
               </div>
@@ -742,11 +742,11 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   <TreeDeciduous className="w-4 h-4 text-emerald-600" />
                 </div>
                 <h3 className="text-lg font-serif italic text-black dark:text-white font-semibold">
-                  {isBurmese ? '၃D ဗောဓိပင် တိုးတက်မှု' : '3D Bodhi tree'}
+                  {isBurmese ? '၃D ဗောဓိပင်' : '3D Bodhi tree'}
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
-                    ? 'တရားရှုမှတ်မှု မိနစ်များအလိုက် ကြီးထွားလာသော ဗောဓိပင်။'
+                    ? 'မှန်မှန် ထိုင်ရှုမှတ်မှုနှင့်အတူ ကြီးထွားလာသော ဗောဓိပင်။'
                     : 'A 3D Bodhi tree that grows with how often you sit.'}
                 </p>
               </div>
@@ -767,7 +767,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
-                    ? 'ကွတ်ကီးမရှိ။ ခြေရာခံမှုမရှိ။ ဖွင့်ပြီးနောက် offline သုံးနိုင်သည်။'
+                    ? 'ကွတ်ကီးမရှိ။ ခြေရာခံမှုမရှိ။ ဖွင့်ပြီးနောက် အင်တာနက်မလိုဘဲ သုံးနိုင်သည်။'
                     : 'No cookies. No tracking. Works offline after load.'}
                 </p>
               </div>
@@ -798,12 +798,12 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             </p>
             <h2 className="text-3xl sm:text-4xl font-serif text-black dark:text-white font-medium mb-4">
               {isBurmese
-                ? 'ဇင်နှင့် ထေရဝါဒ ဘေးချင်းကပ်'
+                ? 'ဇင်နှင့် ထေရဝါဒ ရှုမှတ်နည်းများ'
                 : 'Zen and Theravāda, side by side'}
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
               {isBurmese
-                ? 'ဇင် ရှိနေခြင်းနှင့် မြန်မာ ဝိပဿနာ မှတ်သားခြင်း။'
+                ? 'ဇင် သက်သက်ထိုင်ခြင်းနှင့် မြန်မာ ဝိပဿနာ မှတ်သားခြင်း အနှစ်ချုပ်။'
                 : 'Zen just-sitting and Myanmar noting, in brief.'}
             </p>
           </div>
@@ -833,7 +833,9 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 </div>
 
                 <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-light leading-relaxed">
-                  From Dōgen’s <em>Fukanzazengi</em>: sitting is the practice — not a ladder to somewhere else.
+                  {isBurmese
+                    ? 'ဒိုဂန်း၏ Fukanzazengi မှ — ထိုင်ခြင်းသည်ပင် ကျင့်ကြံမှုဖြစ်သည်၊ အခြားတစ်နေရာသို့ ရောက်ရန် အဆင့်မဟုတ်။'
+                    : 'From Dōgen’s Fukanzazengi: sitting is the practice — not a ladder to somewhere else.'}
                 </p>
 
                 <div className="space-y-2 pt-2">
@@ -841,7 +843,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     {isBurmese ? 'နည်းလမ်း' : 'How attention works'}
                   </span>
                   <div className="p-3 bg-zinc-50 dark:bg-black/60 border border-black/5 dark:border-white/5 font-mono text-xs text-zinc-800 dark:text-zinc-200">
-                    <strong>Hishiryō (非思量)</strong>: Let thoughts pass. Do not chase or push them away.
+                    <strong>Hishiryō (非思量)</strong>: {isBurmese ? 'အတွေးများကို ဖြတ်သန်းပါစေ။ မလိုက်ပါနှင့်၊ မတွန်းထုတ်ပါနှင့်။' : 'Let thoughts pass. Do not chase or push them away.'}
                   </div>
                 </div>
 
@@ -895,7 +897,9 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 </div>
 
                 <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-light leading-relaxed">
-                  From the <em>Mahāsatipaṭṭhāna Sutta</em>: watch the belly rise and fall, and note what appears.
+                  {isBurmese
+                    ? 'မဟာသတိပဋ္ဌာန်သုတ်မှ — ဝမ်းဗိုက် ဖောင်းခြင်း၊ ပိန်ခြင်းကို ရှုမှတ်ပြီး ပေါ်လာသမျှကို သိမှတ်ပါ။'
+                    : 'From the Mahāsatipaṭṭhāna Sutta: watch the belly rise and fall, and note what appears.'}
                 </p>
 
                 <div className="space-y-2 pt-2">
@@ -903,7 +907,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     {isBurmese ? 'နည်းလမ်း' : 'How attention works'}
                   </span>
                   <div className="p-3 bg-zinc-50 dark:bg-black/60 border border-black/5 dark:border-white/5 font-mono text-xs text-zinc-800 dark:text-zinc-200">
-                    <strong>Udayabbaya-ñāṇa</strong>: See each moment arise and pass — impermanent, not a fixed self.
+                    <strong>Udayabbaya-ñāṇa</strong>: {isBurmese ? 'အခိုက်အတန့်တိုင်း ဖြစ်ပျက်နေသည်ကို ရှုမြင်ပါ — မမြဲခြင်း၊ အခိုင်အမာ အတ္တမဟုတ်ခြင်း။' : 'See each moment arise and pass — impermanent, not a fixed self.'}
                   </div>
                 </div>
 
@@ -987,7 +991,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
               </div>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2">
                 {isBurmese
-                  ? 'MP3 စီးဆင်းမှု မရှိ။ သင်္ချာဖြင့် ထုတ်သည်။'
+                  ? 'ကြိုတင်သွင်းထားသော အသံဖိုင် မရှိပါ။ နားဆင်နေစဉ် တိုက်ရိုက် ထုတ်ပေးသည်။'
                   : 'No MP3 beds. The mix is generated as you listen.'}
               </p>
             </div>
@@ -1001,7 +1005,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
               </div>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2">
                 {isBurmese
-                  ? 'ဆူညံသံ၊ ဒရုန်းနှင့် ဘိုင်နော်ရယ်ကို တစ်ပြိုင်နက် ရောစပ်နိုင်သည်။'
+                  ? 'ငြိမ်သက်သော လှိုင်းသံ၊ ဒရုန်းသံ နှင့် ဘိုင်နော်ရယ် အသံလွှာများကို တစ်ပြိုင်နက် ရောစပ်နိုင်သည်။'
                   : 'Noise, drones, and binaural layers can run together.'}
               </p>
             </div>

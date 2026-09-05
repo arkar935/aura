@@ -99,10 +99,10 @@ export function FocusIntervalModal({
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-500">
-                  {isBurmese ? '၁။ အချိန်အချိုးအစား ပုံစံများ' : '1. Work / Rest Ratio Presets'}
+                  {isBurmese ? '၁။ အချိန် အချိုးအစား' : '1. Work / Rest Ratio'}
                 </label>
                 <span className="text-[11px] font-mono text-zinc-400">
-                  {config.workMinutes}m Focus · {config.restMinutes}m Rest
+                  {config.workMinutes}m {isBurmese ? 'အလုပ်' : 'Focus'} · {config.restMinutes}m {isBurmese ? 'အနား' : 'Rest'}
                 </span>
               </div>
 
@@ -223,10 +223,10 @@ export function FocusIntervalModal({
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-500">
-                  {isBurmese ? '၂။ အာရုံစိုက်ချိန် အသံရွေးချယ်မှု' : '2. Focus Sound (Work Phase)'}
+                  {isBurmese ? '၂။ အာရုံစိုက်ချိန် အသံ' : '2. Focus Sound (Work Phase)'}
                 </label>
                 <span className="text-[10px] font-mono text-zinc-400">
-                  BINAURAL BEATS
+                  {isBurmese ? 'စည်းချက်' : 'BEATS'}
                 </span>
               </div>
 
@@ -282,7 +282,7 @@ export function FocusIntervalModal({
                   {isBurmese ? '၃။ အနားယူချိန် အသံ' : '3. Rest Sound (Rest Phase)'}
                 </label>
                 <span className="text-[10px] font-mono text-zinc-400">
-                  AMBIENT REST
+                  {isBurmese ? 'အနားယူသံ' : 'REST'}
                 </span>
               </div>
 
@@ -334,7 +334,7 @@ export function FocusIntervalModal({
             {/* 4. Interval Cycle Preferences */}
             <div className="space-y-3">
               <label className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-500 block">
-                {isBurmese ? '၄။ စက်ဝန်းအကြိမ်အရေအတွက်နှင့် အသိပေးသံ' : '4. Target Cycles & Chime Preferences'}
+                {isBurmese ? '၄။ အကြိမ်အရေအတွက်နှင့် အသိပေးသံ' : '4. Target Cycles & Chime Preferences'}
               </label>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -346,7 +346,9 @@ export function FocusIntervalModal({
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {[2, 4, 8, 0].map(cycles => {
                       const isSelected = config.targetCycles === cycles;
-                      const label = cycles === 0 ? '∞ Infinite' : `${cycles} Cycles`;
+                      const label = cycles === 0
+                        ? (isBurmese ? 'အကန့်အသတ်မဲ့' : 'Continuous')
+                        : (isBurmese ? `${cycles} ကြိမ်` : `${cycles} Cycles`);
 
                       return (
                         <button
@@ -416,8 +418,12 @@ export function FocusIntervalModal({
               <Sparkles className="w-3.5 h-3.5 text-zinc-400" />
               <span>
                 {intervalState.isActive
-                  ? `Active Cycle ${intervalState.completedCycles + 1} (${intervalState.currentPhase.toUpperCase()})`
-                  : 'Ready to cycle between Focus & Rest'}
+                  ? isBurmese
+                    ? `စက်ဝန်း ${intervalState.completedCycles + 1} (${intervalState.currentPhase === 'work' ? 'အလုပ်' : 'အနား'})`
+                    : `Active Cycle ${intervalState.completedCycles + 1} (${intervalState.currentPhase === 'work' ? 'Focus' : 'Rest'})`
+                  : isBurmese
+                    ? 'အလုပ်နှင့် အနား စတင်ရန် အသင့်'
+                    : 'Ready to cycle between Focus & Rest'}
               </span>
             </div>
 
@@ -430,7 +436,7 @@ export function FocusIntervalModal({
                   }}
                   className="px-3 py-2 border border-red-500/30 text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors uppercase tracking-wider rounded-xs font-semibold"
                 >
-                  STOP INTERVAL
+                  {isBurmese ? 'အချိန် ရပ်မည်' : 'Stop Interval'}
                 </button>
               )}
 
@@ -442,7 +448,15 @@ export function FocusIntervalModal({
                 className="flex-1 sm:flex-none px-5 py-2.5 bg-black text-white dark:bg-white dark:text-black hover:opacity-90 font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm rounded-xs"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
-                <span>{intervalState.isActive ? 'APPLY & RESTART' : 'START FOCUS INTERVAL'}</span>
+                <span>
+                  {intervalState.isActive
+                    ? isBurmese
+                      ? 'ပြန်စမည်'
+                      : 'Apply & Restart'
+                    : isBurmese
+                      ? 'စတင်မည်'
+                      : 'Start Interval'}
+                </span>
               </button>
             </div>
           </div>

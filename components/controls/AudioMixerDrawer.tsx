@@ -73,6 +73,14 @@ const NOISE_OPTIONS: { id: NoiseType; label: string }[] = [
   { id: 'white', label: 'Bright' },
 ];
 
+const NOISE_LABELS: Record<string, { en: string; my: string }> = {
+  brown: { en: 'Deep', my: 'နက်ရှိုင်း' },
+  pink: { en: 'Soft', my: 'နူးညံ့' },
+  rain: { en: 'Rain', my: 'မိုးသံ' },
+  wind: { en: 'Wind', my: 'လေသံ' },
+  white: { en: 'Bright', my: 'ကြည်လင်' },
+};
+
 const BEAT_PRESETS = [
   { label: 'Slow', freq: 0.5 },
   { label: 'Deep', freq: 2.5 },
@@ -82,6 +90,16 @@ const BEAT_PRESETS = [
   { label: 'Alert', freq: 16.0 },
   { label: 'Bright', freq: 40.0 },
 ];
+
+const BEAT_LABELS: Record<string, { en: string; my: string }> = {
+  Slow: { en: 'Slow', my: 'နှေး' },
+  Deep: { en: 'Deep', my: 'နက်ရှိုင်း' },
+  Dream: { en: 'Dream', my: 'အိပ်မက်' },
+  Earth: { en: 'Earth', my: 'မြေ' },
+  Calm: { en: 'Calm', my: 'ငြိမ်သက်' },
+  Alert: { en: 'Alert', my: 'နိုးကြား' },
+  Bright: { en: 'Bright', my: 'ကြည်လင်' },
+};
 
 const CARRIER_PRESETS = [
   { label: '72 Hz', freq: 72 },
@@ -97,6 +115,13 @@ const GRANULAR_TEXTURE_SLOTS: { id: GranularTextureType; name: string }[] = [
   { id: 'crystal_shimmer', name: 'Shimmer' },
   { id: 'forest_canopy', name: 'Canopy' },
 ];
+
+const TEXTURE_LABELS: Record<string, { en: string; my: string }> = {
+  sub_abyss: { en: 'Low drone', my: 'ဒရုန်းသံ' },
+  bamboo_water: { en: 'Water', my: 'ရေစီးသံ' },
+  crystal_shimmer: { en: 'Shimmer', my: 'လင်းလက်သံ' },
+  forest_canopy: { en: 'Canopy', my: 'သစ်တောသံ' },
+};
 
 function MixerRow({
   label,
@@ -407,7 +432,7 @@ export function AudioMixerDrawer({
                         active={Math.abs(state.binauralBeatFreq - b.freq) < 0.1}
                         onClick={() => setBinauralBeatFreq(b.freq)}
                       >
-                        {b.label}
+                        {isBurmese ? (BEAT_LABELS[b.label]?.my ?? b.label) : b.label}
                       </Chip>
                     ))}
                   </ChipRow>
@@ -454,7 +479,7 @@ export function AudioMixerDrawer({
                   <ChipRow>
                     {NOISE_OPTIONS.map(opt => (
                       <Chip key={opt.id} active={state.noiseType === opt.id} onClick={() => setNoiseType(opt.id)}>
-                        {opt.label}
+                        {isBurmese ? (NOISE_LABELS[opt.id]?.my ?? opt.label) : opt.label}
                       </Chip>
                     ))}
                   </ChipRow>
@@ -554,7 +579,7 @@ export function AudioMixerDrawer({
                         active={(state.granularTexture ?? 'sub_abyss') === slot.id}
                         onClick={() => setGranularTexture?.(slot.id)}
                       >
-                        {slot.name}
+                        {isBurmese ? (TEXTURE_LABELS[slot.id]?.my ?? slot.name) : slot.name}
                       </Chip>
                     ))}
                   </ChipRow>
@@ -772,7 +797,7 @@ export function AudioMixerDrawer({
                       <textarea
                         value={importJsonText}
                         onChange={e => setImportJsonText(e.target.value)}
-                        placeholder={isBurmese ? 'ရောစပ်မှု JSON ကူးထည့်ပါ' : 'Paste a saved mix here'}
+                        placeholder={isBurmese ? 'သိမ်းဆည်းထားသော ရောစပ်မှု စာသားကို ဤနေရာတွင် ထည့်ပါ' : 'Paste a saved mix here'}
                         rows={3}
                         className="w-full p-2.5 bg-white dark:bg-zinc-950 border border-black/10 dark:border-white/10 text-sm resize-none"
                       />

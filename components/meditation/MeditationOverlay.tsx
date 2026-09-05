@@ -289,14 +289,14 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
           >
             {voice.voiceEnabled ? <Mic className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <MicOff className="w-3.5 h-3.5" />}
             <span className="hidden sm:inline">
-              {voice.voiceEnabled ? (t.meditation.voiceOn || 'VOICE ON') : (t.meditation.voiceOff || 'VOICE OFF')}
+              {voice.voiceEnabled ? (t.meditation.voiceOn || 'Voice on') : (t.meditation.voiceOff || 'Voice off')}
             </span>
           </button>
 
           {/* Chimes Toggle */}
           <button
             onClick={toggleSoundChimes}
-            title={soundChimesEnabled ? 'Disable Chimes' : 'Enable Chimes'}
+            title={soundChimesEnabled ? t.meditation.chimesOff : t.meditation.chimesOn}
             className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 border text-sm transition-colors flex items-center gap-1.5 ${
               soundChimesEnabled
                 ? 'bg-zinc-200 text-black border-black/20 dark:bg-zinc-800 dark:border-white/20 dark:text-white'
@@ -571,7 +571,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
                 {/* Voice Guided Meditation Controls */}
                 <div className="pt-1">
                   <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-500 block mb-1.5">
-                    [{t.meditation.voiceGuide || 'VOICE OVER SYNTHESIS'}]
+                    [{t.meditation.voiceGuide || 'Voice guidance'}]
                   </span>
                   <div className="p-3 bg-zinc-50 dark:bg-black border border-black/10 dark:border-white/10 space-y-2.5">
                     <div className="flex items-center justify-between">
@@ -582,7 +582,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
                           <Volume2 className="w-3.5 h-3.5 text-zinc-500" />
                         )}
                         <span className="text-[10px] font-mono uppercase tracking-wider font-semibold text-black dark:text-white">
-                          {voice.isSpeaking ? (t.meditation.voiceSpeaking || 'VOICE: SPEAKING...') : (t.meditation.voiceReady || 'VOICE: READY')}
+                          {voice.isSpeaking ? (t.meditation.voiceSpeaking || 'Speaking') : (t.meditation.voiceReady || 'Ready')}
                         </span>
                       </div>
                       <button
@@ -591,7 +591,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
                         className="px-2 py-0.5 text-[9px] font-mono uppercase bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-black dark:text-white border border-black/10 dark:border-white/10 flex items-center gap-1"
                       >
                         <RotateCcw className="w-2.5 h-2.5" />
-                        <span>REPLAY</span>
+                        <span>{t.meditation.replayInstruction || 'Replay'}</span>
                       </button>
                     </div>
 
@@ -1833,7 +1833,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
 
                           <button
                             onClick={() => deleteJournalEntry(entry.id)}
-                            title="Delete log entry"
+                            title={isBurmese ? 'မှတ်တမ်း ပယ်ဖျက်မည်' : 'Delete log entry'}
                             className="text-zinc-400 hover:text-red-500 p-1 transition-colors opacity-60 group-hover:opacity-100 self-end sm:self-center"
                           >
                             <Trash2 className="w-3.5 h-3.5" />

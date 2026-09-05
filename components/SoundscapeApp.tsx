@@ -18,7 +18,6 @@ import { FocusIntervalModal } from '@/components/controls/FocusIntervalModal';
 import { EnergyCurveGraph } from '@/components/bio/EnergyCurveGraph';
 import { CircadianSettingsModal } from '@/components/bio/CircadianSettingsModal';
 import { SessionAnalyticsModal } from '@/components/analytics/SessionAnalyticsModal';
-import { MODE_PRESETS } from '@/lib/audio/presets';
 import { WeatherTextureType } from '@/lib/audio/types';
 import { fadeTransition, overlayTransition } from '@/lib/motion';
 import { PlayingDot } from '@/components/ui/PlayingDot';
@@ -62,6 +61,14 @@ import {
   scheduleSaveLastSession,
 } from '@/lib/session/lastSession';
 import { readMixFromLocation } from '@/lib/session/mixShare';
+
+const NOISE_LABELS: Record<string, { en: string; my: string }> = {
+  brown: { en: 'Deep', my: 'နက်ရှိုင်း' },
+  pink: { en: 'Soft', my: 'နူးညံ့' },
+  rain: { en: 'Rain', my: 'မိုးသံ' },
+  wind: { en: 'Wind', my: 'လေသံ' },
+  white: { en: 'Bright', my: 'ကြည်လင်' },
+};
 
 interface SoundscapeAppProps {
   onBackToLanding?: () => void;
@@ -279,7 +286,6 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
     return () => window.removeEventListener('keydown', handleGlobalKey);
   }, [focusInterval, meditationPacer, toggleWeatherTexture]);
 
-  const currentPreset = MODE_PRESETS[state.mode];
   const modeLoc = t.modes[state.mode];
   const is3DTreeActive = visualizerMode === 'bodhi_tree';
 
@@ -294,7 +300,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
   }, [setVisualizerMode]);
 
   const intervalLabel = focusInterval.intervalState.isActive
-    ? `${focusInterval.intervalState.currentPhase === 'work' ? (isBurmese ? 'အလုပ်' : 'Work') : (isBurmese ? 'အနား' : 'Rest')} (${Math.floor(focusInterval.intervalState.secondsRemaining / 60)}m)`
+    ? `${focusInterval.intervalState.currentPhase === 'work' ? (isBurmese ? 'အလုပ်' : 'Work') : (isBurmese ? 'အနား' : 'Rest')} (${Math.floor(focusInterval.intervalState.secondsRemaining / 60)}${isBurmese ? ' မိနစ်' : 'm'})`
     : t.chrome.interval;
 
   return (
@@ -623,12 +629,12 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
                       <span>
                         {t.visualizer[state.breathingPhase as 'inhale' | 'hold' | 'exhale' | 'rest']}{' '}
                         {state.breathingPhase === 'inhale'
-                          ? '↑ 4s'
+                          ? (isBurmese ? '↑ ၄ စက္ကန့်' : '↑ 4s')
                           : state.breathingPhase === 'hold'
-                          ? '· 4s'
+                          ? (isBurmese ? '· ၄ စက္ကန့်' : '· 4s')
                           : state.breathingPhase === 'exhale'
-                          ? '↓ 4s'
-                          : '· 2s'}
+                          ? (isBurmese ? '↓ ၄ စက္ကန့်' : '↓ 4s')
+                          : (isBurmese ? '· ၂ စက္ကန့်' : '· 2s')}
                       </span>
                     </motion.span>
                   </>
@@ -695,7 +701,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
                 {!state.isPlaying && (
                   <>
                     <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2">
-                      {currentPreset.subtitle} · {state.noiseType} · {currentPreset.beatType}
+                      {modeLoc.subtitle} · {isBurmese ? (NOISE_LABELS[state.noiseType]?.my ?? state.noiseType) : (NOISE_LABELS[state.noiseType]?.en ?? state.noiseType)} · {modeLoc.beatType}
                     </p>
                     <p className="text-sm text-zinc-700 dark:text-zinc-300 font-light max-w-lg mt-3 leading-relaxed">
                       {modeLoc.tagline}
