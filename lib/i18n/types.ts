@@ -460,6 +460,9 @@ export interface TranslationDictionary {
     voiceSpeaking: string;
     voiceReady: string;
     replayInstruction: string;
+    voiceSelect?: string;
+    voiceDefault?: string;
+    noBurmeseVoice?: string;
     styleInk: string;
     styleBlueprint: string;
     progressionRoadmap: string;

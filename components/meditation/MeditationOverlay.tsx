@@ -481,6 +481,8 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
               <PracticeSitCartoon
                 moduleId={currentModule.id}
                 breathingPhase={breathingPhase}
+                breathingPace={breathingPace}
+                phaseDurationMs={phaseMs}
                 reduceMotion={reduceMotion}
                 compact
                 stepId={currentStep.id}
@@ -563,6 +565,12 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
                   <span>{soundChimesEnabled ? t.meditation.chimesOn : t.meditation.chimesOff}</span>
                 </button>
               </div>
+
+              {isBurmese && voice.voiceEnabled && !voice.hasBurmeseVoice && (
+                <p className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 text-center italic">
+                  {t.meditation.noBurmeseVoice}
+                </p>
+              )}
             </div>
           </div>
           </div>
@@ -586,6 +594,8 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
               <PracticeSitCartoon
                 moduleId={currentModule.id}
                 breathingPhase={breathingPhase}
+                breathingPace={breathingPace}
+                phaseDurationMs={phaseMs}
                 reduceMotion={reduceMotion}
                 compact
                 stepId={currentStep.id}
@@ -699,12 +709,38 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
                       <button
                         onClick={() => voice.speakStep(localizedStep.title, localizedStep.instruction, localizedStep.subtext)}
                         title={t.meditation.replayInstruction || 'Replay Prompt'}
-                        className="px-2 py-0.5 text-[9px] font-mono uppercase bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-black dark:text-white border border-black/10 dark:border-white/10 flex items-center gap-1"
+                        className="px-2 py-0.5 text-[9px] font-mono uppercase bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-black dark:text-white border border-black/10 dark:border-white/10 flex items-center gap-1 cursor-pointer"
                       >
                         <RotateCcw className="w-2.5 h-2.5" />
                         <span>{t.meditation.replayInstruction || 'Replay'}</span>
                       </button>
                     </div>
+
+                    {isBurmese && !voice.hasBurmeseVoice && (
+                      <p className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 italic">
+                        {t.meditation.noBurmeseVoice || 'No Burmese speech synthesizer detected; visual guidance active.'}
+                      </p>
+                    )}
+
+                    {voice.languageVoices && voice.languageVoices.length > 1 && (
+                      <div className="flex items-center gap-2 pt-1 border-t border-black/5 dark:border-white/5">
+                        <span className="text-[9px] font-mono text-zinc-500 uppercase">{t.meditation.voiceSelect || 'Voice'}:</span>
+                        <select
+                          value={voice.selectedVoiceURI || ''}
+                          onChange={e => voice.setSelectedVoiceURI(e.target.value || null)}
+                          className="flex-1 bg-transparent text-[10px] font-mono text-black dark:text-white border border-black/10 dark:border-white/10 px-1.5 py-0.5 cursor-pointer truncate"
+                        >
+                          <option value="" className="bg-white dark:bg-zinc-900 text-black dark:text-white">
+                            {t.meditation.voiceDefault || 'System Default'}
+                          </option>
+                          {voice.languageVoices.map(v => (
+                            <option key={v.voiceURI} value={v.voiceURI} className="bg-white dark:bg-zinc-900 text-black dark:text-white">
+                              {voice.formatVoiceName(v)}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
 
                     <div className="flex items-center gap-2 pt-1 border-t border-black/5 dark:border-white/5">
                       <span className="text-[9px] font-mono text-zinc-500 uppercase">{t.meditation.voiceVolume}:</span>
@@ -1679,6 +1715,8 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
                     <PracticeSitCartoon
                       moduleId={currentModule.id}
                       breathingPhase={breathingPhase}
+                      breathingPace={breathingPace}
+                      phaseDurationMs={phaseMs}
                       reduceMotion={reduceMotion}
                       stepId={currentStep.id}
                     />

@@ -10,14 +10,16 @@ interface UseMeditationVoiceProps {
 
 export function useMeditationVoice({ engine, language }: UseMeditationVoiceProps) {
   const [voiceEnabled, setVoiceEnabled] = useState<boolean>(true);
-  const [voiceVolume, setVoiceVolumeState] = useState<number>(0.90);
+  const [voiceVolume, setVoiceVolumeState] = useState<number>(0.85);
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
   const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [selectedVoiceURI, setSelectedVoiceURI] = useState<string | null>(null);
 
   const engineRef = useRef(engine);
   const voiceEnabledRef = useRef(voiceEnabled);
   const voiceVolumeRef = useRef(voiceVolume);
   const isSpeakingRef = useRef(isSpeaking);
+  const selectedVoiceURIRef = useRef(selectedVoiceURI);
 
   useEffect(() => {
     engineRef.current = engine;
@@ -34,6 +36,10 @@ export function useMeditationVoice({ engine, language }: UseMeditationVoiceProps
   useEffect(() => {
     isSpeakingRef.current = isSpeaking;
   }, [isSpeaking]);
+
+  useEffect(() => {
+    selectedVoiceURIRef.current = selectedVoiceURI;
+  }, [selectedVoiceURI]);
 
   // Load synthesis voices on mount
   useEffect(() => {
@@ -73,12 +79,21 @@ export function useMeditationVoice({ engine, language }: UseMeditationVoiceProps
     duckAudio(false);
   }, [duckAudio]);
 
+  // Check if Burmese voice exists in browser
+  const hasBurmeseVoice = availableVoices.some(
+    v => v.lang.toLowerCase().startsWith('my') || v.name.toLowerCase().includes('burmese') || v.name.toLowerCase().includes('myanmar')
+  );
+
   // Voice lookup matching language preference
   const selectBestVoice = useCallback((lang: 'en' | 'my'): SpeechSynthesisVoice | null => {
     if (availableVoices.length === 0) return null;
 
+    if (selectedVoiceURIRef.current) {
+      const chosen = availableVoices.find(v => v.voiceURI === selectedVoiceURIRef.current);
+      if (chosen) return chosen;
+    }
+
     if (lang === 'my') {
-      // Find Burmese voices
       const burmeseVoice = availableVoices.find(
         v => v.lang.toLowerCase().startsWith('my') || v.name.toLowerCase().includes('burmese') || v.name.toLowerCase().includes('myanmar')
       );
@@ -97,6 +112,24 @@ export function useMeditationVoice({ engine, language }: UseMeditationVoiceProps
     return enVoices[0] || availableVoices[0] || null;
   }, [availableVoices]);
 
+  // Clean name helper for UI
+  const formatVoiceName = useCallback((voice: SpeechSynthesisVoice): string => {
+    return voice.name
+      .replace(/\s*\(.*?\)\s*/g, ' ')
+      .replace(/Microsoft\s*/i, '')
+      .replace(/Google\s*/i, '')
+      .replace(/Apple\s*/i, '')
+      .trim();
+  }, []);
+
+  // Filtered voices for current language
+  const languageVoices = availableVoices.filter(v => {
+    if (language === 'my') {
+      return v.lang.toLowerCase().startsWith('my') || v.name.toLowerCase().includes('burmese') || v.name.toLowerCase().includes('myanmar');
+    }
+    return v.lang.toLowerCase().startsWith('en');
+  });
+
   // Speak raw text with parameters and ducking
   const speakText = useCallback((text: string, overrideLang?: 'en' | 'my') => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -107,18 +140,21 @@ export function useMeditationVoice({ engine, language }: UseMeditationVoiceProps
     // Gracefully cancel any current speech
     window.speechSynthesis.cancel();
 
-    // Clean text of bracketed technical terms or markdown quotes for natural speech
+    // Clean text of bracketed technical terms, parenthetical technical phrases, or markdown quotes for natural speech
     const cleanText = text
       .replace(/\[.*?\]/g, '')
+      .replace(/\(.*?\)/g, '')
       .replace(/[“”"']/g, '')
       .replace(/\/\/.*/g, '')
+      .replace(/\s+/g, ' ')
       .trim();
 
     if (!cleanText) return;
 
     const utterance = new SpeechSynthesisUtterance(cleanText);
-    utterance.rate = 0.75; // Slow, contemplative pacing
-    utterance.pitch = 0.90; // Resonant, deep meditative pitch
+    // Pacing: 0.80 for English (quiet, contemplative), 0.84 for Burmese
+    utterance.rate = targetLang === 'my' ? 0.84 : 0.80;
+    utterance.pitch = targetLang === 'my' ? 0.95 : 0.92;
     utterance.volume = voiceVolumeRef.current;
     utterance.lang = targetLang === 'my' ? 'my-MM' : 'en-US';
 
@@ -129,12 +165,12 @@ export function useMeditationVoice({ engine, language }: UseMeditationVoiceProps
 
     utterance.onstart = () => {
       setIsSpeaking(true);
-      duckAudio(true); // Duck background music by 40% with 1.0s transition
+      duckAudio(true);
     };
 
     utterance.onend = () => {
       setIsSpeaking(false);
-      duckAudio(false); // Smoothly restore background music
+      duckAudio(false);
     };
 
     utterance.onerror = () => {
@@ -142,7 +178,6 @@ export function useMeditationVoice({ engine, language }: UseMeditationVoiceProps
       duckAudio(false);
     };
 
-    // Speak utterance
     try {
       window.speechSynthesis.speak(utterance);
     } catch {
@@ -151,9 +186,10 @@ export function useMeditationVoice({ engine, language }: UseMeditationVoiceProps
     }
   }, [language, selectBestVoice, duckAudio]);
 
-  // Helper to speak a full meditation step
-  const speakStep = useCallback((title: string, instruction: string, subtext?: string, overrideLang?: 'en' | 'my') => {
-    const combinedSpeech = `${title}. ${instruction}.${subtext ? ` ${subtext}` : ''}`;
+  // Helper to speak a meditation step — speaks title and instruction for quiet studio poise
+  const speakStep = useCallback((title: string, instruction: string, _subtext?: string, overrideLang?: 'en' | 'my') => {
+    // Keep guidance focused on the core action: title + instruction
+    const combinedSpeech = `${title}. ${instruction}`;
     speakText(combinedSpeech, overrideLang);
   }, [speakText]);
 
@@ -177,6 +213,11 @@ export function useMeditationVoice({ engine, language }: UseMeditationVoiceProps
     voiceVolume,
     isSpeaking,
     availableVoices,
+    languageVoices,
+    hasBurmeseVoice,
+    selectedVoiceURI,
+    setSelectedVoiceURI,
+    formatVoiceName,
     speakText,
     speakStep,
     stopSpeaking,

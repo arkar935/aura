@@ -3,6 +3,7 @@
 import React, { useState, useRef } from 'react';
 import { motion, type Transition } from 'motion/react';
 import { RotateCw, Sparkles, Bell, Volume2, Compass, Layers, Eye, Wind, Sun, Activity, Zap } from 'lucide-react';
+import type { BreathingPace } from '@/hooks/useMeditationPacer';
 
 interface AnimationProps {
   className?: string;
@@ -10,6 +11,8 @@ interface AnimationProps {
   onInteract?: (type: string) => void;
   reduceMotion?: boolean;
   breathingPhase?: 'inhale' | 'hold' | 'exhale' | 'rest';
+  breathingPace?: BreathingPace;
+  phaseDurationMs?: number;
   compact?: boolean;
   stepId?: string;
 }
@@ -996,14 +999,15 @@ export function CartoonBreathSit({
   id = 'ink-module-breath',
   reduceMotion = false,
   breathingPhase = 'inhale',
+  phaseDurationMs,
   compact = false,
   stepId,
 }: AnimationProps) {
   const expanding = breathingPhase === 'inhale' || breathingPhase === 'hold';
-  const bellyScale = reduceMotion ? 1 : expanding ? 1.12 : 0.92;
-  const chestScale = reduceMotion ? 1 : expanding ? 1.06 : 0.96;
-  const phaseMs =
-    breathingPhase === 'hold' || breathingPhase === 'rest' ? 900 : 1600;
+  const bellyScale = reduceMotion ? 1 : expanding ? 1.14 : 0.90;
+  const chestScale = reduceMotion ? 1 : expanding ? 1.07 : 0.95;
+  const phaseSec =
+    (phaseDurationMs ?? (breathingPhase === 'hold' || breathingPhase === 'rest' ? 1500 : 3800)) / 1000;
   // Light pose hints: early sit → abdomen note → open field
   const pose: 'sit' | 'abdomen' | 'open' =
     stepId && /step-1-([89]|10)/.test(stepId)
@@ -1066,7 +1070,7 @@ export function CartoonBreathSit({
         transition={
           reduceMotion
             ? { duration: 0 }
-            : { duration: phaseMs / 1000, ease: [0.4, 0, 0.2, 1] }
+            : { duration: phaseSec, ease: [0.37, 0, 0.63, 1] }
         }
         style={{ transformOrigin: '224px 108px' }}
       />
@@ -1084,7 +1088,7 @@ export function CartoonBreathSit({
         transition={
           reduceMotion
             ? { duration: 0 }
-            : { duration: phaseMs / 1000, ease: [0.4, 0, 0.2, 1] }
+            : { duration: phaseSec, ease: [0.37, 0, 0.63, 1] }
         }
         style={{ transformOrigin: '224px 142px', strokeWidth: 1.6 }}
       />
@@ -1116,8 +1120,12 @@ export function CartoonMindCloud({
   id = 'ink-module-mind',
   reduceMotion = false,
   compact = false,
+  breathingPhase = 'inhale',
+  phaseDurationMs,
 }: AnimationProps) {
   const draw = inkOrStatic(reduceMotion);
+  const cloudDissolving = breathingPhase === 'exhale' || breathingPhase === 'rest';
+  const cycleSec = (phaseDurationMs ?? 4000) / 1000;
   return (
     <ModuleFigureFrame
       id={id}
@@ -1168,16 +1176,15 @@ export function CartoonMindCloud({
           animate={
             reduceMotion
               ? { opacity: 0.45, pathLength: 1 }
-              : { opacity: [0.1, 0.55, 0.1], pathLength: 1 }
+              : { opacity: cloudDissolving ? [0.4, 0.15] : [0.15, 0.6], pathLength: 1 }
           }
           transition={
             reduceMotion
               ? { duration: 0 }
               : {
-                  duration: 4.2,
-                  delay: c.delay,
-                  repeat: Infinity,
-                  ease: [0.4, 0, 0.2, 1],
+                  duration: cycleSec,
+                  delay: c.delay * 0.3,
+                  ease: [0.37, 0, 0.63, 1],
                 }
           }
         />
@@ -1321,6 +1328,7 @@ export function CartoonBodyScan({
   id = 'ink-module-body',
   reduceMotion = false,
   compact = false,
+  stepId,
 }: AnimationProps) {
   const draw = inkOrStatic(reduceMotion);
   return (
@@ -1370,30 +1378,42 @@ export function CartoonBodyScan({
         transition={{ duration: reduceMotion ? 0 : 1.4, delay: reduceMotion ? 0 : 0.5 }}
         strokeDasharray="2 4"
       />
-      {[58, 90, 120, 150].map((y, i) => (
-        <motion.circle
-          key={y}
-          cx="224"
-          cy={y}
-          r={6 + i * 2}
-          initial={reduceMotion ? false : { opacity: 0, scale: 0.6 }}
-          animate={
-            reduceMotion
-              ? { opacity: 0.35, scale: 1 }
-              : { opacity: [0.15, 0.5, 0.15], scale: [0.9, 1.06, 0.9] }
-          }
-          transition={
-            reduceMotion
-              ? { duration: 0 }
-              : {
-                  duration: 3.2,
-                  delay: 0.8 + i * 0.25,
-                  repeat: Infinity,
-                  ease: [0.4, 0, 0.2, 1],
-                }
-          }
-        />
-      ))}
+      {[58, 90, 120, 150].map((y, i) => {
+        const isHighlight =
+          (i === 0 && stepId === 'step-4-4') ||
+          ((i === 1 || i === 2) && stepId === 'step-4-5') ||
+          (i === 2 && stepId === 'step-4-6') ||
+          (i === 3 && stepId === 'step-4-7') ||
+          (stepId === 'step-4-8' || stepId === 'step-4-10');
+
+        return (
+          <motion.circle
+            key={y}
+            cx="224"
+            cy={y}
+            r={6 + i * 2}
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.6 }}
+            animate={
+              reduceMotion
+                ? { opacity: isHighlight ? 0.6 : 0.25, scale: 1 }
+                : {
+                    opacity: isHighlight ? [0.4, 0.85, 0.4] : [0.12, 0.4, 0.12],
+                    scale: isHighlight ? [0.95, 1.15, 0.95] : [0.9, 1.04, 0.9],
+                  }
+            }
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : {
+                    duration: 2.8,
+                    delay: 0.4 + i * 0.2,
+                    repeat: Infinity,
+                    ease: [0.4, 0, 0.2, 1],
+                  }
+            }
+          />
+        );
+      })}
     </ModuleFigureFrame>
   );
 }
@@ -1552,9 +1572,11 @@ export function CartoonWalkingStudy({
   reduceMotion = false,
   compact = false,
   breathingPhase = 'inhale',
+  phaseDurationMs,
 }: AnimationProps) {
   const draw = inkOrStatic(reduceMotion);
   const isExhaling = breathingPhase === 'exhale' || breathingPhase === 'rest';
+  const paceSec = (phaseDurationMs ?? 3000) / 1000;
 
   return (
     <ModuleFigureFrame
@@ -1635,7 +1657,7 @@ export function CartoonWalkingStudy({
         transition={
           reduceMotion
             ? { duration: 0 }
-            : { duration: 1.8, repeat: Infinity, repeatType: 'reverse', ease: [0.4, 0, 0.2, 1] }
+            : { duration: paceSec, repeat: Infinity, repeatType: 'reverse', ease: [0.37, 0, 0.63, 1] }
         }
         style={{ strokeWidth: 1.4 }}
         strokeDasharray="3 3"
@@ -1693,8 +1715,12 @@ export function CartoonEmptinessStudy({
   id = 'ink-module-emptiness',
   reduceMotion = false,
   compact = false,
+  breathingPhase = 'inhale',
+  phaseDurationMs,
 }: AnimationProps) {
   const draw = inkOrStatic(reduceMotion);
+  const isExpanding = breathingPhase === 'inhale' || breathingPhase === 'hold';
+  const paceSec = (phaseDurationMs ?? 4000) / 1000;
 
   return (
     <ModuleFigureFrame
@@ -1726,18 +1752,17 @@ export function CartoonEmptinessStudy({
               ? { pathLength: 1, opacity: 0.35 - i * 0.08 }
               : {
                   pathLength: 1,
-                  opacity: [0.15, 0.4 - i * 0.08, 0.15],
-                  scale: [0.98, 1.02, 0.98],
+                  opacity: isExpanding ? 0.45 - i * 0.08 : 0.2 - i * 0.04,
+                  scale: isExpanding ? 1.04 : 0.96,
                 }
           }
           transition={
             reduceMotion
               ? { duration: 0 }
               : {
-                  duration: 4.8,
-                  delay: i * 0.4,
-                  repeat: Infinity,
-                  ease: [0.4, 0, 0.2, 1],
+                  duration: paceSec,
+                  delay: i * 0.15,
+                  ease: [0.37, 0, 0.63, 1],
                 }
           }
           style={{ strokeWidth: 1, strokeDasharray: i === 1 ? '6 4' : '3 3', transformOrigin: '230px 115px' }}
@@ -1825,6 +1850,8 @@ export function CartoonEmptinessStudy({
 export function PracticeSitCartoon({
   moduleId,
   breathingPhase = 'inhale',
+  breathingPace,
+  phaseDurationMs,
   reduceMotion = false,
   compact = false,
   stepId,
@@ -1832,12 +1859,14 @@ export function PracticeSitCartoon({
 }: {
   moduleId: string;
   breathingPhase?: 'inhale' | 'hold' | 'exhale' | 'rest';
+  breathingPace?: BreathingPace;
+  phaseDurationMs?: number;
   reduceMotion?: boolean;
   compact?: boolean;
   stepId?: string;
   className?: string;
 }) {
-  const shared = { className, reduceMotion, compact, breathingPhase, stepId };
+  const shared = { className, reduceMotion, compact, breathingPhase, breathingPace, phaseDurationMs, stepId };
   switch (moduleId) {
     case 'module-breath':
       return <CartoonBreathSit {...shared} />;

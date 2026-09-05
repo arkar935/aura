@@ -307,6 +307,7 @@ export function useMeditationPacer({
     breathingPhase,
     breathingDurations: BREATHING_PACE_DURATIONS[currentStep.breathingPace],
     breathingPace: currentStep.breathingPace,
+    phaseDurationMs: BREATHING_PACE_DURATIONS[currentStep.breathingPace][breathingPhase],
     targetSessionMinutes,
     setTargetSessionMinutes,
     hasBegun,

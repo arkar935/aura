@@ -1765,13 +1765,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-7-1',
         stepNumber: 1,
-        title: 'Find the Walking Path',
+        title: 'The Walking Path',
         tradition: 'comparative',
         traditionLabel: 'The Dedicated Walkway (Caṅkama-patha)',
         instruction:
-          'Stand at the beginning of a straight line of 10 to 20 paces. Rest hands in front or behind the back (or fold them in Zen shashu against the chest). Let the gaze soften downward about six feet ahead.',
+          'Stand at the start of a clear path of 10 to 20 paces. Rest hands loosely or fold them in shashu. Let the gaze soften a few paces ahead.',
         subtext:
-          'Upright poise in standing is the foundation for conscious stepping.',
+          'Upright standing is the foundation for mindful stepping.',
         durationSeconds: 45,
         breathingPace: 'natural',
         keyConcept: 'Iriyāpatha (Postural Stability)',
@@ -1784,13 +1784,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-7-2',
         stepNumber: 2,
-        title: 'Feel the Soles of the Feet',
+        title: 'Feel the Soles',
         tradition: 'theravada',
         traditionLabel: 'Myanmar Theravada (Pathavī-dhātu)',
         instruction:
-          'Before moving, feel the weight of the entire body resting upon the soles. Notice the pressure against the floor, hardness or softness, warmth or coolness.',
+          'Before moving, feel the body’s weight through the soles. Notice contact, pressure, and temperature against the floor.',
         subtext:
-          'The earth element (pathavī) experienced directly through physical contact.',
+          'Direct contact with the earth element (pathavī).',
         durationSeconds: 45,
         breathingPace: 'natural',
         keyConcept: 'Pathavī-dhātu (Earth Element)',
@@ -1798,13 +1798,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-7-3',
         stepNumber: 3,
-        title: 'Notice the Intention to Move',
+        title: 'Notice the Intention',
         tradition: 'theravada',
         traditionLabel: 'Mahāsi Noting (Cetanā Recognition)',
         instruction:
-          'Before lifting a foot, become aware of the quiet mental intention to step. Note silently “intending, intending.” Notice how the mind leads and the body follows.',
+          'Before lifting a foot, notice the quiet impulse to move. Note softly: “intending, intending.” Mind leads; body follows.',
         subtext:
-          'Recognizing the subtle distinction between the mental volition (nāma) and the physical act (rūpa).',
+          'Discerning intention (nāma) before movement (rūpa).',
         durationSeconds: 50,
         breathingPace: 'noting',
         keyConcept: 'Cetanā (Volitional Intention)',
@@ -1821,9 +1821,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'theravada',
         traditionLabel: 'Mahāsi Noting (Vāyo-dhātu)',
         instruction:
-          'Slowly lift the heel and toes, noting “lifting.” Move the foot forward through the air, noting “moving.” Feel the lightness and motion of the wind element.',
+          'Slowly lift the heel and toes: note “lifting.” Move the foot forward: note “moving.” Feel the lightness of motion.',
         subtext:
-          'The foot suspended in space — sensations of tension and forward trajectory.',
+          'The wind element (vāyo-dhātu) in motion.',
         durationSeconds: 60,
         breathingPace: 'noting',
         keyConcept: 'Vāyo-dhātu (Wind Element in Motion)',
@@ -1831,13 +1831,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-7-5',
         stepNumber: 5,
-        title: 'Dropping and Pressing',
+        title: 'Placing and Pressing',
         tradition: 'theravada',
         traditionLabel: 'Mahāsi Noting (Phassa & Bhāro)',
         instruction:
-          'Lower the foot, noting “dropping.” As the sole meets the ground, note “touching.” As your weight shifts onto it, note “pressing.”',
+          'Lower the foot: note “dropping.” As the sole meets the ground, note “touching.” As weight shifts, note “pressing.”',
         subtext:
-          'Grounding each step fully before initiating the next movement.',
+          'Complete each step before beginning the next.',
         durationSeconds: 60,
         breathingPace: 'noting',
         keyConcept: 'Phassa (Sensory Touch)',
@@ -1849,9 +1849,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'zen',
         traditionLabel: 'Sōtō Zen Kinhin (Issoku-hanpo)',
         instruction:
-          'Now soften mental labels. Step half a foot length forward with each calm out-breath. Pause gently on the in-breath with weight balanced across both feet.',
+          'Soften labels. Step half a foot length on each out-breath; pause gently on the in-breath with weight balanced across both feet.',
         subtext:
-          'Walking not to arrive anywhere, but walking as the uninterrupted unfolding of Zazen.',
+          'Walking not to arrive, but as the uninterrupted unfolding of zazen.',
         durationSeconds: 75,
         breathingPace: 'slow',
         keyConcept: 'Issoku-hanpo (一息半歩)',
@@ -1868,9 +1868,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'comparative',
         traditionLabel: 'End of the Line (Āvattana)',
         instruction:
-          'When reaching the end of your walkway, come to a complete standstill. Note “stopping, stopping.” Notice the intention to turn. Pivot slowly in small arc steps, then stand centered.',
+          'At the path’s end, come to a complete standstill. Note “stopping.” Notice the intention to turn. Pivot in small steps and center.',
         subtext:
-          'Transitions reveal where mindfulness tends to lapse into automation.',
+          'Transitions reveal where mindfulness tends to lapse into habit.',
         durationSeconds: 50,
         breathingPace: 'natural',
         keyConcept: 'Āvattana (Conscious Turning)',
@@ -1878,13 +1878,13 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       {
         id: 'step-7-8',
         stepNumber: 8,
-        title: 'Continuous Presence on Foot',
+        title: 'Continuous Presence',
         tradition: 'comparative',
         traditionLabel: 'Integration (Gyōji · အမြဲမပြတ် သတိ)',
         instruction:
-          'Walk back along the path at an easy, natural pace. Let walking, breathing, and room sounds merge into one living field of awareness.',
+          'Walk back along the path at an easy pace. Let walking, breathing, and room sounds merge into one clear field of awareness.',
         subtext:
-          'Carry this grounded poise into every step you take off the cushion.',
+          'Carry this grounded poise into every step off the cushion.',
         durationSeconds: 60,
         breathingPace: 'open',
         keyConcept: 'Gyōji (Continuous Practice)',
@@ -2017,9 +2017,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'zen',
         traditionLabel: 'Boundless Posture (Kū no Zazen)',
         instruction:
-          'Sit in upright, relaxed stillness. Allow the boundary between the skin and the surrounding room to soften. Rest like the vast open sky through which clouds drift.',
+          'Sit upright and relaxed. Soften the boundary between skin and room. Rest like the vast open sky through which clouds drift.',
         subtext:
-          'Awareness is not a box enclosed within the skull, but the open space in which all events occur.',
+          'Awareness is the open space in which all events arise.',
         durationSeconds: 45,
         breathingPace: 'slow',
         keyConcept: 'Kū (Boundless Space)',
@@ -2036,9 +2036,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'comparative',
         traditionLabel: 'Witnessing the Flow (Anattā & Hishiryō)',
         instruction:
-          'Allow thoughts, memories, and ambient sounds to appear without pushing them away or holding onto them. Notice how each thought arises from silence and returns to silence.',
+          'Let thoughts and sounds appear without grasping or pushing away. Notice each thought arise from silence and return to silence.',
         subtext:
-          'Thoughts require no owner to arise and no effort to dissolve.',
+          'Thoughts need no owner to arise and no effort to dissolve.',
         durationSeconds: 60,
         breathingPace: 'natural',
         keyConcept: 'Hishiryō (Non-Thinking)',
@@ -2050,9 +2050,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'theravada',
         traditionLabel: 'Myanmar Theravada (Pañcakkhandhā Noting)',
         instruction:
-          'Gently observe: physical sensations (rūpa), pleasant or unpleasant feelings (vedanā), perceptions (saññā), mental urges (saṅkhāra), and consciousness (viññāṇa). Each is constantly changing.',
+          'Observe sensations, feelings, perceptions, impulses, and knowing. Each arises, shifts, and dissolves in turn.',
         subtext:
-          'None of the five aggregates remain still for even a single second.',
+          'None of the five aggregates remain unchanged for even a second.',
         durationSeconds: 70,
         breathingPace: 'noting',
         keyConcept: 'Pañcakkhandhā (Five Aggregates)',
@@ -2069,9 +2069,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'comparative',
         traditionLabel: 'Inquiry into Non-Self (Anattā-anupassanā)',
         instruction:
-          'Look backward toward the one who is looking. Is there a physical center, a permanent watcher, or a thinker? Or is there simply seeing, hearing, knowing?',
+          'Turn awareness back toward the watcher. Is there a solid center or thinker? Or simply seeing, hearing, and knowing?',
         subtext:
-          'There is experiencing, but no enduring entity behind experience.',
+          'Experiencing unfolds without an enduring owner behind it.',
         durationSeconds: 60,
         breathingPace: 'open',
         keyConcept: 'Anattā (Non-Self)',
@@ -2083,9 +2083,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'zen',
         traditionLabel: 'Prajñāpāramitā (Rūpaṃ Śūnyatā)',
         instruction:
-          'Feel the solid sensations in the legs, spine, and breath. Notice how under close observation, solidity turns into tingling, pulsing, vibrating energy without a fixed boundary.',
+          'Feel bodily sensations. Under close attention, solidity becomes vibrating, pulsing flow without a fixed boundary.',
         subtext:
-          'What seems solid is empty of fixed essence.',
+          'What seems solid is empty of fixed separate essence.',
         durationSeconds: 60,
         breathingPace: 'natural',
         keyConcept: 'Rūpaṃ Śūnyatā (色即是空)',
@@ -2102,9 +2102,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'zen',
         traditionLabel: 'Prajñāpāramitā (Śūnyatāiva Rūpam)',
         instruction:
-          'Now recognize that this openness is not blank nothingness. Openness expresses itself vividly as the breath, the chiming bell, the room temperature, and the heartbeat.',
+          'Openness is not blank void. It shows itself vividly as the breath, ambient sounds, warmth, and subtle pulse.',
         subtext:
-          'Emptiness is the mother of all living forms.',
+          'Emptiness manifests as the dynamic textures of experience.',
         durationSeconds: 60,
         breathingPace: 'open',
         keyConcept: 'Śūnyatāiva Rūpam (空即是色)',
@@ -2116,9 +2116,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'comparative',
         traditionLabel: 'Tathatā / Suññatā Vihāra',
         instruction:
-          'Let go of all technique and all searching. Rest in things as they are. Nothing to acquire, nothing to eliminate. Peaceful, awake, and transparent.',
+          'Drop all technique and searching. Rest in things as they are. Nothing to add, nothing to remove: awake and clear.',
         subtext:
-          'Dwelling in emptiness is dwelling in joyful unburdened clarity.',
+          'Dwelling in emptiness is resting in natural, unburdened presence.',
         durationSeconds: 70,
         breathingPace: 'natural',
         keyConcept: 'Tathatā (Suchness)',
@@ -2135,9 +2135,9 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         tradition: 'comparative',
         traditionLabel: 'Closing Dedication (Karuṇā & Puññānumodanā)',
         instruction:
-          'From this ungraspable open ground, allow a quiet wish for the freedom and peace of all living beings to radiate in all directions. Open the eyes gently.',
+          'From this ungrasped ground, extend a quiet wish for the peace of all beings everywhere. Gently open the eyes.',
         subtext:
-          'Emptiness and compassion are two wings of a single bird.',
+          'Emptiness and compassion are two wings of one bird.',
         durationSeconds: 50,
         breathingPace: 'natural',
         keyConcept: 'Mahā-karuṇā (Great Compassion)',
