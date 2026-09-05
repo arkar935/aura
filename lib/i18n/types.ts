@@ -335,6 +335,28 @@ export interface TranslationDictionary {
       philosophyMatrix: string;
       glossary: string;
       progression: string;
+      journal: string;
+      analytics: string;
+    };
+    studyChrome?: {
+      lineageOrigin: string;
+      philosophicalPremise: string;
+      canonicalBasis: string;
+      practicalMethodology: string;
+      philosophicalAim: string;
+      epistemologicalSynthesis: string;
+      convergentInsights: string;
+      divergentNuances: string;
+      scholarlyNote: string;
+      keyTermsPlate: string;
+      practiceStepsPlate: string;
+      stepPace: string;
+      stepDuration: string;
+      moduleOverview: string;
+      canonicalQuotes: string;
+      returnToPractice: string;
+      subtabsAriaLabel: string;
+      moduleSelector: string;
     };
     philosophyGuide: {
       coreEssence: {

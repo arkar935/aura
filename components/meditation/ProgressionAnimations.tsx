@@ -1545,6 +1545,282 @@ export function CartoonHearingField({
   );
 }
 
+/** Walking study — mindful step, shashu posture, lift/move/drop trajectory. */
+export function CartoonWalkingStudy({
+  className = 'w-full',
+  id = 'ink-module-walking',
+  reduceMotion = false,
+  compact = false,
+  breathingPhase = 'inhale',
+}: AnimationProps) {
+  const draw = inkOrStatic(reduceMotion);
+  const isExhaling = breathingPhase === 'exhale' || breathingPhase === 'rest';
+
+  return (
+    <ModuleFigureFrame
+      id={id}
+      className={className}
+      compact={compact}
+      label="Fig. · Walking"
+      hint="| Kinhin · Caṅkama · Six-phase stride"
+    >
+      {/* 1. Ground Datum Pathway */}
+      <motion.path
+        d="M 30 185 L 430 185"
+        initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.25 }}
+        transition={{ duration: reduceMotion ? 0 : 1.2, ease: 'easeOut' }}
+        strokeDasharray="4 4"
+      />
+
+      {/* Pathway Metric Ticks */}
+      {[100, 180, 260, 340].map((x) => (
+        <motion.path
+          key={x}
+          d={`M ${x} 181 L ${x} 189`}
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 0.3 }}
+          transition={{ duration: reduceMotion ? 0 : 0.8 }}
+        />
+      ))}
+
+      {/* 2. Walking Silhouette: Upright Posture with Hands in Shashu */}
+      {/* Head */}
+      <motion.circle
+        cx="210"
+        cy="52"
+        r="13"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.2 }}
+      />
+
+      {/* Robe / Torso in Upright Motion */}
+      <motion.path
+        d="M 218 65 C 228 78, 230 100, 226 128 C 222 148, 218 166, 216 182"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.3 }}
+        style={{ strokeWidth: 1.8 }}
+      />
+      <motion.path
+        d="M 204 65 C 196 82, 192 108, 194 136 C 196 156, 198 172, 196 184"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.35 }}
+        style={{ strokeWidth: 1.6 }}
+      />
+
+      {/* Shashu Mudrā (Hands Folded Over Sternum) */}
+      <motion.path
+        d="M 198 100 C 208 94, 218 94, 224 100"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.45 }}
+        style={{ strokeWidth: 1.8 }}
+      />
+      <motion.ellipse
+        cx="212"
+        cy="104"
+        rx="8"
+        ry="5"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.5 }}
+      />
+
+      {/* 3. Kinetic Trajectory Arc: Lift → Move → Drop */}
+      <motion.path
+        d="M 200 185 C 215 152, 255 152, 275 185"
+        initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+        animate={{
+          pathLength: 1,
+          opacity: isExhaling ? 0.85 : 0.4,
+        }}
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { duration: 1.8, repeat: Infinity, repeatType: 'reverse', ease: [0.4, 0, 0.2, 1] }
+        }
+        style={{ strokeWidth: 1.4 }}
+        strokeDasharray="3 3"
+      />
+
+      {/* Leading Foot Contact Plate */}
+      <motion.path
+        d="M 265 185 L 285 185"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.6 }}
+        style={{ strokeWidth: 2 }}
+      />
+
+      {/* Trailing Foot Stability Plate */}
+      <motion.path
+        d="M 188 185 L 206 185"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.65 }}
+        style={{ strokeWidth: 2 }}
+      />
+
+      {/* Intention / Phassa Indicator Dots */}
+      {[
+        { cx: 202, cy: 172, label: 'LIFT' },
+        { cx: 238, cy: 154, label: 'MOVE' },
+        { cx: 274, cy: 172, label: 'DROP' },
+      ].map((pt, i) => (
+        <g key={pt.label}>
+          <motion.circle
+            cx={pt.cx}
+            cy={pt.cy}
+            r="3"
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={
+              reduceMotion
+                ? { opacity: 0.6 }
+                : { opacity: [0.2, 0.8, 0.2] }
+            }
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : { duration: 2.4, delay: i * 0.4, repeat: Infinity, ease: 'easeInOut' }
+            }
+            className="fill-black/30 dark:fill-white/30"
+          />
+        </g>
+      ))}
+    </ModuleFigureFrame>
+  );
+}
+
+/** Emptiness study — ungraspable open ground, dissolving form, radiant Ensō horizon. */
+export function CartoonEmptinessStudy({
+  className = 'w-full',
+  id = 'ink-module-emptiness',
+  reduceMotion = false,
+  compact = false,
+}: AnimationProps) {
+  const draw = inkOrStatic(reduceMotion);
+
+  return (
+    <ModuleFigureFrame
+      id={id}
+      className={className}
+      compact={compact}
+      label="Fig. · Emptiness"
+      hint="| Śūnyatā · Suññatā · Luminous Openness"
+    >
+      {/* 1. Ground Datum Line */}
+      <motion.path
+        d="M 60 185 L 400 185"
+        initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.2 }}
+        transition={{ duration: reduceMotion ? 0 : 1.2, ease: 'easeOut' }}
+        strokeDasharray="4 4"
+      />
+
+      {/* 2. Concentric Radiating Open Horizons (Boundless Space) */}
+      {[50, 85, 120].map((r, i) => (
+        <motion.circle
+          key={r}
+          cx="230"
+          cy="115"
+          r={r}
+          initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+          animate={
+            reduceMotion
+              ? { pathLength: 1, opacity: 0.35 - i * 0.08 }
+              : {
+                  pathLength: 1,
+                  opacity: [0.15, 0.4 - i * 0.08, 0.15],
+                  scale: [0.98, 1.02, 0.98],
+                }
+          }
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : {
+                  duration: 4.8,
+                  delay: i * 0.4,
+                  repeat: Infinity,
+                  ease: [0.4, 0, 0.2, 1],
+                }
+          }
+          style={{ strokeWidth: 1, strokeDasharray: i === 1 ? '6 4' : '3 3', transformOrigin: '230px 115px' }}
+        />
+      ))}
+
+      {/* 3. Seated Transparent Silhouette (Form Dissolving into Emptiness) */}
+      {/* Lotus Base */}
+      <motion.path
+        d="M 180 185 C 200 178, 260 178, 280 185"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.15 }}
+        style={{ strokeWidth: 1.6 }}
+      />
+
+      {/* Torso Outline */}
+      <motion.path
+        d="M 272 184 C 265 158, 258 136, 250 114 C 244 98, 246 88, 238 78 C 230 70, 222 72, 218 82 C 212 98, 204 124, 196 148 C 190 166, 188 178, 192 184"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.3 }}
+        style={{ strokeWidth: 1.4 }}
+        strokeDasharray="5 3"
+      />
+
+      {/* Head Outline (Clear Sky) */}
+      <motion.circle
+        cx="228"
+        cy="66"
+        r="13"
+        {...draw}
+        transition={{ ...inkDrawTransition, delay: reduceMotion ? 0 : 0.45 }}
+        style={{ strokeWidth: 1.4 }}
+      />
+
+      {/* Central Luminous Dot: Unconditioned Stillness */}
+      <motion.circle
+        cx="228"
+        cy="115"
+        r="3.5"
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={
+          reduceMotion
+            ? { opacity: 0.8 }
+            : { opacity: [0.4, 0.95, 0.4] }
+        }
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }
+        }
+        className="fill-black/40 dark:fill-white/40"
+      />
+
+      {/* Dynamic Floating Radiance Particles */}
+      {[
+        { cx: 160, cy: 80 },
+        { cx: 300, cy: 80 },
+        { cx: 140, cy: 130 },
+        { cx: 320, cy: 130 },
+      ].map((pt, i) => (
+        <motion.circle
+          key={i}
+          cx={pt.cx}
+          cy={pt.cy}
+          r="1.5"
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={
+            reduceMotion
+              ? { opacity: 0.4 }
+              : { opacity: [0.1, 0.6, 0.1] }
+          }
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : { duration: 3.6, delay: i * 0.5, repeat: Infinity, ease: 'easeInOut' }
+          }
+          className="fill-black/30 dark:fill-white/30"
+        />
+      ))}
+    </ModuleFigureFrame>
+  );
+}
+
 /** Single helper for practice start, practice after Start, and study module cards. */
 export function PracticeSitCartoon({
   moduleId,
@@ -1575,6 +1851,10 @@ export function PracticeSitCartoon({
       return <CartoonMettaRadiance {...shared} />;
     case 'module-sound':
       return <CartoonHearingField {...shared} />;
+    case 'module-walking':
+      return <CartoonWalkingStudy {...shared} />;
+    case 'module-emptiness':
+      return <CartoonEmptinessStudy {...shared} />;
     default:
       return <CartoonBreathSit {...shared} />;
   }

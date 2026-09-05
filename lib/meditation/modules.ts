@@ -1643,4 +1643,505 @@ export const MEDITATION_MODULES: MeditationModule[] = [
       },
     ],
   },
+  {
+    id: 'module-walking',
+    number: 7,
+    title: 'Walking: Kinhin & Caṅkama',
+    subtitle: 'Sōtō Zen Half-Step Flow vs. Myanmar Mahāsi Six-Phase Stepping',
+    description:
+      'Walking practice as an unbroken continuum of mindfulness. Sōtō Zen kinhin coordinates upright posture and subtle breath pacing at half a step per breath cycle. Myanmar Mahāsi caṅkama unpacks each step into discrete stages of intention, lifting, moving, dropping, and touching — transforming ordinary locomotion into direct insight into materiality (rūpa) and mental intention (nāma).',
+    estimatedMinutes: 10,
+    zenFocus: 'Kinhin (経行) — Meditative walking with hands in Shashu; continuous seated presence in kinetic motion',
+    theravadaFocus: 'Caṅkama (စင်္ကြံ လျှောက်ခြင်း) — Noting intention and physical movement of lifting, moving, and placing',
+    chimeStyle: 'burmese_kyeezee',
+    recommendedBinauralFreq: 10.0, // 10.0 Hz Alpha for alert meditative stride
+    studyData: {
+      title: 'The Dharma of Walking: Kinhin and Caṅkama',
+      subtitle: 'Continuous Unhurried Presence (Dōgen) vs. Moment-to-moment Intention Noting (Mahāsi Vipassanā)',
+      overview:
+        'Walking meditation is not an informal break between periods of seated practice, but a vital training ground where stillness meets kinetic motion. Zen kinhin maintains the ungrasping poise of Shikantaza on foot, stepping half a footlength with each slow exhalation. Myanmar Theravāda caṅkama uses the pathway of walking to dissect the psycho-physical continuum, training the mind to perceive the mental intention (cetanā) that precedes each physical movement and the shifting tactile sensations of pressure, coolness, and release under the foot.',
+      zenPerspective: {
+        traditionName: 'Sōtō Zen / Chan Kinhin',
+        lineageOrigin: 'Eihei Dōgen Zenji (1200–1253 CE), Eihei Shingi (Rules of Purity for Eiheiji), Master Hongzhi Zhengjue',
+        coreConcept: 'Kinhin (経行) & Shashu (叉手) — Walking as the living manifestation of Zazen',
+        canonicalBasis: 'Eihei Shingi (Kinhin-ki), Fukanzazengi, Shōbōgenzō "Gyōji" (Ceaseless Practice)',
+        practicalMethod:
+          'Hold the hands in Shashu: fold the left hand into a light fist with the thumb enclosed, rest it against the center of the chest, and cover it with the right palm, forearms parallel to the earth. Lower the gaze forty-five degrees forward. Advance forward half a footlength with each full exhalation. Do not hurry toward a destination; every single footfall is complete and self-contained.',
+        philosophicalAim:
+          'To demonstrate that practice is not confined to the meditation cushion. In walking, the mountains and rivers walk; the practitioner experiences no division between the traveler, the walking, and the earth.',
+        primaryKeyTerms: [
+          {
+            term: 'Kinhin',
+            script: '経行',
+            transliteration: 'Kin-hin',
+            definition: 'Meditative walking; literally "passing through like warp threads in weaving".',
+          },
+          {
+            term: 'Shashu',
+            script: '叉手',
+            transliteration: 'Sha-shu',
+            definition: 'Hand mudrā held against the sternum during walking and standing meditation.',
+          },
+          {
+            term: 'Issoku-hanpo',
+            script: '一息半歩',
+            transliteration: 'Is-soku han-po',
+            definition: 'One breath, half a step; pacing bodily movement in harmony with natural breathing.',
+          },
+        ],
+        quotes: [
+          {
+            author: 'Eihei Dōgen Zenji',
+            source: 'Shōbōgenzō "Gyōji" (1242 CE)',
+            text: 'Walking is itself the ultimate reality. When you walk, there is nothing apart from walking. When you sit, there is nothing apart from sitting.',
+          },
+          {
+            author: 'Master Hongzhi Zhengjue',
+            source: 'Cultivating the Empty Field',
+            text: 'Silently step, seamlessly adapt. Without leaving your home ground, step by step you manifest the boundless treasury of light.',
+          },
+        ],
+      },
+      theravadaPerspective: {
+        traditionName: 'Myanmar Theravāda (Caṅkama & Mahāsi Vipassanā)',
+        lineageOrigin: 'Venerable Mahāsi Sayadaw (1904–1982), Ledi Sayadaw (1846–1923), Mahāsatipaṭṭhāna Sutta',
+        coreConcept: 'Caṅkama (စင်္ကြံ) & Iriyāpatha Satipaṭṭhāna (Mindfulness of the Four Postures)',
+        canonicalBasis: 'Mahāsatipaṭṭhāna Sutta (Dīgha Nikāya 22, Iriyāpathababba), Visuddhimagga, Mahāsi Sayadaw "Practical Vipassanā Meditative Exercises"',
+        practicalMethod:
+          'Designate a straight path of 15 to 25 paces. Clasp hands loosely in front or behind the lower back. Before taking a step, notice the intention to step ("intending, intending"). Slowly lift the foot ("lifting"), carry it forward ("moving"), lower it ("dropping"), make contact with the floor ("touching"), and place weight ("pressing"). At the end of the walkway, pause, notice the intention to turn ("turning"), turn mindfully, and begin anew.',
+        philosophicalAim:
+          'To directly discern the causal relationship between nāma (mental volition/intention) and rūpa (physical movement and the four elements: earth/pathavī, fire/tejo, water/āpo, wind/vāyo), dissolving the persistent delusion that there is an independent "walker" who walks.',
+        primaryKeyTerms: [
+          {
+            term: 'Caṅkama',
+            script: 'စင်္ကြံ',
+            transliteration: 'Caṅkama',
+            definition: 'Walking meditation; pacing attentively along a designated path.',
+          },
+          {
+            term: 'Iriyāpatha',
+            script: 'ဣရိယာပုထ်',
+            transliteration: 'Iriyāpatha',
+            definition: 'The four natural bodily postures: walking, standing, sitting, and lying down.',
+          },
+          {
+            term: 'Cetanā',
+            script: 'စေတနာ',
+            transliteration: 'Cetanā',
+            definition: 'Mental volition; the intentional impulse that precedes physical movement.',
+          },
+        ],
+        quotes: [
+          {
+            author: 'Mahāsi Sayadaw',
+            source: 'Practical Vipassanā Meditative Exercises',
+            text: 'When walking, the meditator should observe: as the foot lifts, note "lifting"; as it pushes forward, note "moving"; as it comes down, note "dropping". Perceive the actual tactile sensations as they arise and pass away.',
+          },
+          {
+            author: 'Mahāsatipaṭṭhāna Sutta',
+            source: 'Dīgha Nikāya 22',
+            text: 'When walking, one understands: "I am walking"; when standing, one understands: "I am standing". Thus one abides contemplating the body in the body.',
+          },
+        ],
+      },
+      comparativeSynthesis: {
+        epistemologicalComparison:
+          'Zen walks in uninterrupted stillness where each half-step embodies the whole universe; Myanmar Theravāda analytically examines the micro-moments of intention and sensation to deconstruct the illusion of an ego-agent.',
+        convergentInsights: [
+          'Both establish that mindful walking is an equal, indispensable pillar of spiritual practice alongside sitting.',
+          'Both emphasize slow, conscious movement that breaks automatic habitual velocity.',
+          'Both reveal that walking requires no destination; the pathway itself is the locus of awakening.',
+        ],
+        divergentNuances: [
+          'Hand Mudrā: Zen maintains precise chest mudrā (shashu); Theravāda allows clasped hands in front or behind the lower back for ease.',
+          'Movement Rhythm: Zen anchors one step to one complete exhalation; Theravāda articulates up to six discrete mental labels per step (intending, lifting, pushing, dropping, touching, pressing).',
+          'Conceptual Frame: Zen actualizes wholeness in motion; Theravāda cultivates analytical discernment of mental intention versus physical matter.',
+        ],
+        scholarlyNote:
+          'Practitioners often find that alternating between seated meditation and walking meditation restores physical vigor, prevents mental torpor (thina-middha), and bridges contemplative lucidity directly into the activities of daily life.',
+      },
+    },
+    practiceSteps: [
+      {
+        id: 'step-7-1',
+        stepNumber: 1,
+        title: 'Find the Walking Path',
+        tradition: 'comparative',
+        traditionLabel: 'The Dedicated Walkway (Caṅkama-patha)',
+        instruction:
+          'Stand at the beginning of a straight line of 10 to 20 paces. Rest hands in front or behind the back (or fold them in Zen shashu against the chest). Let the gaze soften downward about six feet ahead.',
+        subtext:
+          'Upright poise in standing is the foundation for conscious stepping.',
+        durationSeconds: 45,
+        breathingPace: 'natural',
+        keyConcept: 'Iriyāpatha (Postural Stability)',
+        paliOrJapaneseTerm: {
+          term: 'Iriyāpatha',
+          script: 'ဣရိယာပုထ်',
+          definition: 'Mindful posture; establishing physical balance before locomotion begins.',
+        },
+      },
+      {
+        id: 'step-7-2',
+        stepNumber: 2,
+        title: 'Feel the Soles of the Feet',
+        tradition: 'theravada',
+        traditionLabel: 'Myanmar Theravada (Pathavī-dhātu)',
+        instruction:
+          'Before moving, feel the weight of the entire body resting upon the soles. Notice the pressure against the floor, hardness or softness, warmth or coolness.',
+        subtext:
+          'The earth element (pathavī) experienced directly through physical contact.',
+        durationSeconds: 45,
+        breathingPace: 'natural',
+        keyConcept: 'Pathavī-dhātu (Earth Element)',
+      },
+      {
+        id: 'step-7-3',
+        stepNumber: 3,
+        title: 'Notice the Intention to Move',
+        tradition: 'theravada',
+        traditionLabel: 'Mahāsi Noting (Cetanā Recognition)',
+        instruction:
+          'Before lifting a foot, become aware of the quiet mental intention to step. Note silently “intending, intending.” Notice how the mind leads and the body follows.',
+        subtext:
+          'Recognizing the subtle distinction between the mental volition (nāma) and the physical act (rūpa).',
+        durationSeconds: 50,
+        breathingPace: 'noting',
+        keyConcept: 'Cetanā (Volitional Intention)',
+        paliOrJapaneseTerm: {
+          term: 'Cetanā',
+          script: 'စေတနာ',
+          definition: 'The mental impulse of intention that precedes physical action.',
+        },
+      },
+      {
+        id: 'step-7-4',
+        stepNumber: 4,
+        title: 'Lifting and Moving',
+        tradition: 'theravada',
+        traditionLabel: 'Mahāsi Noting (Vāyo-dhātu)',
+        instruction:
+          'Slowly lift the heel and toes, noting “lifting.” Move the foot forward through the air, noting “moving.” Feel the lightness and motion of the wind element.',
+        subtext:
+          'The foot suspended in space — sensations of tension and forward trajectory.',
+        durationSeconds: 60,
+        breathingPace: 'noting',
+        keyConcept: 'Vāyo-dhātu (Wind Element in Motion)',
+      },
+      {
+        id: 'step-7-5',
+        stepNumber: 5,
+        title: 'Dropping and Pressing',
+        tradition: 'theravada',
+        traditionLabel: 'Mahāsi Noting (Phassa & Bhāro)',
+        instruction:
+          'Lower the foot, noting “dropping.” As the sole meets the ground, note “touching.” As your weight shifts onto it, note “pressing.”',
+        subtext:
+          'Grounding each step fully before initiating the next movement.',
+        durationSeconds: 60,
+        breathingPace: 'noting',
+        keyConcept: 'Phassa (Sensory Touch)',
+      },
+      {
+        id: 'step-7-6',
+        stepNumber: 6,
+        title: 'One Breath, Half a Step',
+        tradition: 'zen',
+        traditionLabel: 'Sōtō Zen Kinhin (Issoku-hanpo)',
+        instruction:
+          'Now soften mental labels. Step half a foot length forward with each calm out-breath. Pause gently on the in-breath with weight balanced across both feet.',
+        subtext:
+          'Walking not to arrive anywhere, but walking as the uninterrupted unfolding of Zazen.',
+        durationSeconds: 75,
+        breathingPace: 'slow',
+        keyConcept: 'Issoku-hanpo (一息半歩)',
+        paliOrJapaneseTerm: {
+          term: 'Issoku-hanpo',
+          script: '一息半歩',
+          definition: 'One breath, half a step; the harmonized cadence of Sōtō Zen kinhin.',
+        },
+      },
+      {
+        id: 'step-7-7',
+        stepNumber: 7,
+        title: 'The Mindful Turn',
+        tradition: 'comparative',
+        traditionLabel: 'End of the Line (Āvattana)',
+        instruction:
+          'When reaching the end of your walkway, come to a complete standstill. Note “stopping, stopping.” Notice the intention to turn. Pivot slowly in small arc steps, then stand centered.',
+        subtext:
+          'Transitions reveal where mindfulness tends to lapse into automation.',
+        durationSeconds: 50,
+        breathingPace: 'natural',
+        keyConcept: 'Āvattana (Conscious Turning)',
+      },
+      {
+        id: 'step-7-8',
+        stepNumber: 8,
+        title: 'Continuous Presence on Foot',
+        tradition: 'comparative',
+        traditionLabel: 'Integration (Gyōji · အမြဲမပြတ် သတိ)',
+        instruction:
+          'Walk back along the path at an easy, natural pace. Let walking, breathing, and room sounds merge into one living field of awareness.',
+        subtext:
+          'Carry this grounded poise into every step you take off the cushion.',
+        durationSeconds: 60,
+        breathingPace: 'open',
+        keyConcept: 'Gyōji (Continuous Practice)',
+      },
+    ],
+  },
+  {
+    id: 'module-emptiness',
+    number: 8,
+    title: 'Emptiness: Śūnyatā & Suññatā',
+    subtitle: 'Zen Heart Sutra Non-Duality vs. Theravāda Anattā & Voidness',
+    description:
+      'An inquiry into the core teaching of emptiness. Sōtō Zen reveals emptiness not as blank nothingness, but as the boundless, interconnected suchness of all form (Rūpaṃ śūnyatā). Myanmar Theravāda investigates suññatā through anattā — systematically observing how all five aggregates are empty of an enduring soul, owner, or permanent essence.',
+    estimatedMinutes: 12,
+    zenFocus: 'Kū (空) — Form is emptiness, emptiness is form; boundless non-dual spaciousness',
+    theravadaFocus: 'Suññatā & Anattā (သုညတ / အနတ္တ) — Empty of a permanent self, owner, or controller',
+    chimeStyle: 'temple_bell',
+    recommendedBinauralFreq: 7.83, // 7.83 Hz Schumann Resonance for vast open stillness
+    studyData: {
+      title: 'The Great Open Ground: Śūnyatā and Suññatā',
+      subtitle: 'The Non-Dual Sky of the Heart Sutra vs. The Deconstructive Voidness of the Pali Canon',
+      overview:
+        'Emptiness is the apex and foundational insight of both Buddhist traditions, guarding against both nihilism and eternalism. In Zen, emptiness (śūnyatā / kū) points to the radical interdependence and transparency of reality: form is not separate from openness, and thoughts, sounds, and breath are the dynamic play of luminous emptiness. In Myanmar Theravāda, suññatā is contemplated through the lens of non-self (anattā) and dependent origination (paṭiccasamuppāda): investigating each arising phenomenon to realize it is void of self, devoid of stability, and free from an internal commander.',
+      zenPerspective: {
+        traditionName: 'Mahāyāna Zen / Prajñāpāramitā',
+        lineageOrigin: 'Avalokiteśvara Bodhisattva, Master Huineng (638–713 CE), Eihei Dōgen (Genjōkōan)',
+        coreConcept: 'Kū (空) & Rūpaṃ Śūnyatā (色即是空 — Form is Emptiness)',
+        canonicalBasis: 'Heart Sutra (Prajñāpāramitā Hṛdaya), Diamond Sutra (Vajracchedikā), Dōgen "Genjōkōan"',
+        practicalMethod:
+          'Rest as open, unbound presence. When sounds, body sensations, or thoughts arise, recognize that they lack solid, independent existence. They emerge from stillness and dissolve into stillness like patterns in water. Do not try to blank the mind or grasp at empty space; simply allow all experiences to reveal their natural ungrabable transparency.',
+        philosophicalAim:
+          'Dissolution of the dualistic boundary between subject and object, inside and outside, samsara and nirvana. Experiencing the original radiance of things just as they are (tathatā / suchness).',
+        primaryKeyTerms: [
+          {
+            term: 'Kū',
+            script: '空',
+            transliteration: 'Kū / Śūnyatā',
+            definition: 'Emptiness; the open, ungraspable, interdependent nature of all phenomena.',
+          },
+          {
+            term: 'Genjōkōan',
+            script: '現成公案',
+            transliteration: 'Gen-jō-kō-an',
+            definition: 'Actualization of fundamental reality in immediate, everyday experience.',
+          },
+          {
+            term: 'Shin',
+            script: '心',
+            transliteration: 'Shin / Citta',
+            definition: 'The boundless luminous mind before dualistic discrimination arises.',
+          },
+        ],
+        quotes: [
+          {
+            author: 'Heart Sutra',
+            source: 'Prajñāpāramitā Hṛdaya',
+            text: 'Form does not differ from emptiness; emptiness does not differ from form. That which is form is emptiness; that which is emptiness is form. The same is true of feelings, perceptions, impulses, and consciousness.',
+          },
+          {
+            author: 'Sixth Patriarch Huineng',
+            source: 'Platform Sutra (8th Century CE)',
+            text: 'Fundamentally there is not a single thing; where can dust alight? When the mind is free from clinging, the pure nature of reality displays itself.',
+          },
+        ],
+      },
+      theravadaPerspective: {
+        traditionName: 'Myanmar Theravāda (Suññatā & Anattā Lineage)',
+        lineageOrigin: 'Venerable Mahāsi Sayadaw, Mogok Sayadaw (1899–1962), Ledi Sayadaw (1846–1923)',
+        coreConcept: 'Suññatā (သုညတ) & Anattā (အနတ္တ) — Void of an abiding self or owner',
+        canonicalBasis: 'Cūḷasuññata Sutta (Majjhima Nikāya 121), Anattalakkhaṇa Sutta (Saṃyutta Nikāya 22.59), Visuddhimagga',
+        practicalMethod:
+          'Examine each experiential component: bodily feeling, perception, mental formation, consciousness. Note them clearly as they rise and vanish. Ask quietly in direct observation: Can any of these be commanded to endure? Is there a central owner behind them? Seeing their constant cessation (bhaṅga), realize they are empty of self-entity (atta-suñña).',
+        philosophicalAim:
+          'Disenchantment with identification (nibbidā), release from grasping (virāga), and cessation of suffering through realizing the unconditioned peace of Nibbāna.',
+        primaryKeyTerms: [
+          {
+            term: 'Suññatā',
+            script: 'သုညတ',
+            transliteration: 'Suññatā',
+            definition: 'Voidness, emptiness; free from permanent selfhood, substance, or ownership.',
+          },
+          {
+            term: 'Anattā',
+            script: 'အနတ္တ',
+            transliteration: 'Anattā',
+            definition: 'Non-self; the complete absence of an autonomous controller in any phenomenon.',
+          },
+          {
+            term: 'Paṭiccasamuppāda',
+            script: 'ပဋိစ္စသမုပ္ပါဒ်',
+            transliteration: 'Paṭiccasamuppāda',
+            definition: 'Dependent origination; the causal interrelationship of all conditioned phenomena.',
+          },
+        ],
+        quotes: [
+          {
+            author: 'Suññatā Sutta',
+            source: 'Majjhima Nikāya 121',
+            text: 'Whatever is not there, one regards as void of that; whatever remains, one knows as present: "This is present." Thus there is entry into emptiness that is undeflected and pure.',
+          },
+          {
+            author: 'Mogok Sayadaw',
+            source: 'Discourses on Dependent Origination',
+            text: 'All phenomena are merely arising and dissolving. When one sees this continuous passing, the illusion of an unchanging person collapses. What remains is only cause and effect.',
+          },
+        ],
+      },
+      comparativeSynthesis: {
+        epistemologicalComparison:
+          'Zen views emptiness as the affirmative, unconditioned totality of living experience; Theravāda uses emptiness as an empirical scalpel to sever self-attachment and craving across the five aggregates.',
+        convergentInsights: [
+          'Both emphatically reject nihilism (ucchedavāda) and eternalism (sassatavāda).',
+          'Both affirm that suffering arises exclusively from mistaking empty, impermanent events for an enduring ego.',
+          'Both locate the ultimate peace not in escaping the world, but in awakening to the unconditioned nature of the present moment.',
+        ],
+        divergentNuances: [
+          'Affirmative Radiant Void vs. Analytical Deconstructive Void: Zen embraces form as emptiness itself; Theravāda dissects phenomena into transient mental and material elements (nāma-rūpa).',
+          'Practice Language: Zen employs poetry, paradox, and immediate pointing; Theravāda relies on systematic categorization of the aggregates and causal links.',
+          'Culmination Frame: Zen emphasizes the original completeness of the ordinary mind; Theravāda maps the progressive disenchantment leading to the unconditioned element (Asaṅkhata-dhātu).',
+        ],
+        scholarlyNote:
+          'Far from cold indifference, the realization of emptiness in both traditions unlocks boundless compassion: when there is no rigid ego-fortress to defend, empathy for all beings arises effortlessly and unobstructed.',
+      },
+    },
+    practiceSteps: [
+      {
+        id: 'step-8-1',
+        stepNumber: 1,
+        title: 'The Open Horizon',
+        tradition: 'zen',
+        traditionLabel: 'Boundless Posture (Kū no Zazen)',
+        instruction:
+          'Sit in upright, relaxed stillness. Allow the boundary between the skin and the surrounding room to soften. Rest like the vast open sky through which clouds drift.',
+        subtext:
+          'Awareness is not a box enclosed within the skull, but the open space in which all events occur.',
+        durationSeconds: 45,
+        breathingPace: 'slow',
+        keyConcept: 'Kū (Boundless Space)',
+        paliOrJapaneseTerm: {
+          term: 'Kū',
+          script: '空',
+          definition: 'Emptiness; space devoid of boundary or self-imprisonment.',
+        },
+      },
+      {
+        id: 'step-8-2',
+        stepNumber: 2,
+        title: 'Clouds in the Open Sky',
+        tradition: 'comparative',
+        traditionLabel: 'Witnessing the Flow (Anattā & Hishiryō)',
+        instruction:
+          'Allow thoughts, memories, and ambient sounds to appear without pushing them away or holding onto them. Notice how each thought arises from silence and returns to silence.',
+        subtext:
+          'Thoughts require no owner to arise and no effort to dissolve.',
+        durationSeconds: 60,
+        breathingPace: 'natural',
+        keyConcept: 'Hishiryō (Non-Thinking)',
+      },
+      {
+        id: 'step-8-3',
+        stepNumber: 3,
+        title: 'The Five Streams',
+        tradition: 'theravada',
+        traditionLabel: 'Myanmar Theravada (Pañcakkhandhā Noting)',
+        instruction:
+          'Gently observe: physical sensations (rūpa), pleasant or unpleasant feelings (vedanā), perceptions (saññā), mental urges (saṅkhāra), and consciousness (viññāṇa). Each is constantly changing.',
+        subtext:
+          'None of the five aggregates remain still for even a single second.',
+        durationSeconds: 70,
+        breathingPace: 'noting',
+        keyConcept: 'Pañcakkhandhā (Five Aggregates)',
+        paliOrJapaneseTerm: {
+          term: 'Khandha',
+          script: 'ခန္ဓာ',
+          definition: 'The five aggregates of clinging that comprise empirical experience.',
+        },
+      },
+      {
+        id: 'step-8-4',
+        stepNumber: 4,
+        title: 'Looking for the Observer',
+        tradition: 'comparative',
+        traditionLabel: 'Inquiry into Non-Self (Anattā-anupassanā)',
+        instruction:
+          'Look backward toward the one who is looking. Is there a physical center, a permanent watcher, or a thinker? Or is there simply seeing, hearing, knowing?',
+        subtext:
+          'There is experiencing, but no enduring entity behind experience.',
+        durationSeconds: 60,
+        breathingPace: 'open',
+        keyConcept: 'Anattā (Non-Self)',
+      },
+      {
+        id: 'step-8-5',
+        stepNumber: 5,
+        title: 'Form is Emptiness',
+        tradition: 'zen',
+        traditionLabel: 'Prajñāpāramitā (Rūpaṃ Śūnyatā)',
+        instruction:
+          'Feel the solid sensations in the legs, spine, and breath. Notice how under close observation, solidity turns into tingling, pulsing, vibrating energy without a fixed boundary.',
+        subtext:
+          'What seems solid is empty of fixed essence.',
+        durationSeconds: 60,
+        breathingPace: 'natural',
+        keyConcept: 'Rūpaṃ Śūnyatā (色即是空)',
+        paliOrJapaneseTerm: {
+          term: 'Rūpaṃ Śūnyatā',
+          script: '色即是空',
+          definition: 'Form is emptiness; matter is transparent and devoid of separate selfhood.',
+        },
+      },
+      {
+        id: 'step-8-6',
+        stepNumber: 6,
+        title: 'Emptiness is Form',
+        tradition: 'zen',
+        traditionLabel: 'Prajñāpāramitā (Śūnyatāiva Rūpam)',
+        instruction:
+          'Now recognize that this openness is not blank nothingness. Openness expresses itself vividly as the breath, the chiming bell, the room temperature, and the heartbeat.',
+        subtext:
+          'Emptiness is the mother of all living forms.',
+        durationSeconds: 60,
+        breathingPace: 'open',
+        keyConcept: 'Śūnyatāiva Rūpam (空即是色)',
+      },
+      {
+        id: 'step-8-7',
+        stepNumber: 7,
+        title: 'Resting in Suchness',
+        tradition: 'comparative',
+        traditionLabel: 'Tathatā / Suññatā Vihāra',
+        instruction:
+          'Let go of all technique and all searching. Rest in things as they are. Nothing to acquire, nothing to eliminate. Peaceful, awake, and transparent.',
+        subtext:
+          'Dwelling in emptiness is dwelling in joyful unburdened clarity.',
+        durationSeconds: 70,
+        breathingPace: 'natural',
+        keyConcept: 'Tathatā (Suchness)',
+        paliOrJapaneseTerm: {
+          term: 'Tathatā',
+          script: 'တထတာ',
+          definition: 'Suchness; the unconditioned reality of phenomena just as they are.',
+        },
+      },
+      {
+        id: 'step-8-8',
+        stepNumber: 8,
+        title: 'Radiant Compassion',
+        tradition: 'comparative',
+        traditionLabel: 'Closing Dedication (Karuṇā & Puññānumodanā)',
+        instruction:
+          'From this ungraspable open ground, allow a quiet wish for the freedom and peace of all living beings to radiate in all directions. Open the eyes gently.',
+        subtext:
+          'Emptiness and compassion are two wings of a single bird.',
+        durationSeconds: 50,
+        breathingPace: 'natural',
+        keyConcept: 'Mahā-karuṇā (Great Compassion)',
+      },
+    ],
+  },
 ];

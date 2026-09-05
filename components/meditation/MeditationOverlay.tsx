@@ -132,9 +132,32 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
     }
   }, [isOpen, viewMode, isPaused, soundChimesEnabled, breathingPhase, engine]);
 
-  const localizedModule = t.meditation.modules.find(m => m.id === currentModule.id) || {
+  const matchedModuleLoc = t.meditation.modules.find(m => m.id === currentModule.id);
+  const localizedModule = matchedModuleLoc || {
+    id: currentModule.id,
+    number: currentModule.number,
     title: currentModule.title,
     subtitle: currentModule.subtitle,
+    zenPerspective: {
+      tradition: t.meditation.zenTradition,
+      title: currentModule.studyData.zenPerspective.coreConcept,
+      keyConcept: currentModule.studyData.zenPerspective.coreConcept,
+      description: currentModule.studyData.zenPerspective.practicalMethod,
+      scripture: currentModule.studyData.zenPerspective.canonicalBasis,
+    },
+    myanmarPerspective: {
+      tradition: t.meditation.myanmarTradition,
+      title: currentModule.studyData.theravadaPerspective.coreConcept,
+      keyConcept: currentModule.studyData.theravadaPerspective.coreConcept,
+      description: currentModule.studyData.theravadaPerspective.practicalMethod,
+      scripture: currentModule.studyData.theravadaPerspective.canonicalBasis,
+    },
+    comparativeAnalysis: {
+      title: t.meditation.comparativeBridge,
+      coreSynthesis: currentModule.studyData.comparativeSynthesis.epistemologicalComparison,
+      differences: currentModule.studyData.comparativeSynthesis.divergentNuances,
+      sharedTruth: currentModule.studyData.comparativeSynthesis.convergentInsights[0] || '',
+    },
   };
 
   const localizedStep = (() => {
@@ -231,107 +254,195 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
       className={`fixed inset-0 z-50 flex flex-col bg-[#F9F9F8] text-[#0A0A0A] dark:bg-[#050505] dark:text-[#ededed] select-none overflow-hidden pb-[env(safe-area-inset-bottom)] ${isBurmese ? 'font-burmese' : ''}`}
     >
       {/* Top Architectural Navigation Bar */}
-      <header className="relative z-20 w-full px-4 sm:px-8 pb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-black/10 dark:border-white/10 bg-white/90 dark:bg-[#070709]/90 backdrop-blur-md pt-[max(0.875rem,env(safe-area-inset-top))]">
-        {/* Left: title + remaining — shrinks so Close never leaves the viewport */}
-        <div className="flex items-center gap-2 min-w-0 flex-1">
-          <div className="flex items-center gap-2 px-2.5 py-1 min-w-0">
-            <Compass className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400 shrink-0" />
-            <span className="text-sm font-medium text-black dark:text-white truncate">
-              {localizedModule.title}
-            </span>
-            {viewMode === 'practice' && hasBegun && (
-              <span className="hidden lg:inline text-sm tabular-nums text-zinc-500 shrink-0">
-                {t.meditation.remaining} {formatTime(remainingSeconds)}
+      <header className="relative z-20 w-full px-3 sm:px-8 py-2 sm:py-3.5 border-b border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#070709]/95 backdrop-blur-md pt-[max(0.625rem,env(safe-area-inset-top))]">
+        {/* Primary Row: Modules & Status on Left, Controls & Close on Right */}
+        <div className="flex items-center justify-between gap-2 w-full">
+          {/* Left: module indicator & mobile select */}
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
+            <div className="flex items-center gap-1.5 sm:gap-2 px-1 sm:px-2.5 py-1 min-w-0 flex-1">
+              <Compass className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400 shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-black dark:text-white truncate">
+                <span className="sm:hidden">{localizedModule.title.split(':')[0]}</span>
+                <span className="hidden sm:inline">{localizedModule.title}</span>
               </span>
-            )}
+              {viewMode === 'practice' && hasBegun && (
+                <span className="hidden lg:inline text-xs sm:text-sm tabular-nums text-zinc-500 shrink-0">
+                  {t.meditation.remaining} {formatTime(remainingSeconds)}
+                </span>
+              )}
+            </div>
+
+            <select
+              value={currentModule.id}
+              onChange={e => selectModule(e.target.value)}
+              className="xl:hidden min-h-[30px] sm:min-h-[36px] px-1.5 sm:px-2 border border-black/10 dark:border-white/10 bg-white dark:bg-black text-[10px] sm:text-xs text-black dark:text-white cursor-pointer shrink-0 max-w-[6.5rem] sm:max-w-[8.5rem]"
+              aria-label={t.meditation.studyChrome?.moduleSelector || t.meditation.startFiveMin}
+            >
+              {modules.map(mod => {
+                const modLoc = t.meditation.modules.find(m => m.id === mod.id);
+                const title = (modLoc || mod).title.split(':')[0];
+                return (
+                  <option key={mod.id} value={mod.id}>
+                    {String(mod.number).padStart(2, '0')}. {title}
+                  </option>
+                );
+              })}
+            </select>
           </div>
 
-          <select value={currentModule.id} onChange={e => selectModule(e.target.value)} className="xl:hidden min-h-[36px] max-w-[6.5rem] shrink-0 px-2 border border-black/10 dark:border-white/10 bg-white dark:bg-black text-xs text-black dark:text-white" aria-label={t.meditation.startFiveMin}>
-            {modules.map(mod => <option key={mod.id} value={mod.id}>{(t.meditation.modules.find(m => m.id === mod.id) || mod).title.split(':')[0]}</option>)}
-          </select>
-        </div>
+          {/* Desktop & Tablet actions (sm and up) */}
+          <div className="hidden sm:flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-px bg-zinc-200 dark:bg-white/10 border border-zinc-200 dark:border-white/10 text-sm">
+              <button
+                onClick={() => setViewMode('practice')}
+                className={`min-h-[36px] flex items-center gap-2 px-3 sm:px-4 py-1.5 transition-colors cursor-pointer ${
+                  viewMode === 'practice'
+                    ? 'bg-black text-white dark:bg-white dark:text-black font-semibold'
+                    : 'bg-white text-zinc-600 hover:text-black dark:bg-black dark:text-zinc-400 dark:hover:text-white'
+                }`}
+              >
+                <Headphones className="w-3.5 h-3.5" />
+                <span>{t.meditation.practiceTab}</span>
+              </button>
+              <button
+                onClick={() => setViewMode('study')}
+                className={`min-h-[36px] flex items-center gap-2 px-3 sm:px-4 py-1.5 transition-colors cursor-pointer ${
+                  viewMode === 'study'
+                    ? 'bg-black text-white dark:bg-white dark:text-black font-semibold'
+                    : 'bg-white text-zinc-600 hover:text-black dark:bg-black dark:text-zinc-400 dark:hover:text-white'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>{t.meditation.studyTab}</span>
+              </button>
+            </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-        <div className="flex items-center gap-px bg-zinc-200 dark:bg-white/10 border border-zinc-200 dark:border-white/10 text-sm">
-          <button
-            onClick={() => setViewMode('practice')}
-            className={`min-h-[36px] flex items-center gap-2 px-3 sm:px-4 py-1.5 transition-colors ${
-              viewMode === 'practice'
-                ? 'bg-black text-white dark:bg-white dark:text-black font-semibold'
-                : 'bg-white text-zinc-600 hover:text-black dark:bg-black dark:text-zinc-400 dark:hover:text-white'
-            }`}
-          >
-            <Headphones className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">{t.meditation.practiceTab}</span>
-          </button>
-          <button
-            onClick={() => setViewMode('study')}
-            className={`min-h-[36px] flex items-center gap-2 px-3 sm:px-4 py-1.5 transition-colors ${
-              viewMode === 'study'
-                ? 'bg-black text-white dark:bg-white dark:text-black font-semibold'
-                : 'bg-white text-zinc-600 hover:text-black dark:bg-black dark:text-zinc-400 dark:hover:text-white'
-            }`}
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">{t.meditation.studyTab}</span>
-          </button>
-        </div>
-
-          {/* Voice Over Toggle */}
-          <button
-            onClick={voice.toggleVoiceEnabled}
-            title={voice.voiceEnabled ? (t.meditation.voiceOn || 'Voice ON') : (t.meditation.voiceOff || 'Voice OFF')}
-            className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 border text-sm transition-colors flex items-center gap-1.5 ${
-              voice.voiceEnabled
-                ? 'bg-zinc-200 text-black border-black/20 dark:bg-zinc-800 dark:border-white/20 dark:text-white'
-                : 'bg-white text-zinc-500 border-black/10 dark:bg-black dark:border-white/10 dark:text-zinc-500'
-            }`}
-          >
-            {voice.voiceEnabled ? <Mic className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <MicOff className="w-3.5 h-3.5" />}
-            <span className="hidden sm:inline">
-              {voice.voiceEnabled ? (t.meditation.voiceOn || 'Voice on') : (t.meditation.voiceOff || 'Voice off')}
-            </span>
-          </button>
-
-          {/* Chimes Toggle */}
-          <button
-            onClick={toggleSoundChimes}
-            title={soundChimesEnabled ? t.meditation.chimesOff : t.meditation.chimesOn}
-            className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 border text-sm transition-colors flex items-center gap-1.5 ${
-              soundChimesEnabled
-                ? 'bg-zinc-200 text-black border-black/20 dark:bg-zinc-800 dark:border-white/20 dark:text-white'
-                : 'bg-white text-zinc-500 border-black/10 dark:bg-black dark:border-white/10 dark:text-zinc-500'
-            }`}
-          >
-            {soundChimesEnabled ? <Bell className="w-3.5 h-3.5" /> : <BellOff className="w-3.5 h-3.5" />}
-            <span className="hidden sm:inline">{soundChimesEnabled ? t.meditation.chimesOn : t.meditation.chimesOff}</span>
-          </button>
-
-          {wakeLockHeld && (
-            <span
-              className="inline-flex items-center gap-1.5 px-2 min-h-7 text-[10px] font-medium tracking-wide text-zinc-600 dark:text-zinc-400 border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] shrink-0"
-              title={t.chrome.stayingAwake}
+            {/* Voice Over Toggle */}
+            <button
+              onClick={voice.toggleVoiceEnabled}
+              title={voice.voiceEnabled ? (t.meditation.voiceOn || 'Voice ON') : (t.meditation.voiceOff || 'Voice OFF')}
+              className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 border text-sm transition-colors flex items-center gap-1.5 cursor-pointer ${
+                voice.voiceEnabled
+                  ? 'bg-zinc-200 text-black border-black/20 dark:bg-zinc-800 dark:border-white/20 dark:text-white'
+                  : 'bg-white text-zinc-500 border-black/10 dark:bg-black dark:border-white/10 dark:text-zinc-500'
+              }`}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" aria-hidden />
-              <span className="max-w-[7rem] truncate sm:max-w-none">{t.chrome.stayingAwake}</span>
-            </span>
-          )}
+              {voice.voiceEnabled ? <Mic className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <MicOff className="w-3.5 h-3.5" />}
+              <span>{voice.voiceEnabled ? (t.meditation.voiceOn || 'Voice on') : (t.meditation.voiceOff || 'Voice off')}</span>
+            </button>
 
-          {/* Close — shrink-0 so it can never be pushed off-screen */}
-          <button
-            onClick={() => {
-              voice.stopSpeaking();
-              closeSession();
-            }}
-            title={t.meditation.closeModal}
-            className="tap-target p-2 shrink-0 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors flex items-center justify-center"
-          >
-            <X className="w-4 h-4" />
-          </button>
+            {/* Chimes Toggle */}
+            <button
+              onClick={toggleSoundChimes}
+              title={soundChimesEnabled ? t.meditation.chimesOff : t.meditation.chimesOn}
+              className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 border text-sm transition-colors flex items-center gap-1.5 cursor-pointer ${
+                soundChimesEnabled
+                  ? 'bg-zinc-200 text-black border-black/20 dark:bg-zinc-800 dark:border-white/20 dark:text-white'
+                  : 'bg-white text-zinc-500 border-black/10 dark:bg-black dark:border-white/10 dark:text-zinc-500'
+              }`}
+            >
+              {soundChimesEnabled ? <Bell className="w-3.5 h-3.5" /> : <BellOff className="w-3.5 h-3.5" />}
+              <span>{soundChimesEnabled ? t.meditation.chimesOn : t.meditation.chimesOff}</span>
+            </button>
+
+            {wakeLockHeld && (
+              <span
+                className="inline-flex items-center gap-1.5 px-2 min-h-7 text-[10px] font-medium tracking-wide text-zinc-600 dark:text-zinc-400 border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] shrink-0"
+                title={t.chrome.stayingAwake}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" aria-hidden />
+                <span className="max-w-[7rem] truncate sm:max-w-none">{t.chrome.stayingAwake}</span>
+              </span>
+            )}
+
+            {/* Close Button */}
+            <button
+              onClick={() => {
+                voice.stopSpeaking();
+                closeSession();
+              }}
+              title={t.meditation.closeModal}
+              className="tap-target p-2 shrink-0 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors flex items-center justify-center cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Mobile Right: Close button is guaranteed reachable in top right corner */}
+          <div className="flex sm:hidden items-center gap-1.5 shrink-0">
+            {wakeLockHeld && (
+              <span className="w-2 h-2 rounded-full bg-emerald-500" title={t.chrome.stayingAwake} />
+            )}
+            <button
+              onClick={() => {
+                voice.stopSpeaking();
+                closeSession();
+              }}
+              title={t.meditation.closeModal}
+              className="tap-target p-1.5 shrink-0 bg-zinc-100 hover:bg-zinc-200 dark:bg-black dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors flex items-center justify-center cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Row 2: Mode Switcher + Voice + Chimes Controls */}
+        <div className="flex sm:hidden items-center justify-between gap-1.5 w-full pt-1.5 mt-1 border-t border-black/5 dark:border-white/5">
+          <div className="flex items-center gap-px bg-zinc-200 dark:bg-white/10 border border-zinc-200 dark:border-white/10 text-xs">
+            <button
+              onClick={() => setViewMode('practice')}
+              className={`min-h-[30px] flex items-center gap-1 px-2 py-1 transition-colors cursor-pointer ${
+                viewMode === 'practice'
+                  ? 'bg-black text-white dark:bg-white dark:text-black font-semibold'
+                  : 'bg-white text-zinc-600 hover:text-black dark:bg-black dark:text-zinc-400'
+              }`}
+            >
+              <Headphones className="w-3 h-3" />
+              <span>{t.meditation.practiceTab}</span>
+            </button>
+            <button
+              onClick={() => setViewMode('study')}
+              className={`min-h-[30px] flex items-center gap-1 px-2 py-1 transition-colors cursor-pointer ${
+                viewMode === 'study'
+                  ? 'bg-black text-white dark:bg-white dark:text-black font-semibold'
+                  : 'bg-white text-zinc-600 hover:text-black dark:bg-black dark:text-zinc-400'
+              }`}
+            >
+              <BookOpen className="w-3 h-3" />
+              <span>{t.meditation.studyTab}</span>
+            </button>
+          </div>
+
+          <div className="flex items-center gap-1">
+            <button
+              onClick={voice.toggleVoiceEnabled}
+              title={voice.voiceEnabled ? (t.meditation.voiceOn || 'Voice ON') : (t.meditation.voiceOff || 'Voice OFF')}
+              className={`min-h-[30px] px-2 py-1 border text-xs transition-colors flex items-center gap-1 cursor-pointer ${
+                voice.voiceEnabled
+                  ? 'bg-zinc-200 text-black border-black/20 dark:bg-zinc-800 dark:border-white/20 dark:text-white'
+                  : 'bg-white text-zinc-500 border-black/10 dark:bg-black dark:border-white/10'
+              }`}
+            >
+              {voice.voiceEnabled ? <Mic className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> : <MicOff className="w-3 h-3" />}
+              <span className="text-[10px]">{voice.voiceEnabled ? (t.meditation.voiceOn || 'Voice') : (t.meditation.voiceOff || 'Mute')}</span>
+            </button>
+            <button
+              onClick={toggleSoundChimes}
+              title={soundChimesEnabled ? t.meditation.chimesOff : t.meditation.chimesOn}
+              className={`min-h-[30px] px-2 py-1 border text-xs transition-colors flex items-center gap-1 cursor-pointer ${
+                soundChimesEnabled
+                  ? 'bg-zinc-200 text-black border-black/20 dark:bg-zinc-800 dark:border-white/20 dark:text-white'
+                  : 'bg-white text-zinc-500 border-black/10 dark:bg-black dark:border-white/10'
+              }`}
+            >
+              {soundChimesEnabled ? <Bell className="w-3 h-3" /> : <BellOff className="w-3 h-3" />}
+              <span className="text-[10px]">{soundChimesEnabled ? (t.meditation.chimesOn || 'Chimes') : (t.meditation.chimesOff || 'Off')}</span>
+            </button>
+          </div>
         </div>
 
         {/* Sit strip on its own row from xl up — narrower widths use the select + in-body chips */}
-        <div className="hidden xl:flex items-center gap-1 overflow-x-auto w-full min-w-0">
+        <div className="hidden xl:flex items-center gap-1 overflow-x-auto w-full min-w-0 pt-1.5 mt-1 border-t border-black/5 dark:border-white/5">
           {modules.map(mod => {
             const modLoc = t.meditation.modules.find(m => m.id === mod.id);
             const displayTitle = modLoc ? modLoc.title.split(':')[0] : mod.title.split(':')[0];
@@ -340,7 +451,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
               <button
                 key={mod.id}
                 onClick={() => selectModule(mod.id)}
-                className={`px-3 py-1 text-xs font-mono tracking-wider transition-colors shrink-0 ${
+                className={`px-3 py-1 text-xs font-mono tracking-wider transition-colors shrink-0 cursor-pointer ${
                   isSelected
                     ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
                     : 'bg-white text-zinc-600 hover:text-black dark:bg-black dark:text-zinc-400 dark:hover:text-white'
@@ -888,7 +999,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
              STUDY MODE: Editorial Comparative Spread & Scholarly Text
              ============================================================ */
           <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-6 sm:py-8 max-w-6xl mx-auto w-full space-y-6 sm:space-y-8">
-            {/* Header Spread & Sub-Navigation */}
+            {/* Header Spread */}
             <div className="border-b border-black/10 dark:border-white/10 pb-5 sm:pb-6 text-left space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
@@ -909,54 +1020,26 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
                 {/* Return to Practice Button */}
                 <button
                   onClick={() => setViewMode('practice')}
-                  className="min-h-[40px] px-4 py-2 bg-black text-white dark:bg-white dark:text-black font-semibold text-xs tracking-widest uppercase hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shrink-0 self-start sm:self-auto"
+                  className="min-h-[40px] px-4 py-2 bg-black text-white dark:bg-white dark:text-black font-semibold text-xs tracking-widest uppercase hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shrink-0 self-start sm:self-auto cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>{t.common.practice}</span>
+                  <span>{t.meditation.studyChrome?.returnToPractice || t.common.practice}</span>
                 </button>
               </div>
+            </div>
 
-              {/* Sub-tab Navigation Matrix */}
-              <div className="flex flex-wrap items-center gap-1.5 p-1 bg-zinc-100 dark:bg-black border border-black/10 dark:border-white/10 text-xs font-mono">
+            {/* Sub-tab Navigation Matrix - Sticky on scroll */}
+            <div className="sticky top-0 z-10 -mx-4 px-4 sm:-mx-8 sm:px-8 py-2 bg-[#F9F9F8]/95 dark:bg-[#050505]/95 backdrop-blur-md border-b border-black/10 dark:border-white/10">
+              <div
+                className="flex items-center gap-1.5 p-1 bg-zinc-100 dark:bg-black border border-black/10 dark:border-white/10 text-xs font-mono overflow-x-auto no-scrollbar sm:flex-wrap"
+                role="tablist"
+                aria-label={t.meditation.studyChrome?.subtabsAriaLabel || 'Study Subsections'}
+              >
                 <button
-                  onClick={() => setStudySection('matrix')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 uppercase tracking-wider transition-colors ${
-                    studySection === 'matrix'
-                      ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
-                      : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
-                  }`}
-                >
-                  <Table className="w-3.5 h-3.5" />
-                  <span>{t.meditation.studySubtabs?.philosophyMatrix || 'Technique Matrix'}</span>
-                </button>
-
-                <button
-                  onClick={() => setStudySection('glossary')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 uppercase tracking-wider transition-colors ${
-                    studySection === 'glossary'
-                      ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
-                      : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
-                  }`}
-                >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>{t.meditation.studySubtabs?.glossary || 'Glossary Cards'}</span>
-                </button>
-
-                <button
-                  onClick={() => setStudySection('progression')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 uppercase tracking-wider transition-colors ${
-                    studySection === 'progression'
-                      ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
-                      : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
-                  }`}
-                >
-                  <Milestone className="w-3.5 h-3.5" />
-                  <span>{t.meditation.studySubtabs?.progression || 'Practice Timeline'}</span>
-                </button>
-
-                <button
+                  role="tab"
+                  aria-selected={studySection === 'modules'}
                   onClick={() => setStudySection('modules')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 uppercase tracking-wider transition-colors ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 uppercase tracking-wider transition-colors shrink-0 cursor-pointer ${
                     studySection === 'modules'
                       ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
                       : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
@@ -967,27 +1050,73 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
                 </button>
 
                 <button
+                  role="tab"
+                  aria-selected={studySection === 'matrix'}
+                  onClick={() => setStudySection('matrix')}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 uppercase tracking-wider transition-colors shrink-0 cursor-pointer ${
+                    studySection === 'matrix'
+                      ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
+                  }`}
+                >
+                  <Table className="w-3.5 h-3.5" />
+                  <span>{t.meditation.studySubtabs?.philosophyMatrix || 'Technique Matrix'}</span>
+                </button>
+
+                <button
+                  role="tab"
+                  aria-selected={studySection === 'glossary'}
+                  onClick={() => setStudySection('glossary')}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 uppercase tracking-wider transition-colors shrink-0 cursor-pointer ${
+                    studySection === 'glossary'
+                      ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
+                  }`}
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>{t.meditation.studySubtabs?.glossary || 'Glossary Cards'}</span>
+                </button>
+
+                <button
+                  role="tab"
+                  aria-selected={studySection === 'progression'}
+                  onClick={() => setStudySection('progression')}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 uppercase tracking-wider transition-colors shrink-0 cursor-pointer ${
+                    studySection === 'progression'
+                      ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
+                  }`}
+                >
+                  <Milestone className="w-3.5 h-3.5" />
+                  <span>{t.meditation.studySubtabs?.progression || 'Practice Timeline'}</span>
+                </button>
+
+                <button
+                  role="tab"
+                  aria-selected={studySection === 'journal'}
                   onClick={() => setStudySection('journal')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 uppercase tracking-wider transition-colors ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 uppercase tracking-wider transition-colors shrink-0 cursor-pointer ${
                     studySection === 'journal'
                       ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
                       : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
                   }`}
                 >
                   <Bookmark className="w-3.5 h-3.5" />
-                  <span>{isBurmese ? 'တရားမှတ်တမ်း & သတိရဖွယ်ရာများ' : 'Practice Journal & Log'}</span>
+                  <span>{t.meditation.studySubtabs?.journal || 'Practice Journal'}</span>
                 </button>
 
                 <button
+                  role="tab"
+                  aria-selected={studySection === 'analytics'}
                   onClick={() => setStudySection('analytics')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 uppercase tracking-wider transition-colors ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 uppercase tracking-wider transition-colors shrink-0 cursor-pointer ${
                     studySection === 'analytics'
                       ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
                       : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
                   }`}
                 >
                   <BarChart3 className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>{isBurmese ? 'အချက်အလက် & Heatmap' : 'Analytics & Heatmap'}</span>
+                  <span>{t.meditation.studySubtabs?.analytics || 'Analytics & Heatmap'}</span>
                 </button>
               </div>
             </div>
@@ -1479,36 +1608,92 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
 
             {/* SUB-VIEW 4: SYLLABUS MODULES (COMPARATIVE DEEP DIVE) */}
             {studySection === 'modules' && (
-              <div className="space-y-6 text-left">
+              <motion.div
+                key="study-modules"
+                initial={reduceMotion ? undefined : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="space-y-6 text-left"
+              >
                 {/* Module Selector Bar */}
-                <div className="flex items-center gap-2 overflow-x-auto pb-1">
-                  {modules.map(mod => {
-                    const isSelected = mod.id === currentModule.id;
-                    const modLoc = t.meditation.modules.find(m => m.id === mod.id);
-                    return (
-                      <button
-                        key={mod.id}
-                        onClick={() => selectModule(mod.id)}
-                        className={`px-3 py-1.5 text-xs font-mono tracking-wider uppercase border transition-colors whitespace-nowrap ${
-                          isSelected
-                            ? 'bg-black text-white border-black dark:bg-white dark:text-black font-semibold'
-                            : 'bg-white text-zinc-600 border-black/10 dark:bg-black dark:border-white/10 dark:text-zinc-400'
-                        }`}
-                      >
-                        Module {String(mod.number).padStart(2, '0')}: {modLoc ? modLoc.title.split(':')[0] : mod.title.split(':')[0]}
-                      </button>
-                    );
-                  })}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs font-mono text-zinc-500 uppercase tracking-widest">
+                    <span>{t.meditation.studyChrome?.moduleSelector || '// SELECT SYLLABUS MODULE'}</span>
+                    <span>{currentModule.number} / {modules.length}</span>
+                  </div>
+                  <div className="flex items-center gap-2 overflow-x-auto pb-1.5 no-scrollbar">
+                    {modules.map(mod => {
+                      const isSelected = mod.id === currentModule.id;
+                      const modLoc = t.meditation.modules.find(m => m.id === mod.id);
+                      const displayTitle = modLoc ? modLoc.title.split(':')[0] : mod.title.split(':')[0];
+                      return (
+                        <button
+                          key={mod.id}
+                          onClick={() => selectModule(mod.id)}
+                          className={`px-3 py-1.5 text-xs font-mono tracking-wider uppercase border transition-colors whitespace-nowrap cursor-pointer shrink-0 ${
+                            isSelected
+                              ? 'bg-black text-white border-black dark:bg-white dark:text-black font-semibold shadow-xs'
+                              : 'bg-white text-zinc-600 border-black/10 hover:border-black/30 dark:bg-black dark:border-white/10 dark:text-zinc-400 dark:hover:border-white/30'
+                          }`}
+                        >
+                          Mod {String(mod.number).padStart(2, '0')}: {displayTitle}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                <div className="overflow-hidden max-w-2xl">
-                  <PracticeSitCartoon
-                    moduleId={currentModule.id}
-                    breathingPhase={breathingPhase}
-                    reduceMotion={reduceMotion}
-                    stepId={currentStep.id}
-                  />
-                </div>
+                {/* Module Hero & Essay Card */}
+                <motion.div
+                  key={`hero-${currentModule.id}`}
+                  initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="p-5 sm:p-6 bg-white dark:bg-[#070709] border border-black/10 dark:border-white/10 space-y-4"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 border-b border-black/10 dark:border-white/10">
+                    <div>
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">
+                        Module {String(currentModule.number).padStart(2, '0')} · {localizedModule.title}
+                      </span>
+                      <h3 className="text-lg sm:text-xl font-serif italic text-black dark:text-white mt-0.5">
+                        {currentModule.studyData.title}
+                      </h3>
+                      <p className="text-xs font-mono text-zinc-500 mt-0.5">
+                        {currentModule.studyData.subtitle}
+                      </p>
+                    </div>
+
+                    <button
+                      onClick={() => setViewMode('practice')}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-black text-white dark:bg-white dark:text-black text-xs font-mono font-semibold uppercase tracking-wider hover:opacity-90 transition-opacity self-start sm:self-auto shrink-0 cursor-pointer"
+                    >
+                      <Play className="w-3 h-3 fill-current" />
+                      <span>{t.meditation.studyChrome?.returnToPractice || t.common.practice}</span>
+                    </button>
+                  </div>
+
+                  {/* Visual Cartoon linework */}
+                  <div className="overflow-hidden max-w-2xl mx-auto my-2">
+                    <PracticeSitCartoon
+                      moduleId={currentModule.id}
+                      breathingPhase={breathingPhase}
+                      reduceMotion={reduceMotion}
+                      stepId={currentStep.id}
+                    />
+                  </div>
+
+                  {/* Overview Essay */}
+                  <div className="pt-2">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block mb-1">
+                      {t.meditation.studyChrome?.moduleOverview || '[MODULE OVERVIEW & METHODOLOGY]'}
+                    </span>
+                    <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed font-light">
+                      {currentModule.studyData.overview}
+                    </p>
+                  </div>
+                </motion.div>
 
                 {/* Side-by-side Lineage Comparison Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -1521,21 +1706,23 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
                           {t.meditation.zenTradition}
                         </h3>
                       </div>
-                      <span className="text-[10px] font-mono text-zinc-500 uppercase">{currentModule.studyData.zenPerspective.lineageOrigin.split(',')[0]}</span>
+                      <span className="text-[10px] font-mono text-zinc-500 uppercase">
+                        {currentModule.studyData.zenPerspective.lineageOrigin.split(',')[0]}
+                      </span>
                     </div>
 
                     <div>
                       <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block mb-1">
-                        [PHILOSOPHICAL PREMISE]
+                        {t.meditation.studyChrome?.philosophicalPremise || '[PHILOSOPHICAL PREMISE]'}
                       </span>
                       <h4 className="text-base font-serif italic text-black dark:text-white font-medium">
-                        {currentModule.studyData.zenPerspective.coreConcept}
+                        {isBurmese && localizedModule?.zenPerspective ? localizedModule.zenPerspective.keyConcept : currentModule.studyData.zenPerspective.coreConcept}
                       </h4>
                     </div>
 
                     <div>
                       <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block mb-1">
-                        [CANONICAL & TEXTUAL BASIS]
+                        {t.meditation.studyChrome?.canonicalBasis || '[CANONICAL & TEXTUAL BASIS]'}
                       </span>
                       <div className="p-3 bg-zinc-50 dark:bg-black border border-black/5 dark:border-white/5 font-mono text-xs text-zinc-700 dark:text-zinc-300">
                         {currentModule.studyData.zenPerspective.canonicalBasis}
@@ -1544,21 +1731,40 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
 
                     <div>
                       <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block mb-1.5">
-                        [PRACTICAL METHODOLOGY]
+                        {t.meditation.studyChrome?.practicalMethodology || '[PRACTICAL METHODOLOGY]'}
                       </span>
                       <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed font-light">
-                        {currentModule.studyData.zenPerspective.practicalMethod}
+                        {isBurmese && localizedModule?.zenPerspective ? localizedModule.zenPerspective.description : currentModule.studyData.zenPerspective.practicalMethod}
                       </p>
                     </div>
 
                     <div className="pt-2 border-t border-black/10 dark:border-white/10">
                       <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block mb-1">
-                        [PHILOSOPHICAL AIM & INSIGHT]
+                        {t.meditation.studyChrome?.philosophicalAim || '[PHILOSOPHICAL AIM & INSIGHT]'}
                       </span>
                       <p className="text-xs text-zinc-600 dark:text-zinc-400 italic">
                         {currentModule.studyData.zenPerspective.philosophicalAim}
                       </p>
                     </div>
+
+                    {/* Primary Quotes */}
+                    {currentModule.studyData.zenPerspective.quotes && currentModule.studyData.zenPerspective.quotes.length > 0 && (
+                      <div className="pt-2 border-t border-black/10 dark:border-white/10 space-y-2">
+                        <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">
+                          {t.meditation.studyChrome?.canonicalQuotes || '[CANONICAL LINEAGE QUOTES]'}
+                        </span>
+                        {currentModule.studyData.zenPerspective.quotes.map((q, idx) => (
+                          <div key={idx} className="p-2.5 bg-zinc-50 dark:bg-zinc-950/60 border border-black/5 dark:border-white/5 space-y-1">
+                            <p className="text-xs font-serif italic text-zinc-800 dark:text-zinc-200">
+                              “{q.text}”
+                            </p>
+                            <span className="text-[10px] font-mono text-zinc-500 block">
+                              — {q.author}, <span className="italic">{q.source}</span>
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   {/* Myanmar Theravada Column */}
@@ -1570,21 +1776,23 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
                           {t.meditation.myanmarTradition}
                         </h3>
                       </div>
-                      <span className="text-[10px] font-mono text-zinc-500 uppercase">{currentModule.studyData.theravadaPerspective.lineageOrigin.split(',')[0]}</span>
+                      <span className="text-[10px] font-mono text-zinc-500 uppercase">
+                        {currentModule.studyData.theravadaPerspective.lineageOrigin.split(',')[0]}
+                      </span>
                     </div>
 
                     <div>
                       <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block mb-1">
-                        [PALI DOCTRINAL FOUNDATION]
+                        {t.meditation.studyChrome?.philosophicalPremise || '[PALI DOCTRINAL FOUNDATION]'}
                       </span>
                       <h4 className="text-base font-serif italic text-black dark:text-white font-medium">
-                        {currentModule.studyData.theravadaPerspective.coreConcept}
+                        {isBurmese && localizedModule?.myanmarPerspective ? localizedModule.myanmarPerspective.keyConcept : currentModule.studyData.theravadaPerspective.coreConcept}
                       </h4>
                     </div>
 
                     <div>
                       <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block mb-1">
-                        [TIPITAKA & ABHIDHAMMA ANCHOR]
+                        {t.meditation.studyChrome?.canonicalBasis || '[TIPITAKA & ABHIDHAMMA ANCHOR]'}
                       </span>
                       <div className="p-3 bg-zinc-50 dark:bg-black border border-black/5 dark:border-white/5 font-mono text-xs text-zinc-700 dark:text-zinc-300">
                         {currentModule.studyData.theravadaPerspective.canonicalBasis}
@@ -1593,20 +1801,91 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
 
                     <div>
                       <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block mb-1.5">
-                        [NOTING ENGINE & ANICCA OBSERVATION]
+                        {t.meditation.studyChrome?.practicalMethodology || '[PRACTICAL METHODOLOGY]'}
                       </span>
                       <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed font-light">
-                        {currentModule.studyData.theravadaPerspective.practicalMethod}
+                        {isBurmese && localizedModule?.myanmarPerspective ? localizedModule.myanmarPerspective.description : currentModule.studyData.theravadaPerspective.practicalMethod}
                       </p>
                     </div>
 
                     <div className="pt-2 border-t border-black/10 dark:border-white/10">
                       <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block mb-1">
-                        [PHILOSOPHICAL AIM & INSIGHT]
+                        {t.meditation.studyChrome?.philosophicalAim || '[PHILOSOPHICAL AIM & INSIGHT]'}
                       </span>
                       <p className="text-xs text-zinc-600 dark:text-zinc-400 italic">
                         {currentModule.studyData.theravadaPerspective.philosophicalAim}
                       </p>
+                    </div>
+
+                    {/* Primary Quotes */}
+                    {currentModule.studyData.theravadaPerspective.quotes && currentModule.studyData.theravadaPerspective.quotes.length > 0 && (
+                      <div className="pt-2 border-t border-black/10 dark:border-white/10 space-y-2">
+                        <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">
+                          {t.meditation.studyChrome?.canonicalQuotes || '[CANONICAL LINEAGE QUOTES]'}
+                        </span>
+                        {currentModule.studyData.theravadaPerspective.quotes.map((q, idx) => (
+                          <div key={idx} className="p-2.5 bg-zinc-50 dark:bg-zinc-950/60 border border-black/5 dark:border-white/5 space-y-1">
+                            <p className="text-xs font-serif italic text-zinc-800 dark:text-zinc-200">
+                              “{q.text}”
+                            </p>
+                            <span className="text-[10px] font-mono text-zinc-500 block">
+                              — {q.author}, <span className="italic">{q.source}</span>
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Key Canonical Terminology Plate */}
+                <div className="p-5 sm:p-6 bg-white dark:bg-[#070709] border border-zinc-200 dark:border-white/10 space-y-4">
+                  <div className="flex items-center gap-2 pb-2 border-b border-black/10 dark:border-white/10 font-mono text-xs font-semibold text-black dark:text-white uppercase tracking-wider">
+                    <FileText className="w-3.5 h-3.5 text-zinc-500" />
+                    <span>{t.meditation.studyChrome?.keyTermsPlate || 'KEY CANONICAL TERMINOLOGY'}</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* Zen Terms */}
+                    <div className="space-y-3">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">
+                        Zen Terms (禅)
+                      </span>
+                      {currentModule.studyData.zenPerspective.primaryKeyTerms.map((term, i) => (
+                        <div key={i} className="p-3 bg-zinc-50 dark:bg-black border border-black/5 dark:border-white/5 space-y-1">
+                          <div className="flex items-baseline justify-between">
+                            <div className="flex items-baseline gap-2">
+                              <span className="text-base font-serif text-black dark:text-white">{term.script}</span>
+                              <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100">{term.term}</span>
+                            </div>
+                            <span className="font-mono text-[10px] text-zinc-500 italic">{term.transliteration}</span>
+                          </div>
+                          <p className="text-xs text-zinc-600 dark:text-zinc-400 font-light">
+                            {term.definition}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Theravada Terms */}
+                    <div className="space-y-3">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">
+                        Theravāda Terms (ထေရဝါဒ)
+                      </span>
+                      {currentModule.studyData.theravadaPerspective.primaryKeyTerms.map((term, i) => (
+                        <div key={i} className="p-3 bg-zinc-50 dark:bg-black border border-black/5 dark:border-white/5 space-y-1">
+                          <div className="flex items-baseline justify-between">
+                            <div className="flex items-baseline gap-2">
+                              <span className="text-base font-serif text-black dark:text-white">{term.script}</span>
+                              <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100">{term.term}</span>
+                            </div>
+                            <span className="font-mono text-[10px] text-zinc-500 italic">{term.transliteration}</span>
+                          </div>
+                          <p className="text-xs text-zinc-600 dark:text-zinc-400 font-light">
+                            {term.definition}
+                          </p>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -1622,17 +1901,19 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
 
                   <div>
                     <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block mb-1">
-                      [EPISTEMOLOGICAL SYNTHESIS]
+                      {t.meditation.studyChrome?.epistemologicalSynthesis || '[EPISTEMOLOGICAL SYNTHESIS]'}
                     </span>
                     <p className="text-xs sm:text-sm leading-relaxed text-zinc-800 dark:text-zinc-200 font-light">
-                      {currentModule.studyData.comparativeSynthesis.epistemologicalComparison}
+                      {isBurmese && localizedModule?.comparativeAnalysis
+                        ? localizedModule.comparativeAnalysis.coreSynthesis
+                        : currentModule.studyData.comparativeSynthesis.epistemologicalComparison}
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-3.5 bg-zinc-50 dark:bg-black border border-black/10 dark:border-white/10">
                       <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold block mb-2">
-                        CONVERGENT INSIGHTS
+                        {t.meditation.studyChrome?.convergentInsights || 'CONVERGENT INSIGHTS'}
                       </span>
                       <ul className="space-y-1.5 text-xs text-zinc-700 dark:text-zinc-300">
                         {currentModule.studyData.comparativeSynthesis.convergentInsights.map((pt, i) => (
@@ -1646,7 +1927,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
 
                     <div className="p-3.5 bg-zinc-50 dark:bg-black border border-black/10 dark:border-white/10">
                       <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-600 dark:text-zinc-400 font-semibold block mb-2">
-                        DIVERGENT NUANCES
+                        {t.meditation.studyChrome?.divergentNuances || 'DIVERGENT NUANCES'}
                       </span>
                       <ul className="space-y-1.5 text-xs text-zinc-700 dark:text-zinc-300">
                         {currentModule.studyData.comparativeSynthesis.divergentNuances.map((pt, i) => (
@@ -1658,8 +1939,71 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
                       </ul>
                     </div>
                   </div>
+
+                  {currentModule.studyData.comparativeSynthesis.scholarlyNote && (
+                    <div className="p-3.5 bg-zinc-50/70 dark:bg-zinc-950/40 border border-black/5 dark:border-white/5 space-y-1">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">
+                        {t.meditation.studyChrome?.scholarlyNote || '[SCHOLARLY COMMENTARY]'}
+                      </span>
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 italic leading-relaxed">
+                        {currentModule.studyData.comparativeSynthesis.scholarlyNote}
+                      </p>
+                    </div>
+                  )}
                 </div>
-              </div>
+
+                {/* Structured Practice Steps Sequence Plate */}
+                <div className="p-5 sm:p-6 bg-white dark:bg-[#070709] border border-zinc-200 dark:border-white/10 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-black/10 dark:border-white/10">
+                    <div className="flex items-center gap-2 font-mono text-xs font-semibold text-black dark:text-white uppercase tracking-wider">
+                      <Milestone className="w-3.5 h-3.5 text-zinc-500" />
+                      <span>{t.meditation.studyChrome?.practiceStepsPlate || 'STRUCTURED PRACTICE SEQUENCE'}</span>
+                    </div>
+                    <button
+                      onClick={() => setViewMode('practice')}
+                      className="inline-flex items-center gap-1 text-xs font-mono text-emerald-600 dark:text-emerald-400 hover:underline uppercase cursor-pointer"
+                    >
+                      <span>{t.meditation.studyChrome?.returnToPractice || 'Begin Sit'}</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </button>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {currentModule.practiceSteps.map((step, idx) => {
+                      const localizedStepItem = (localizedModule as { practiceSteps?: Array<{ id: string; title: string; instruction: string; subtext?: string; traditionLabel: string }> }).practiceSteps?.find(s => s.id === step.id);
+                      return (
+                        <div
+                          key={step.id}
+                          className="p-3 bg-zinc-50 dark:bg-black border border-black/5 dark:border-white/5 hover:border-black/20 dark:hover:border-white/20 transition-colors flex flex-col sm:flex-row sm:items-baseline justify-between gap-2"
+                        >
+                          <div className="space-y-1 flex-1">
+                            <div className="flex items-center gap-2">
+                              <span className="px-1.5 py-0.5 bg-black text-white dark:bg-white dark:text-black font-mono text-[10px] font-semibold">
+                                {String(idx + 1).padStart(2, '0')}
+                              </span>
+                              <h4 className="text-xs sm:text-sm font-semibold text-black dark:text-white">
+                                {localizedStepItem?.title || step.title}
+                              </h4>
+                              <span className="text-[9px] font-mono px-1.5 py-0.5 bg-zinc-200/60 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 uppercase">
+                                {localizedStepItem?.traditionLabel || step.traditionLabel}
+                              </span>
+                            </div>
+                            <p className="text-xs text-zinc-700 dark:text-zinc-300 font-light pl-7">
+                              {localizedStepItem?.instruction || step.instruction}
+                            </p>
+                          </div>
+
+                          <div className="flex items-center gap-2 pl-7 sm:pl-0 shrink-0 font-mono text-[10px] text-zinc-500">
+                            <span>{step.durationSeconds}s</span>
+                            <span>·</span>
+                            <span className="capitalize">{step.breathingPace} pace</span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </motion.div>
             )}
 
             {/* SUB-VIEW 5: CONTEMPLATIVE PRACTICE JOURNAL & SESSION REFLECTIONS */}

@@ -47,6 +47,12 @@ export interface ComparativeSynthesis {
   scholarlyNote: string;
 }
 
+/**
+ * Deep Study Section essays and comparative scholarship.
+ * English essays provide the comprehensive academic and textual analysis.
+ * Localized Burmese perspectives, canonical scriptures, comparative analyses,
+ * and practice steps are served dynamically via lib/i18n/dictionaries.ts (meditation.modules).
+ */
 export interface StudySection {
   title: string;
   subtitle: string;
