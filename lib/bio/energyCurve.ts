@@ -167,8 +167,8 @@ export function getBiologicalPhase(
     const remaining = 150 - minsSinceWake;
     return {
       name: 'Morning Ascent',
-      description: 'Rising cortisol & neural activation. Ideal for intentional planning & deep focus.',
-      recommendedMode: 'focus',
+      description: 'Early light and a clear start. Soft canopy listening fits a quiet morning.',
+      recommendedMode: 'forest',
       nextPhaseName: 'Energy Peak',
       minutesToNext: remaining,
     };
@@ -176,7 +176,7 @@ export function getBiologicalPhase(
     const remaining = 390 - minsSinceWake;
     return {
       name: 'Energy Peak',
-      description: 'Maximum cognitive bandwidth & working memory capacity. Prime deep work zone.',
+      description: 'Bright midday stretch. A steady focus bed suits deep listening or work.',
       recommendedMode: 'focus',
       nextPhaseName: 'Afternoon Dip',
       minutesToNext: remaining,
@@ -185,8 +185,8 @@ export function getBiologicalPhase(
     const remaining = 510 - minsSinceWake;
     return {
       name: 'Afternoon Dip',
-      description: 'Natural post-prandial circadian dip. Light cognitive load or restorative soundscape.',
-      recommendedMode: 'relax',
+      description: 'Softer afternoon pace. Gentle rain texture for an unhurried stretch.',
+      recommendedMode: 'rain',
       nextPhaseName: 'Secondary Peak Flow',
       minutesToNext: remaining,
     };
@@ -195,16 +195,16 @@ export function getBiologicalPhase(
     const remaining = nextLimit - minsSinceWake;
     return {
       name: 'Secondary Peak Flow',
-      description: 'Second-wind neurochemical rebound. Excellent for creative momentum & fluid output.',
-      recommendedMode: 'flow',
+      description: 'Late-day momentum. Clear glass texture for a bright, open listen.',
+      recommendedMode: 'glass',
       nextPhaseName: 'Twilight Deceleration',
       minutesToNext: remaining,
     };
   } else if (minsSinceWake < wakeDuration) {
     return {
       name: 'Twilight Deceleration',
-      description: 'Adenosine accumulation & melatonin onset. Wind down mental arousal for restorative rest.',
-      recommendedMode: 'relax',
+      description: 'Evening wind-down. Slow tide swell for a calm close to the day.',
+      recommendedMode: 'tide',
       nextPhaseName: 'Nocturnal Restoration',
       minutesToNext: minsUntilBed,
     };
@@ -213,7 +213,7 @@ export function getBiologicalPhase(
     const minsToWake = (wakeMin - m + 1440) % 1440;
     return {
       name: 'Nocturnal Restoration',
-      description: 'Cellular repair, memory consolidation, and delta wave regeneration.',
+      description: 'Quiet night listening. Slow sleep pulse, or a warm ember bed if you prefer.',
       recommendedMode: 'sleep',
       nextPhaseName: 'Morning Ascent',
       minutesToNext: minsToWake,

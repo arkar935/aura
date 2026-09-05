@@ -56,6 +56,8 @@ Each mode sets a carrier pitch and a beat frequency (the difference between left
 | Wind | `7` | airy wind, open filter |
 | Forest | `8` | canopy grain over wind |
 | Tide | `9` | slow swell, filtered pink/brown |
+| Glass | `0` | clear high bed, soft shimmer |
+| Ember | `Shift+0` | warm crackle over a quiet bed |
 
 ### Meditation
 
@@ -82,7 +84,7 @@ Menu → Session → Time (or `T`): Working / Personal timer with soft goals, Tr
 | Key | Action |
 | --- | --- |
 | Space | Play / pause |
-| 1–9 | Mode presets |
+| 1–9 / 0 / Shift+0 | Mode presets (Glass / Ember) |
 | Z | Meditation |
 | X | Mixer |
 | B | Day-cycle graph |

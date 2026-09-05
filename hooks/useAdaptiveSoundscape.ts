@@ -2,7 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SoundscapeMode, WeatherTextureType } from '@/lib/audio/types';
-import { loadStudioPrefs, saveStudioPrefs } from '@/lib/session/studioPrefs';
+import {
+  loadStudioPrefs,
+  saveStudioPrefs,
+  sortModesWithFavorites,
+} from '@/lib/session/studioPrefs';
 
 interface AdaptiveArgs {
   enabled: boolean;
@@ -21,8 +25,8 @@ interface AdaptiveArgs {
 }
 
 function weatherNudge(mode: SoundscapeMode, weather: WeatherTextureType): SoundscapeMode {
-  if (weather === 'rain' && (mode === 'focus' || mode === 'flow')) return 'rain';
-  if (weather === 'thunder' && (mode === 'relax' || mode === 'sleep')) return 'wind';
+  if (weather === 'rain' && (mode === 'focus' || mode === 'flow' || mode === 'forest')) return 'rain';
+  if (weather === 'thunder' && (mode === 'relax' || mode === 'sleep' || mode === 'tide')) return 'wind';
   return mode;
 }
 
@@ -122,6 +126,9 @@ export function useStudioAdaptiveToggle() {
   const [spatialFieldWidth, setSpatialFieldWidthState] = useState(
     () => loadStudioPrefs().spatialFieldWidth
   );
+  const [favoriteModes, setFavoriteModesState] = useState<SoundscapeMode[]>(
+    () => loadStudioPrefs().favoriteModes
+  );
 
   const setAdaptiveEnabled = useCallback((on: boolean) => {
     setAdaptiveEnabledState(on);
@@ -140,11 +147,25 @@ export function useStudioAdaptiveToggle() {
     setAdaptiveEnabled(!adaptiveEnabled);
   }, [adaptiveEnabled, setAdaptiveEnabled]);
 
+  const toggleFavoriteMode = useCallback((mode: SoundscapeMode) => {
+    setFavoriteModesState(prev => {
+      const next = prev.includes(mode) ? prev.filter(m => m !== mode) : [...prev, mode];
+      const prefs = loadStudioPrefs();
+      saveStudioPrefs({ ...prefs, favoriteModes: next });
+      return next;
+    });
+  }, []);
+
+  const orderedModes = sortModesWithFavorites(favoriteModes);
+
   return {
     adaptiveEnabled,
     setAdaptiveEnabled,
     toggleAdaptive,
     spatialFieldWidth,
     setSpatialFieldWidth,
+    favoriteModes,
+    toggleFavoriteMode,
+    orderedModes,
   };
 }

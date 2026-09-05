@@ -664,7 +664,11 @@ export function useSoundscapeEngine() {
           setMode('tide');
           break;
         case 'Digit0':
-          setMode('glass');
+          if (e.shiftKey) {
+            setMode('ember');
+          } else {
+            setMode('glass');
+          }
           break;
         case 'KeyM':
           toggleMute();

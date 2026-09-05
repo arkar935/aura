@@ -4,7 +4,7 @@ import React from 'react';
 import { SOUNDSCAPE_MODES, SoundscapeMode } from '@/lib/audio/types';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { PlayingDot } from '@/components/ui/PlayingDot';
-import { Sparkles, Moon, Sun, Wind, Layers, CloudRain, Trees, Waves, Cloud, Gem, Flame } from 'lucide-react';
+import { Sparkles, Moon, Sun, Wind, Layers, CloudRain, Trees, Waves, Cloud, Gem, Flame, Star } from 'lucide-react';
 
 interface ModeSwitcherProps {
   currentMode: SoundscapeMode;
@@ -14,6 +14,10 @@ interface ModeSwitcherProps {
   onOpenPicker?: () => void;
   /** Optional ref callback for gesture long-press (dock Mode). */
   modeButtonRef?: React.Ref<HTMLButtonElement>;
+  favoriteModes?: SoundscapeMode[];
+  onToggleFavorite?: (mode: SoundscapeMode) => void;
+  /** Prefer favorites-first ordering when provided. */
+  orderedModes?: SoundscapeMode[];
 }
 
 const MODE_ICONS: Record<SoundscapeMode, React.ComponentType<{ className?: string }>> = {
@@ -41,7 +45,7 @@ const MODE_KEYS: Record<SoundscapeMode, string> = {
   forest: '8',
   tide: '9',
   glass: '0',
-  ember: '·',
+  ember: '⇧0',
 };
 
 export function ModeSwitcher({
@@ -51,9 +55,13 @@ export function ModeSwitcher({
   variant = 'grid',
   onOpenPicker,
   modeButtonRef,
+  favoriteModes = [],
+  onToggleFavorite,
+  orderedModes,
 }: ModeSwitcherProps) {
   const { t } = useLanguage();
-  const modes = SOUNDSCAPE_MODES;
+  const modes = orderedModes?.length ? orderedModes : [...SOUNDSCAPE_MODES];
+  const favSet = new Set(favoriteModes);
 
   if (variant === 'current') {
     const modeTranslation = t.modes[currentMode];
@@ -81,67 +89,121 @@ export function ModeSwitcher({
   }
 
   return (
-    <div id="mode-switcher" className="w-full max-w-6xl mx-auto grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-px bg-zinc-200 dark:bg-white/10 border border-zinc-200 dark:border-white/10 shadow-sm">
-      {modes.map((modeKey, idx) => {
-        const modeTranslation = t.modes[modeKey];
-        const isActive = currentMode === modeKey;
-        const IconComponent = MODE_ICONS[modeKey];
-        const keyShortcut = MODE_KEYS[modeKey];
+    <div
+      id="mode-switcher"
+      className="w-full max-w-6xl mx-auto border border-zinc-200 dark:border-white/10 shadow-sm bg-zinc-200 dark:bg-white/10 overflow-hidden"
+    >
+      <div className="grid grid-cols-4 sm:grid-cols-4 lg:grid-cols-6 gap-px">
+        {modes.map((modeKey, idx) => {
+          const modeTranslation = t.modes[modeKey];
+          const isActive = currentMode === modeKey;
+          const isFav = favSet.has(modeKey);
+          const IconComponent = MODE_ICONS[modeKey];
+          const keyShortcut = MODE_KEYS[modeKey];
 
-        return (
-          <button
-            key={modeKey}
-            id={`mode-button-${modeKey}`}
-            onClick={() => onSelectMode(modeKey)}
-            className={`group relative text-left p-4 sm:p-5 transition-opacity duration-200 flex flex-col justify-between min-h-[96px] sm:min-h-[112px] ${
-              isActive
-                ? 'bg-black text-white dark:bg-zinc-900 dark:text-white shadow-inner'
-                : 'bg-white text-zinc-700 hover:bg-zinc-50 dark:bg-[#09090b] dark:text-zinc-400 dark:hover:bg-zinc-900/60 dark:hover:text-zinc-200'
-            }`}
-          >
-            {/* Header: Raw Numerical Index & Keycap */}
-            <div className="flex items-center justify-between w-full mb-3">
-              <div className="flex items-center gap-2">
-                <span className={`text-xs ${isActive ? 'text-zinc-400 dark:text-zinc-500' : 'text-zinc-400 dark:text-zinc-600'}`}>
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <span className={isActive ? 'text-zinc-600' : 'text-zinc-300 dark:text-zinc-700'}>/</span>
-                <IconComponent className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-zinc-500 dark:text-zinc-500'}`} />
-              </div>
-              <span className={`text-xs px-1.5 py-0.5 border ${
+          return (
+            <div
+              key={modeKey}
+              className={`group relative flex flex-col min-h-[88px] sm:min-h-[112px] ${
                 isActive
-                  ? 'border-white/30 text-white bg-white/10 dark:bg-black/40'
-                  : 'border-black/5 dark:border-white/5 text-zinc-400 dark:text-zinc-600'
-              }`}>
-                [{keyShortcut}]
-              </span>
-            </div>
+                  ? 'bg-black text-white dark:bg-zinc-900 dark:text-white shadow-inner'
+                  : 'bg-white text-zinc-700 dark:bg-[#09090b] dark:text-zinc-400'
+              }`}
+            >
+              <button
+                type="button"
+                id={`mode-button-${modeKey}`}
+                onClick={() => onSelectMode(modeKey)}
+                className={`text-left p-2.5 sm:p-5 flex-1 flex flex-col justify-between transition-opacity duration-200 ${
+                  isActive
+                    ? ''
+                    : 'hover:bg-zinc-50 dark:hover:bg-zinc-900/60 dark:hover:text-zinc-200'
+                }`}
+              >
+                <div className="flex items-center justify-between w-full mb-2 sm:mb-3 gap-1">
+                  <div className="flex items-center gap-1 sm:gap-2 min-w-0">
+                    <span
+                      className={`text-[10px] sm:text-xs tabular-nums ${
+                        isActive ? 'text-zinc-400 dark:text-zinc-500' : 'text-zinc-400 dark:text-zinc-600'
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className={isActive ? 'text-zinc-600 hidden sm:inline' : 'text-zinc-300 dark:text-zinc-700 hidden sm:inline'}>
+                      /
+                    </span>
+                    <IconComponent
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        isActive ? 'text-white' : 'text-zinc-500 dark:text-zinc-500'
+                      }`}
+                    />
+                  </div>
+                  <span
+                    className={`text-[10px] sm:text-xs px-1 sm:px-1.5 py-0.5 border shrink-0 ${
+                      isActive
+                        ? 'border-white/30 text-white bg-white/10 dark:bg-black/40'
+                        : 'border-black/5 dark:border-white/5 text-zinc-400 dark:text-zinc-600'
+                    }`}
+                  >
+                    [{keyShortcut}]
+                  </span>
+                </div>
 
-            {/* Content: Mode Name & Wave Delta */}
-            <div>
-              <div className="flex items-baseline gap-2">
-                <h3 className={`text-sm sm:text-base font-semibold ${isActive ? 'text-white' : 'text-zinc-900 dark:text-zinc-300'}`}>
-                  {modeTranslation.name}
-                </h3>
-                {isActive && isPlaying && (
-                  <PlayingDot className={isActive ? 'bg-white' : ''} />
+                <div>
+                  <div className="flex items-baseline gap-1.5">
+                    <h3
+                      className={`text-xs sm:text-base font-semibold truncate ${
+                        isActive ? 'text-white' : 'text-zinc-900 dark:text-zinc-300'
+                      }`}
+                    >
+                      {modeTranslation.name}
+                    </h3>
+                    {isActive && isPlaying && (
+                      <PlayingDot className={isActive ? 'bg-white' : ''} />
+                    )}
+                  </div>
+                  <p
+                    className={`text-[10px] sm:text-xs mt-0.5 sm:mt-1 line-clamp-1 ${
+                      isActive ? 'text-zinc-300 dark:text-zinc-400' : 'text-zinc-500'
+                    }`}
+                  >
+                    {modeTranslation.beatType}
+                  </p>
+                  <p className="text-xs mt-1.5 font-normal line-clamp-1 opacity-80 hidden sm:block">
+                    {modeTranslation.tagline}
+                  </p>
+                </div>
+
+                {isActive && (
+                  <div className="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-white pointer-events-none" />
                 )}
-              </div>
-              <p className={`text-xs mt-1 ${isActive ? 'text-zinc-300 dark:text-zinc-400' : 'text-zinc-500'}`}>
-                {modeTranslation.beatType}
-              </p>
-              <p className="text-xs mt-1.5 font-normal line-clamp-1 opacity-80 hidden sm:block">
-                {modeTranslation.tagline}
-              </p>
-            </div>
+              </button>
 
-            {/* Corner Structural Indicator */}
-            {isActive && (
-              <div className="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-white" />
-            )}
-          </button>
-        );
-      })}
+              {onToggleFavorite && (
+                <button
+                  type="button"
+                  onClick={e => {
+                    e.stopPropagation();
+                    onToggleFavorite(modeKey);
+                  }}
+                  aria-pressed={isFav}
+                  aria-label={isFav ? t.chrome.unfavoriteMode : t.chrome.favoriteMode}
+                  title={isFav ? t.chrome.unfavoriteMode : t.chrome.favoriteMode}
+                  className={`absolute bottom-1.5 right-1.5 p-1.5 rounded-xs transition-colors ${
+                    isActive
+                      ? 'text-amber-300 hover:text-amber-200'
+                      : isFav
+                        ? 'text-amber-600 dark:text-amber-400'
+                        : 'text-zinc-300 dark:text-zinc-700 hover:text-zinc-500'
+                  }`}
+                >
+                  <Star className={`w-3 h-3 ${isFav ? 'fill-current' : ''}`} />
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

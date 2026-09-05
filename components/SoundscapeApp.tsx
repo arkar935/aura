@@ -55,6 +55,7 @@ import {
   Layers,
   Plus,
   Timer,
+  Hourglass,
 } from 'lucide-react';
 import { usePwaInstall } from '@/hooks/usePwaInstall';
 import { isIosDevice } from '@/lib/audio/iosDetect';
@@ -72,6 +73,7 @@ import {
   useAdaptiveSoundscape,
   useStudioAdaptiveToggle,
 } from '@/hooks/useAdaptiveSoundscape';
+import { useSleepFadeTimer, SLEEP_FADE_PRESETS } from '@/hooks/useSleepFadeTimer';
 import { useGestureStudio } from '@/hooks/useGestureStudio';
 
 const NOISE_LABELS: Record<string, { en: string; my: string }> = {
@@ -115,6 +117,9 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
     toggleAdaptive,
     spatialFieldWidth,
     setSpatialFieldWidth: setSpatialFieldWidthPref,
+    favoriteModes,
+    toggleFavoriteMode,
+    orderedModes,
   } = useStudioAdaptiveToggle();
 
   const toggleWeatherTexture = useCallback(() => {
@@ -310,6 +315,18 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
     goalCompleteBody,
   });
 
+  const sleepFade = useSleepFadeTimer({
+    isPlaying: state.isPlaying,
+    masterVolume: state.masterVolume,
+    setMasterVolume,
+    pause,
+    onStopTracker: () => {
+      if (tracker.isRunning || tracker.isPaused) {
+        tracker.stopAndSave();
+      }
+    },
+  });
+
   useEffect(() => {
     try {
       const lane = (window as unknown as { __auraSceneLane?: string }).__auraSceneLane;
@@ -392,12 +409,21 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
   }, [sessionElapsedSec]);
 
   const handleShareScene = useCallback(async () => {
-    const ok = await copySceneShareLink(state, tracker.lane);
+    const laneLabel =
+      tracker.lane === 'working'
+        ? t.tracker.working
+        : tracker.lane === 'personal'
+          ? t.tracker.personal
+          : undefined;
+    const ok = await copySceneShareLink(state, tracker.lane, {
+      modeLabel: t.modes[state.mode]?.name ?? state.mode,
+      laneLabel,
+    });
     if (ok) {
       setSceneCopied(true);
       window.setTimeout(() => setSceneCopied(false), 1600);
     }
-  }, [state, tracker.lane]);
+  }, [state, tracker.lane, t.modes, t.tracker.working, t.tracker.personal]);
 
   useGestureStudio({
     enabled: true,
@@ -670,6 +696,53 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
                         ? `${t.chrome.tracker} ${formatElapsed(tracker.elapsedMs)}`
                         : t.chrome.tracker}
                     </button>
+                  </div>
+                  <div className="mt-3 space-y-2">
+                    <div className="flex items-center justify-between gap-2 px-0.5">
+                      <p className="text-[11px] font-medium tracking-wide text-zinc-500 inline-flex items-center gap-1.5">
+                        <Hourglass className="w-3.5 h-3.5" />
+                        {t.chrome.fadeTimer}
+                        {sleepFade.remainingLabel ? (
+                          <span className="tabular-nums text-zinc-700 dark:text-zinc-300">
+                            · {sleepFade.remainingLabel}
+                          </span>
+                        ) : null}
+                      </p>
+                      {sleepFade.isActive && (
+                        <button
+                          type="button"
+                          onClick={() => sleepFade.cancel()}
+                          className="text-[11px] text-zinc-500 underline"
+                        >
+                          {t.chrome.fadeTimerCancel}
+                        </button>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-zinc-500 px-0.5">{t.chrome.fadeTimerHint}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {SLEEP_FADE_PRESETS.map(mins => (
+                        <button
+                          key={mins}
+                          type="button"
+                          onClick={() => sleepFade.start(mins)}
+                          className={`tap-target px-2.5 py-1.5 text-xs border ${
+                            sleepFade.activeMinutes === mins
+                              ? 'border-black dark:border-white bg-black text-white dark:bg-white dark:text-black'
+                              : 'border-black/10 dark:border-white/10'
+                          }`}
+                        >
+                          {mins}m
+                        </button>
+                      ))}
+                    </div>
+                    <label className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400 px-0.5">
+                      <input
+                        type="checkbox"
+                        checked={sleepFade.stopTrackerOnEnd}
+                        onChange={e => sleepFade.setStopTrackerOnEnd(e.target.checked)}
+                      />
+                      {t.chrome.fadeTimerStopTracker}
+                    </label>
                   </div>
                 </div>
                 <div>
@@ -1016,12 +1089,18 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
                 setModePickerOpen(false);
               }}
               isPlaying={state.isPlaying}
+              favoriteModes={favoriteModes}
+              onToggleFavorite={toggleFavoriteMode}
+              orderedModes={orderedModes}
             />
           ) : (
             <ModeSwitcher
               currentMode={state.mode}
               onSelectMode={selectMode}
               isPlaying={state.isPlaying}
+              favoriteModes={favoriteModes}
+              onToggleFavorite={toggleFavoriteMode}
+              orderedModes={orderedModes}
               variant="current"
               onOpenPicker={() => setModePickerOpen(true)}
             />
@@ -1037,6 +1116,9 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
                 setModePickerOpen(false);
               }}
               isPlaying={state.isPlaying}
+              favoriteModes={favoriteModes}
+              onToggleFavorite={toggleFavoriteMode}
+              orderedModes={orderedModes}
             />
           </div>
         )}
@@ -1103,6 +1185,20 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
         className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#070709]/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
         aria-label={t.chrome.studioTitle}
       >
+        <div className="px-3 pt-2 pb-1 flex justify-center">
+          <PresenceHud
+            mode={state.mode}
+            isPlaying={state.isPlaying}
+            sessionElapsedLabel={sessionElapsedLabel}
+            streak={tracker.record.currentStreak}
+            trackerRunningLabel={
+              tracker.isRunning ? formatElapsed(tracker.elapsedMs) : null
+            }
+            wakeLockHeld={wakeLockHeld}
+            adaptiveEnabled={adaptiveEnabled}
+            className="max-w-full"
+          />
+        </div>
         <div className="grid grid-cols-3">
           <button
             onClick={togglePlay}
@@ -1176,6 +1272,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
         adaptiveEnabled={adaptiveEnabled}
         onToggleAdaptive={toggleAdaptive}
         trackerLane={tracker.lane}
+        sleepFade={sleepFade}
         setAmbientNature={setAmbientNature}
         toggleAmbientNature={toggleAmbientNature}
         setAmbientNatureVolume={setAmbientNatureVolume}
@@ -1214,6 +1311,8 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
           onSelectMode: selectMode,
           onSetMasterVolume: setMasterVolume,
           onToggleMute: toggleMute,
+          favoriteModes,
+          orderedModes,
         }}
       />
 

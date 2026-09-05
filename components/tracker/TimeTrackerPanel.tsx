@@ -58,6 +58,8 @@ export interface TrackerSoundControls {
   onSelectMode: (mode: SoundscapeMode) => void;
   onSetMasterVolume: (vol: number) => void;
   onToggleMute: () => void;
+  favoriteModes?: SoundscapeMode[];
+  orderedModes?: SoundscapeMode[];
 }
 
 interface TimeTrackerPanelProps {
@@ -484,7 +486,7 @@ export function TimeTrackerPanel({ isOpen, onClose, tracker, sound }: TimeTracke
                       role="group"
                       aria-label={t.chrome.mode}
                     >
-                      {MODE_ORDER.map(modeKey => {
+                      {(sound.orderedModes?.length ? sound.orderedModes : MODE_ORDER).map(modeKey => {
                         const active = sound.mode === modeKey;
                         const Icon = MODE_ICONS[modeKey];
                         return (
@@ -503,6 +505,9 @@ export function TimeTrackerPanel({ isOpen, onClose, tracker, sound }: TimeTracke
                             <span className="truncate max-w-[4.5rem] sm:max-w-none">
                               {t.modes[modeKey].name}
                             </span>
+                            {sound.favoriteModes?.includes(modeKey) ? (
+                              <span className="text-amber-500 text-[10px]" aria-hidden>★</span>
+                            ) : null}
                             {active && sound.isPlaying && (
                               <PlayingDot
                                 className={`w-1.5 h-1.5 ${active ? 'bg-white dark:bg-black' : ''}`}

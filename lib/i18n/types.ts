@@ -85,6 +85,13 @@ export interface TranslationDictionary {
     shareScene: string;
     sceneCopied: string;
     sessionElapsed: string;
+    favoriteMode: string;
+    unfavoriteMode: string;
+    fadeTimer: string;
+    fadeTimerHint: string;
+    fadeTimerCancel: string;
+    fadeTimerStopTracker: string;
+    fadeTimerActive: string;
   };
   common: {
     play: string;
@@ -289,6 +296,9 @@ export interface TranslationDictionary {
     adaptiveHint: string;
     copySceneLink: string;
     sceneLinkCopied: string;
+    fadeTimer: string;
+    fadeTimerHint: string;
+    fadeTimerStopTracker: string;
     presets: string;
     diagnostics: string;
     helpSound: string;

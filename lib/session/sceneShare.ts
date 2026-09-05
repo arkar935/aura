@@ -127,20 +127,45 @@ export function buildSceneShareUrl(
   return url;
 }
 
+export interface SceneShareCopyOpts {
+  /** Localized mode name for clipboard card text. */
+  modeLabel?: string;
+  /** Localized lane label (Working / Personal). */
+  laneLabel?: string;
+}
+
+function buildSceneClipboardText(
+  url: string,
+  state: SoundEngineState,
+  lane?: TrackerLane | null,
+  opts?: SceneShareCopyOpts
+): string {
+  const modeName = (opts?.modeLabel ?? state.mode).trim() || state.mode;
+  const laneName =
+    lane === 'working' || lane === 'personal'
+      ? (opts?.laneLabel ?? lane).trim()
+      : '';
+  if (laneName) {
+    return `Aura · ${modeName} · ${laneName}\n${url}`;
+  }
+  return `Aura · ${modeName}\n${url}`;
+}
+
 export async function copySceneShareLink(
   state: SoundEngineState,
-  lane?: TrackerLane | null
+  lane?: TrackerLane | null,
+  opts?: SceneShareCopyOpts
 ): Promise<boolean> {
   try {
     const url = buildSceneShareUrl(state, lane, true);
-    await navigator.clipboard.writeText(url);
+    await navigator.clipboard.writeText(buildSceneClipboardText(url, state, lane, opts));
     return true;
   } catch {
     // Fallback: still try mix-only link encoding
     try {
       const mix = encodeMixPayload(state);
       const url = `${window.location.origin}${window.location.pathname}${window.location.search}#mix=${mix}`;
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(buildSceneClipboardText(url, state, lane, opts));
       return true;
     } catch {
       return false;

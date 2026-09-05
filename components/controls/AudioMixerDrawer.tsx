@@ -69,6 +69,16 @@ interface AudioMixerDrawerProps {
   onToggleAdaptive?: () => void;
   trackerLane?: TrackerLane | null;
   loadBlueprint?: (partial: Partial<SoundEngineState>) => void;
+  sleepFade?: {
+    isActive: boolean;
+    activeMinutes: number | null;
+    remainingLabel: string | null;
+    stopTrackerOnEnd: boolean;
+    setStopTrackerOnEnd: (v: boolean) => void;
+    start: (minutes: 15 | 30 | 45 | 60 | 90) => void;
+    cancel: () => void;
+    presets: readonly (15 | 30 | 45 | 60 | 90)[];
+  };
 }
 
 const NOISE_OPTIONS: { id: NoiseType; label: string }[] = [
@@ -211,6 +221,7 @@ export function AudioMixerDrawer({
   adaptiveEnabled,
   onToggleAdaptive,
   trackerLane,
+  sleepFade,
   toggleAmbientNature,
   setAmbientNature,
   setAmbientNatureVolume,
@@ -255,7 +266,16 @@ export function AudioMixerDrawer({
   };
 
   const handleCopySceneLink = async () => {
-    const ok = await copySceneShareLink(state, trackerLane ?? undefined);
+    const laneLabel =
+      trackerLane === 'working'
+        ? t.tracker.working
+        : trackerLane === 'personal'
+          ? t.tracker.personal
+          : undefined;
+    const ok = await copySceneShareLink(state, trackerLane ?? undefined, {
+      modeLabel: t.modes[state.mode]?.name ?? state.mode,
+      laneLabel,
+    });
     if (ok) {
       setCopiedSceneLink(true);
       setTimeout(() => setCopiedSceneLink(false), 1800);
@@ -613,6 +633,48 @@ export function AudioMixerDrawer({
                   </button>
                   <p className="text-xs text-zinc-500 mt-1">{t.mixer.adaptiveHint}</p>
                 </MixerRow>
+
+                {sleepFade && (
+                  <MixerRow
+                    label={t.mixer.fadeTimer}
+                    value={sleepFade.remainingLabel ?? undefined}
+                  >
+                    <p className="text-xs text-zinc-500 -mt-1 mb-2">{t.mixer.fadeTimerHint}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {sleepFade.presets.map(mins => (
+                        <button
+                          key={mins}
+                          type="button"
+                          onClick={() => sleepFade.start(mins)}
+                          className={`tap-target px-3 text-sm border ${
+                            sleepFade.activeMinutes === mins
+                              ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white'
+                              : 'bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 border-black/10 dark:border-white/10'
+                          }`}
+                        >
+                          {mins}m
+                        </button>
+                      ))}
+                      {sleepFade.isActive && (
+                        <button
+                          type="button"
+                          onClick={() => sleepFade.cancel()}
+                          className="tap-target px-3 text-sm border border-black/10 dark:border-white/10 text-zinc-500"
+                        >
+                          {t.chrome.fadeTimerCancel}
+                        </button>
+                      )}
+                    </div>
+                    <label className="mt-2 flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+                      <input
+                        type="checkbox"
+                        checked={sleepFade.stopTrackerOnEnd}
+                        onChange={e => sleepFade.setStopTrackerOnEnd(e.target.checked)}
+                      />
+                      {t.mixer.fadeTimerStopTracker}
+                    </label>
+                  </MixerRow>
+                )}
 
                 <MixerRow
                   label={t.mixer.ambientNature}

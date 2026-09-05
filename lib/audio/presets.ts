@@ -429,33 +429,33 @@ export function getCircadianSmartPreset(hour?: number): { mode: SoundscapeMode; 
 
   if (h >= 5 && h < 9) {
     return {
-      mode: 'relax',
-      label: 'Dawn Awakening (Alpha 8.5 Hz)',
-      reason: 'Promotes peaceful cortisol balance and mindful morning transition.',
+      mode: 'forest',
+      label: 'Morning canopy',
+      reason: 'Soft forest grain for an unhurried start.',
     };
   } else if (h >= 9 && h < 14) {
     return {
       mode: 'focus',
-      label: 'Zenith Peak Cognition (Beta 14.0 Hz)',
-      reason: 'Synchronizes neuro-oscillations during high metabolic energy hours.',
+      label: 'Midday focus',
+      reason: 'Steady focus bed for bright daytime listening.',
     };
   } else if (h >= 14 && h < 18) {
     return {
-      mode: 'flow',
-      label: 'Afternoon Creative Immersion (Theta 6.0 Hz)',
-      reason: 'Overcomes post-prandial lull with rhythmic stochastic rain & wind swell.',
+      mode: 'rain',
+      label: 'Afternoon rain',
+      reason: 'Gentle rain texture for a softer afternoon pace.',
     };
   } else if (h >= 18 && h < 22) {
     return {
-      mode: 'relax',
-      label: 'Twilight Decompression (Alpha 8.5 Hz)',
-      reason: 'Dissolves cognitive residue in preparation for evening relaxation.',
+      mode: 'tide',
+      label: 'Evening tide',
+      reason: 'Slow swell to close the day quietly.',
     };
   } else {
     return {
-      mode: 'sleep',
-      label: 'Deep Nocturnal Restoration (Delta 2.5 Hz)',
-      reason: 'Facilitates slow-wave delta restorative sleep cycles.',
+      mode: 'ember',
+      label: 'Night ember',
+      reason: 'Warm crackle for late listening before sleep.',
     };
   }
 }
