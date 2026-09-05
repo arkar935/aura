@@ -888,10 +888,25 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
         <div className="grid grid-cols-3">
           <button
             onClick={togglePlay}
-            className="tap-target flex flex-col items-center justify-center gap-1 py-2 text-xs font-medium"
+            aria-pressed={state.isPlaying}
+            aria-label={state.isPlaying ? t.chrome.pauseSoundscape : t.chrome.playSoundscape}
+            className={`tap-target flex flex-col items-center justify-center gap-1 py-2 text-xs font-medium transition-colors ${
+              state.isPlaying
+                ? 'text-emerald-700 dark:text-emerald-400'
+                : 'text-zinc-700 dark:text-zinc-200'
+            }`}
           >
-            {state.isPlaying ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current" />}
-            <span>{state.isPlaying ? t.chrome.pauseSoundscape : t.chrome.playSoundscape}</span>
+            <span className="relative inline-flex items-center justify-center">
+              {state.isPlaying ? (
+                <Pause className="w-5 h-5 fill-current" />
+              ) : (
+                <Play className="w-5 h-5 fill-current" />
+              )}
+              {state.isPlaying && (
+                <PlayingDot className="absolute -right-2 -top-0.5 w-2 h-2" />
+              )}
+            </span>
+            <span>{state.isPlaying ? t.chrome.playing : t.chrome.playSoundscape}</span>
           </button>
           <button
             onClick={() => setModePickerOpen(prev => !prev)}

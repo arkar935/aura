@@ -87,6 +87,15 @@ Each mode sets a carrier pitch and a beat frequency (the difference between left
 | F | Fullscreen |
 | Esc | Close dialogs |
 
+## iPhone PWA / background audio
+
+Install Aura to the Home Screen (standalone) for the best phone experience. After you tap **Play** (user gesture required — no autoplay):
+
+- Media Session exposes play/pause on the lock screen / Control Center, with title **Aura** and artist = current mode or sit name.
+- We keep the `AudioContext` running across tab hide when possible and resume it after OS interrupts.
+
+**Honest Safari limits:** iOS may still suspend or stop Web Audio when the app is fully backgrounded, the screen locks for a long time, or another app takes audio focus. Aura does not fake continuous playback with a silent keep-alive loop. If sound stops, open Aura again and tap Play (or use the lock-screen play control) to resume.
+
 ## Privacy
 
 Session history, language, theme, and tree progress stay in this browser. There is no login and no telemetry backend in this project.

@@ -513,15 +513,52 @@ export function useSoundscapeEngine() {
     }
   }, []);
 
+  // iOS / standalone PWA: do NOT pause solely on visibilitychange/pagehide —
+  // that kills background Web Audio. Resume the AudioContext when the page
+  // returns or after an OS interrupt if the user still intends to play.
+  // Honest limit: Safari may still suspend/stop Web Audio when fully
+  // backgrounded or the lock screen takes over; we resume when allowed.
   useEffect(() => {
-    const onVisibility = () => {
-      if (document.hidden && state.isPlaying) {
-        pause(0.4);
+    if (!engine) return;
+
+    const resumeIfNeeded = async () => {
+      if (!state.isPlaying) return;
+      const ctx = engine.getAudioContext();
+      if (!ctx || ctx.state !== 'suspended') return;
+      try {
+        await ctx.resume();
+      } catch {
+        // Browser refused — user may need another gesture
       }
     };
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void resumeIfNeeded();
+      }
+    };
+    const onPageShow = () => {
+      void resumeIfNeeded();
+    };
+
     document.addEventListener('visibilitychange', onVisibility);
-    return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, [pause, state.isPlaying]);
+    window.addEventListener('pageshow', onPageShow);
+
+    const ctx = engine.getAudioContext();
+    const onStateChange = () => {
+      // After phone calls / Siri, iOS often leaves the context suspended.
+      if (state.isPlaying && ctx?.state === 'suspended') {
+        void resumeIfNeeded();
+      }
+    };
+    ctx?.addEventListener('statechange', onStateChange);
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pageshow', onPageShow);
+      ctx?.removeEventListener('statechange', onStateChange);
+    };
+  }, [engine, state.isPlaying]);
 
   // Keyboard Shortcuts Handler
   useEffect(() => {
