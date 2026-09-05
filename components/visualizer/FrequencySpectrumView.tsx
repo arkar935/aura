@@ -3,9 +3,10 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { AudioEngine } from '@/lib/audio/AudioEngine';
 import { SoundscapeMode } from '@/lib/audio/types';
-import { Activity, BarChart2, ChevronDown, ChevronUp, Layers } from 'lucide-react';
+import { Activity, BarChart2, ChevronDown, ChevronUp, Layers, X } from 'lucide-react';
 import { useDocumentHidden } from '@/hooks/useDocumentHidden';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { useLanguage } from '@/lib/i18n/LanguageContext';
 
 interface FrequencySpectrumViewProps {
   engine: AudioEngine | null;
@@ -14,6 +15,7 @@ interface FrequencySpectrumViewProps {
   isDark?: boolean;
   className?: string;
   defaultExpanded?: boolean;
+  onClose?: () => void;
 }
 
 interface FrequencyMarker {
@@ -41,7 +43,9 @@ export function FrequencySpectrumView({
   isDark = true,
   className = '',
   defaultExpanded = false,
+  onClose,
 }: FrequencySpectrumViewProps) {
+  const { t } = useLanguage();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const tabHidden = useDocumentHidden();
@@ -436,7 +440,7 @@ export function FrequencySpectrumView({
             <div className="flex items-center gap-1">
               <BarChart2 className="w-3 h-3 text-black dark:text-white" />
               <span className="font-medium text-black dark:text-white">
-                Spectrum
+                {t.chrome.spectrum}
               </span>
             </div>
 
@@ -497,6 +501,18 @@ export function FrequencySpectrumView({
                 <ChevronUp className="w-3.5 h-3.5" />
               )}
             </button>
+
+            {/* Close Button if onClose is provided */}
+            {onClose && (
+              <button
+                id="close-spectrum"
+                onClick={onClose}
+                title={t.common.close}
+                className="p-1 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors flex items-center ml-1 border border-black/5 dark:border-white/5"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
         </div>
 

@@ -39,7 +39,7 @@ export function FocusIntervalModal({
   onResetPhase,
   onStopInterval,
 }: FocusIntervalModalProps) {
-  const { isBurmese } = useLanguage();
+  const { t, isBurmese } = useLanguage();
 
   if (!isOpen) return null;
 
@@ -75,7 +75,7 @@ export function FocusIntervalModal({
               </div>
               <div>
                 <h2 className="text-base sm:text-lg font-semibold tracking-tight">
-                  {isBurmese ? 'အလုပ်/အနား အချိန်' : 'Work and rest'}
+                  {t.focusInterval.workRest}
                 </h2>
                 <p className="text-sm text-zinc-500">
                   {isBurmese
@@ -99,10 +99,10 @@ export function FocusIntervalModal({
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-500">
-                  {isBurmese ? '၁။ အချိန် အချိုးအစား' : '1. Work / Rest Ratio'}
+                  1. {t.focusInterval.workRest}
                 </label>
                 <span className="text-[11px] font-mono text-zinc-400">
-                  {config.workMinutes}m {isBurmese ? 'အလုပ်' : 'Focus'} · {config.restMinutes}m {isBurmese ? 'အနား' : 'Rest'}
+                  {config.workMinutes}m {isBurmese ? 'အလုပ်' : 'Work'} · {config.restMinutes}m {isBurmese ? 'အနား' : 'Rest'}
                 </span>
               </div>
 
@@ -134,7 +134,11 @@ export function FocusIntervalModal({
                         {isSelected && <Check className="w-3.5 h-3.5" />}
                       </div>
                       <span className="text-[11px] font-medium opacity-80 leading-tight">
-                        {preset.name}
+                        {preset.id === 'pomodoro_25_5'
+                          ? t.focusInterval.pomodoro25_5
+                          : preset.id === 'ultradian_50_10'
+                          ? t.focusInterval.ultradian50_10
+                          : preset.name}
                       </span>
                     </button>
                   );
@@ -148,7 +152,7 @@ export function FocusIntervalModal({
                   <div className="flex justify-between items-center text-xs font-mono">
                     <span className="flex items-center gap-1.5 font-semibold">
                       <Zap className="w-3.5 h-3.5 text-amber-500" />
-                      <span>{isBurmese ? 'အလုပ်ချိန် (မိနစ်)' : 'Focus Interval'}</span>
+                      <span>{isBurmese ? 'အလုပ်ချိန် (မိနစ်)' : 'Work Interval'}</span>
                     </span>
                     <span className="px-2 py-0.5 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 font-bold">
                       {config.workMinutes} MIN
@@ -165,8 +169,8 @@ export function FocusIntervalModal({
                   />
                   <div className="flex justify-between text-[9px] font-mono text-zinc-400">
                     <span>5m</span>
-                    <span>25m (Pomodoro)</span>
-                    <span>50m (Ultradian)</span>
+                    <span>25m ({t.focusInterval.pomodoro25_5})</span>
+                    <span>50m ({t.focusInterval.ultradian50_10})</span>
                     <span>90m</span>
                   </div>
                 </div>
@@ -202,8 +206,8 @@ export function FocusIntervalModal({
                 {/* Visual Ratio Balance Indicator */}
                 <div className="pt-2 space-y-1">
                   <div className="flex justify-between text-[10px] font-mono text-zinc-500">
-                    <span>FOCUS ({workPercent}%)</span>
-                    <span>REST ({restPercent}%)</span>
+                    <span>{isBurmese ? 'အလုပ်' : 'WORK'} ({workPercent}%)</span>
+                    <span>{isBurmese ? 'အနား' : 'REST'} ({restPercent}%)</span>
                   </div>
                   <div className="w-full h-2 rounded-xs overflow-hidden flex border border-black/10 dark:border-white/10">
                     <div

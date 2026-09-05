@@ -561,9 +561,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
 
       {/* Top Header Bar: wordmark + More. Play / Mode / Mixer live in the stage or mobile dock. */}
       <header
-        className={`relative z-20 w-full border-b border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#070709]/95 backdrop-blur-md transition-opacity pt-[env(safe-area-inset-top)] ${
-          state.isPlaying ? 'opacity-40 hover:opacity-100 focus-within:opacity-100' : 'opacity-100'
-        }`}
+        className={`relative ${mobileMenuOpen ? 'z-50 opacity-100' : 'z-20 ' + (state.isPlaying ? 'opacity-40 hover:opacity-100 focus-within:opacity-100' : 'opacity-100')} w-full border-b border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#070709]/95 backdrop-blur-md transition-opacity pt-[env(safe-area-inset-top)]`}
         style={{ transitionDuration: reduceMotion ? '0ms' : '200ms' }}
       >
         <div className="w-full px-3 sm:px-6 lg:px-8 min-h-14 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -647,11 +645,11 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.nav
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={overlayTransition}
-              className="overflow-hidden border-t border-black/10 dark:border-white/10 bg-white dark:bg-[#070709]"
+              initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+              transition={{ duration: 0.15 }}
+              className="relative z-50 border-t border-black/10 dark:border-white/10 bg-white dark:bg-[#070709] shadow-2xl"
               aria-label={t.chrome.moreMenu}
             >
               <div className="px-3 sm:px-6 py-3 space-y-4 max-h-[min(70vh,32rem)] max-h-[min(70dvh,32rem)] overflow-y-auto">
@@ -829,7 +827,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
 
       {showIosBgHint && (
         <div className="relative z-20 w-full px-3 sm:px-6 pointer-events-auto">
-          <div className="mt-2 flex items-start gap-2 px-3 py-2 border border-black/10 dark:border-white/10 bg-white/85 dark:bg-black/70 backdrop-blur-md text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 leading-snug">
+          <div className="mt-2 flex items-start gap-2 px-3 py-2 border border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#070709]/92 backdrop-blur-md text-[11px] sm:text-xs text-zinc-700 dark:text-zinc-300 leading-snug">
             <p className="flex-1 min-w-0">{t.chrome.backgroundAudioHint}</p>
             <button
               type="button"
@@ -893,10 +891,10 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
                       ease: [0.4, 0, 0.2, 1],
                     }
               }
-              className={`relative flex flex-col justify-between border-l-2 pl-4 sm:pl-8 py-2 space-y-5 rounded-xs transition-colors md:bg-transparent ${
+              className={`relative flex flex-col justify-between border-l-2 pl-4 sm:pl-8 py-3 sm:py-4 pr-4 sm:pr-6 space-y-5 rounded-xs transition-colors ${
                 state.breathingGuide
-                  ? 'border-rose-500/80 bg-rose-500/[0.015] dark:bg-rose-500/[0.025]'
-                  : 'border-black/20 dark:border-white/20 bg-white/55 dark:bg-black/45 backdrop-blur-sm supports-[backdrop-filter]:bg-white/40 dark:supports-[backdrop-filter]:bg-black/35 md:backdrop-blur-none'
+                  ? 'border-rose-500/80 bg-white/95 dark:bg-[#070709]/92 backdrop-blur-md'
+                  : 'border-black/20 dark:border-white/20 bg-white/95 dark:bg-[#070709]/92 backdrop-blur-md shadow-xs'
               }`}
             >
               {/* Subtle Breathing Glow Aura Backdrop */}
@@ -932,7 +930,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
               )}
 
               {/* Telemetry Tag — phone keeps mode name; Hz chrome is desktop / idle */}
-              <div className={`flex items-center flex-wrap gap-2 text-sm text-zinc-500 ${state.isPlaying ? 'opacity-50 md:opacity-60' : ''}`}>
+              <div className="flex items-center flex-wrap gap-2 text-sm text-zinc-600 dark:text-zinc-300">
                 <span className="font-medium text-black dark:text-white">{modeLoc.name}</span>
                 <span className={`hidden ${state.isPlaying ? 'md:inline' : 'sm:inline'}`}>·</span>
                 <span className={`hidden ${state.isPlaying ? 'md:inline' : 'sm:inline'}`}>{state.binauralCarrierFreq} Hz</span>
@@ -1021,7 +1019,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
 
                 {!state.isPlaying && (
                   <>
-                    <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2">
+                    <p className="text-sm text-zinc-700 dark:text-zinc-300 mt-2 font-medium">
                       {modeLoc.subtitle} · {isBurmese ? (NOISE_LABELS[state.noiseType]?.my ?? state.noiseType) : (NOISE_LABELS[state.noiseType]?.en ?? state.noiseType)} · {modeLoc.beatType}
                     </p>
                     <p className="text-sm text-zinc-700 dark:text-zinc-300 font-light max-w-lg mt-3 leading-relaxed">
@@ -1032,7 +1030,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
               </div>
 
               {!state.isPlaying && (
-                <div className="p-4 border border-black/10 dark:border-white/10 bg-white/90 dark:bg-black/80 backdrop-blur-md supports-[backdrop-filter]:bg-white/80 dark:supports-[backdrop-filter]:bg-black/70 shadow-sm max-w-lg space-y-3">
+                <div className="p-4 border border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#070709]/92 backdrop-blur-md shadow-sm max-w-lg space-y-3">
                   <div>
                     <p className="text-sm font-medium text-black dark:text-white">{t.chrome.idleTitle}</p>
                     <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">{t.chrome.idleHint}</p>
@@ -1056,7 +1054,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
                             meditationPacer.openSession();
                           }
                         }}
-                        className="tap-target px-4 bg-white/90 hover:bg-white dark:bg-black/80 dark:hover:bg-black backdrop-blur-md supports-[backdrop-filter]:bg-white/80 dark:supports-[backdrop-filter]:bg-black/70 border border-black/15 dark:border-white/15 shadow-sm text-sm text-zinc-800 dark:text-zinc-200 font-medium transition-colors inline-flex items-center gap-2"
+                        className="tap-target px-4 bg-white/95 hover:bg-white dark:bg-[#070709]/92 dark:hover:bg-[#070709] backdrop-blur-md border border-black/15 dark:border-white/15 shadow-sm text-sm text-zinc-800 dark:text-zinc-200 font-medium transition-colors inline-flex items-center gap-2"
                       >
                         <Compass className="w-4 h-4 text-zinc-500" />
                         {continueLabel}
@@ -1184,7 +1182,7 @@ export function SoundscapeApp({ onBackToLanding }: SoundscapeAppProps = {}) {
           />
         )}
 
-        <div className="hidden md:flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-zinc-500 max-w-5xl mx-auto w-full px-1 pt-1">
+        <div className="hidden md:flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-zinc-600 dark:text-zinc-400 max-w-5xl mx-auto w-full px-3 py-1.5 rounded-xs bg-white/80 dark:bg-black/60 backdrop-blur-sm border border-black/5 dark:border-white/5">
           <div className="flex items-center gap-2 min-w-0">
             <span className="truncate">{t.chrome.studioSubtitle}</span>
             <span className="hidden sm:inline">/</span>

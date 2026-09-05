@@ -251,7 +251,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
     <motion.div
       key="meditation-overlay"
       {...overlayFade}
-      className={`fixed inset-0 z-50 flex flex-col bg-[#F9F9F8] text-[#0A0A0A] dark:bg-[#050505] dark:text-[#ededed] select-none overflow-hidden pb-[env(safe-area-inset-bottom)] ${isBurmese ? 'font-burmese' : ''}`}
+      className={`fixed inset-0 z-50 flex flex-col bg-[#F9F9F8] text-[#0A0A0A] dark:bg-[#050505] dark:text-[#ededed] select-none overflow-hidden ${isBurmese ? 'font-burmese' : ''}`}
     >
       {/* Top Architectural Navigation Bar */}
       <header className="relative z-20 w-full px-3 sm:px-8 py-2 sm:py-3.5 border-b border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#070709]/95 backdrop-blur-md pt-[max(0.625rem,env(safe-area-inset-top))]">
@@ -275,14 +275,14 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
             <select
               value={currentModule.id}
               onChange={e => selectModule(e.target.value)}
-              className="xl:hidden min-h-[30px] sm:min-h-[36px] px-1.5 sm:px-2 border border-black/10 dark:border-white/10 bg-white dark:bg-black text-[10px] sm:text-xs text-black dark:text-white cursor-pointer shrink-0 max-w-[6.5rem] sm:max-w-[8.5rem]"
+              className={`xl:hidden min-h-[30px] sm:min-h-[36px] px-1.5 sm:px-2 border border-black/10 dark:border-white/10 bg-white dark:bg-black text-[10px] sm:text-xs text-black dark:text-white cursor-pointer shrink-0 max-w-[6.5rem] sm:max-w-[8.5rem] ${isBurmese ? 'font-burmese' : ''}`}
               aria-label={t.meditation.studyChrome?.moduleSelector || t.meditation.startFiveMin}
             >
               {modules.map(mod => {
                 const modLoc = t.meditation.modules.find(m => m.id === mod.id);
                 const title = (modLoc || mod).title.split(':')[0];
                 return (
-                  <option key={mod.id} value={mod.id}>
+                  <option key={mod.id} value={mod.id} className={isBurmese ? 'font-burmese' : ''}>
                     {String(mod.number).padStart(2, '0')}. {title}
                   </option>
                 );
@@ -451,7 +451,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
               <button
                 key={mod.id}
                 onClick={() => selectModule(mod.id)}
-                className={`px-3 py-1 text-xs font-mono tracking-wider transition-colors shrink-0 cursor-pointer ${
+                className={`px-3 py-1 text-xs ${isBurmese ? 'font-burmese tracking-normal' : 'font-mono tracking-wider'} transition-colors shrink-0 cursor-pointer ${
                   isSelected
                     ? 'bg-black text-white dark:bg-zinc-800 dark:text-white font-semibold'
                     : 'bg-white text-zinc-600 hover:text-black dark:bg-black dark:text-zinc-400 dark:hover:text-white'
@@ -468,7 +468,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
       <div className="relative flex-1 min-h-0 flex flex-col justify-between overflow-hidden">
         {viewMode === 'practice' && !hasBegun ? (
           <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
-          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
           <div className="flex flex-col items-center justify-start px-6 pt-4 pb-3 text-center max-w-md mx-auto space-y-3">
             <h2 className="text-2xl sm:text-3xl font-serif text-black dark:text-white font-medium">
               {t.meditation.startFiveMin}
@@ -498,7 +498,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
                   <button
                     key={mod.id}
                     onClick={() => selectModule(mod.id)}
-                    className={`px-3 py-1.5 text-[11px] font-mono tracking-wider border transition-colors ${
+                    className={`px-3 py-1.5 text-[11px] ${isBurmese ? 'font-burmese tracking-normal' : 'font-mono tracking-wider'} border transition-colors ${
                       isSelected
                         ? 'bg-black text-white border-black dark:bg-white dark:text-black dark:border-white'
                         : 'bg-white text-zinc-600 border-black/10 dark:bg-black dark:border-white/10 dark:text-zinc-400'
@@ -574,7 +574,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
             </div>
           </div>
           </div>
-          <div className="shrink-0 px-6 py-3 border-t border-black/10 dark:border-white/10 bg-white/90 dark:bg-[#070709]/90 backdrop-blur-md flex justify-center">
+          <div className="shrink-0 px-6 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-black/10 dark:border-white/10 bg-white/90 dark:bg-[#070709]/90 backdrop-blur-md flex justify-center">
             <button
               onClick={() => beginSit()}
               className="tap-target px-8 bg-black text-white dark:bg-white dark:text-black font-semibold text-base inline-flex items-center gap-2 border border-black dark:border-white"
@@ -928,7 +928,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
             </div>
 
             {/* Sticky sit strip + transport — always visible at 375 without scrolling */}
-            <div className="shrink-0 border-t border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#070709]/95 backdrop-blur-md px-4 sm:px-8 pt-2 pb-3 space-y-2">
+            <div className="shrink-0 border-t border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#070709]/95 backdrop-blur-md px-4 sm:px-8 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] space-y-2">
               <div className="flex items-center gap-2 min-w-0">
                 <div className="flex-1 grid grid-cols-4 gap-0.5 p-0.5 bg-zinc-100 dark:bg-black border border-black/10 dark:border-white/10 text-[10px] font-mono min-w-0">
                   {[
@@ -1034,7 +1034,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
           /* ============================================================
              STUDY MODE: Editorial Comparative Spread & Scholarly Text
              ============================================================ */
-          <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-6 sm:py-8 max-w-6xl mx-auto w-full space-y-6 sm:space-y-8">
+          <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-6 sm:py-8 pb-[max(2rem,calc(1.5rem+env(safe-area-inset-bottom)))] max-w-6xl mx-auto w-full space-y-6 sm:space-y-8">
             {/* Header Spread */}
             <div className="border-b border-black/10 dark:border-white/10 pb-5 sm:pb-6 text-left space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -1667,7 +1667,7 @@ export function MeditationOverlay({ pacer, engine, wakeLockHeld = false }: Medit
                         <button
                           key={mod.id}
                           onClick={() => selectModule(mod.id)}
-                          className={`px-3 py-1.5 text-xs font-mono tracking-wider uppercase border transition-colors whitespace-nowrap cursor-pointer shrink-0 ${
+                          className={`px-3 py-1.5 text-xs ${isBurmese ? 'font-burmese tracking-normal' : 'font-mono tracking-wider uppercase'} border transition-colors whitespace-nowrap cursor-pointer shrink-0 ${
                             isSelected
                               ? 'bg-black text-white border-black dark:bg-white dark:text-black font-semibold shadow-xs'
                               : 'bg-white text-zinc-600 border-black/10 hover:border-black/30 dark:bg-black dark:border-white/10 dark:text-zinc-400 dark:hover:border-white/30'

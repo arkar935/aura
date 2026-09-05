@@ -132,7 +132,7 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         instruction:
           'Sit evenly on the cushion or chair. Lengthen the spine and let the shoulders soften.',
         subtext:
-          'Upright posture is shared ground in both Fukanzazengi and the Visuddhimagga.',
+          'Upright posture is shared ground in both Fukanzazengi (a short Zen text on sitting) and the Visuddhimagga (a classic Theravāda guide to practice).',
         durationSeconds: 45,
         breathingPace: 'natural',
         keyConcept: 'Kāya-Ujukatā (Spinal Rectitude)',
@@ -853,7 +853,7 @@ export const MEDITATION_MODULES: MeditationModule[] = [
         quotes: [
           {
             author: 'Eihei Dōgen Zenji',
-            source: 'Fukanzazengi',
+            source: 'Fukanzazengi (a short Zen text on sitting)',
             text: 'Sit in the meditation posture. Cast aside all involvements and cease the ten thousand things. Do not think of good or evil.',
           },
           {
@@ -1190,7 +1190,7 @@ export const MEDITATION_MODULES: MeditationModule[] = [
             text: 'Just as a mother would protect her only child with her life, even so toward all beings let one cultivate a boundless heart.',
           },
           {
-            author: 'Visuddhimagga',
+            author: 'Visuddhimagga (a classic Theravāda guide to practice)',
             source: 'Chapter IX',
             text: 'First one should develop loving-kindness toward oneself. Then toward a dear person, a neutral person, and a hostile person.',
           },

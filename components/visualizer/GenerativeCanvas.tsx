@@ -8,6 +8,7 @@ import { FrequencySpectrumView } from './FrequencySpectrumView';
 import { BarChart2 } from 'lucide-react';
 import { useDocumentHidden } from '@/hooks/useDocumentHidden';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { useLanguage } from '@/lib/i18n/LanguageContext';
 
 interface GenerativeCanvasProps {
   engine: AudioEngine | null;
@@ -821,6 +822,8 @@ export function GenerativeCanvas({
     pauseViz,
   ]);
 
+  const { t } = useLanguage();
+
   return (
     <div
       ref={containerRef}
@@ -829,23 +832,24 @@ export function GenerativeCanvas({
       <canvas ref={canvasRef} role="img" aria-label="Aura soundscape visualizer" className="block w-full h-full pointer-events-none" />
 
       {isSpectrumOpen ? (
-        <div className="absolute bottom-3 right-4 sm:right-8 z-20 pointer-events-auto w-72 sm:w-96 md:w-[440px] max-w-[calc(100vw-2rem)]">
+        <div className="fixed bottom-24 md:bottom-28 right-4 z-40 pointer-events-auto w-72 sm:w-96 md:w-[440px] max-w-[calc(100vw-2rem)]">
           <FrequencySpectrumView
             engine={engine}
             isPlaying={isPlaying}
             mode={mode}
             isDark={isDark}
             defaultExpanded={false}
+            onClose={() => setIsSpectrumOpen(false)}
           />
         </div>
       ) : (
         <button
           onClick={() => setIsSpectrumOpen(true)}
-          title="Spectrum"
-          className="absolute bottom-3 right-4 sm:right-8 z-20 pointer-events-auto px-2.5 py-1 bg-white/90 dark:bg-[#070709]/90 hover:bg-zinc-100 dark:hover:bg-zinc-900 border border-black/10 dark:border-white/10 text-xs text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5 shadow-sm transition-colors"
+          title={t.chrome.spectrum}
+          className="fixed bottom-24 md:bottom-28 right-4 z-40 pointer-events-auto px-2.5 py-1 bg-white/95 dark:bg-[#070709]/95 hover:bg-zinc-100 dark:hover:bg-zinc-900 border border-black/15 dark:border-white/15 text-xs text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5 shadow-md transition-colors"
         >
-          <BarChart2 className="w-3 h-3" />
-          <span>Spectrum</span>
+          <BarChart2 className="w-3.5 h-3.5" />
+          <span>{t.chrome.spectrum}</span>
         </button>
       )}
     </div>

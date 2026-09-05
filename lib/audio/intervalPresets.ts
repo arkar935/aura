@@ -175,7 +175,7 @@ export const INTERVAL_RATIO_PRESETS: FocusIntervalRatioPreset[] = [
   {
     id: 'pomodoro_25_5',
     label: '25 / 5',
-    name: 'Classic Pomodoro',
+    name: '25-minute focus block',
     workMinutes: 25,
     restMinutes: 5,
     description: '25 minutes of focus followed by a 5-minute break.',
@@ -183,7 +183,7 @@ export const INTERVAL_RATIO_PRESETS: FocusIntervalRatioPreset[] = [
   {
     id: 'ultradian_50_10',
     label: '50 / 10',
-    name: 'Ultradian Deep Work',
+    name: 'Longer focus block',
     workMinutes: 50,
     restMinutes: 10,
     description: '50 minutes of focus followed by a 10-minute break.',

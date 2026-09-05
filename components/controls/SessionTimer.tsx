@@ -194,7 +194,7 @@ export function SessionTimer({
             }`}
           >
             <Repeat className="w-3 h-3" />
-            <span>{isBurmese ? 'အလုပ်/အနား' : 'Work / rest'}</span>
+            <span>{t.focusInterval.workRest}</span>
             {focusInterval?.intervalState.isActive && (
               <PlayingDot />
             )}
@@ -224,7 +224,7 @@ export function SessionTimer({
             </span>
             <button
               onClick={focusInterval.openConfigModal}
-              title="Configure Work/Rest Ratio & Presets"
+              title={t.focusInterval.workRest}
               className="px-2 py-0.5 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-zinc-800 dark:text-zinc-200 transition-colors flex items-center gap-1 font-semibold"
             >
               <Sliders className="w-3 h-3 text-zinc-500" />

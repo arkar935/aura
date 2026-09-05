@@ -218,24 +218,24 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.2, ease: 'easeInOut' }}
-              className="lg:hidden overflow-hidden border-t border-black/10 dark:border-white/10 bg-[#F9F9F8] dark:bg-[#070709]"
+              initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+              transition={{ duration: 0.15 }}
+              className="relative z-50 lg:hidden border-t border-black/10 dark:border-white/10 bg-[#F9F9F8] dark:bg-[#070709] shadow-xl"
             >
               <nav className="px-4 sm:px-8 py-4 space-y-3" aria-label="Mobile">
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     onClick={toggleLanguage}
-                    className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center justify-center gap-2"
+                    className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center justify-center gap-2 bg-white dark:bg-black"
                   >
                     <Languages className="w-4 h-4" />
                     {isBurmese ? 'မြန်မာ' : 'EN'}
                   </button>
                   <button
                     onClick={toggleTheme}
-                    className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center justify-center gap-2"
+                    className="tap-target px-3 border border-black/10 dark:border-white/10 text-sm inline-flex items-center justify-center gap-2 bg-white dark:bg-black"
                   >
                     {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                     {isDark ? t.chrome.day : t.chrome.night}
@@ -247,7 +247,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                     setMobileMenuOpen(false);
                     setLearnMoreOpen(true);
                   }}
-                  className="tap-target w-full px-4 border border-black/10 dark:border-white/10 text-sm inline-flex items-center justify-center"
+                  className="tap-target w-full px-4 border border-black/10 dark:border-white/10 text-sm inline-flex items-center justify-center bg-white dark:bg-black"
                 >
                   {t.chrome.learnMore}
                 </a>
@@ -280,7 +280,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             <div className="md:col-span-7 lg:col-span-7 flex flex-col justify-between space-y-6 sm:space-y-8">
               <div className="space-y-4 min-w-0">
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                  {isBurmese ? 'Browser ထဲတွင် တိတ်ဆိတ်သော အသံ' : 'Quiet sound in the browser'}
+                  {t.chrome.heroEyebrow}
                 </p>
 
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-black dark:text-white font-medium leading-[1.15] tracking-tight overflow-wrap-anywhere">
@@ -290,9 +290,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 </h1>
 
                 <p className="text-base sm:text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-2xl pt-1">
-                  {isBurmese
-                    ? 'စည်းချက်များ၊ ဒရုန်းသံ၊ အသံရောစပ်မှုနှင့် လမ်းညွှန် ထိုင်ရှုမှတ်မှု။ ဒေါင်းလုဒ်မလို၊ အကောင့်မလို။'
-                    : 'Beats, drones, a mixer, and guided sits. No download. No account.'}
+                  {t.chrome.heroSub}
                 </p>
               </div>
 
@@ -342,7 +340,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 <div className="p-3 bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/5 min-w-0">
                   <span className="text-xs text-zinc-600 dark:text-zinc-400 block">{isBurmese ? 'အသံ' : 'Audio'}</span>
                   <span className="font-medium text-black dark:text-white">
-                    {isBurmese ? 'Web Audio၊ ဖိုင်မရှိ' : 'Web Audio, no files'}
+                    {t.chrome.chipAudio}
                   </span>
                 </div>
                 <div className="p-3 bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/5 min-w-0">
@@ -353,14 +351,14 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 </div>
                 <div className="p-3 bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/5 min-w-0">
                   <span className="text-xs text-zinc-600 dark:text-zinc-400 block">{isBurmese ? 'လေ့ကျင့်မှု' : 'Practice'}</span>
-                  <span className="font-medium text-black dark:text-white">Zen · Theravāda</span>
+                  <span className="font-medium text-black dark:text-white">{t.chrome.chipPractice}</span>
                 </div>
               </div>
             </div>
 
             {/* Right Flank (40% / 5 cols): Interactive Canvas Preview */}
             <div className="md:col-span-5 lg:col-span-5 flex flex-col justify-between border border-black/10 dark:border-white/10 bg-white dark:bg-[#070709] p-2">
-              <div className="relative w-full h-[280px] sm:h-[340px] md:h-[360px] lg:h-full min-h-[280px] overflow-hidden">
+              <div className="relative w-full h-[140px] sm:h-[200px] md:h-[360px] lg:h-full min-h-[140px] sm:min-h-[200px] md:min-h-[280px] overflow-hidden">
                 <InteractiveHeroCanvas isDark={isDark} />
               </div>
               <div className="p-2.5 border-t border-black/10 dark:border-white/10 font-mono text-[10px] text-zinc-600 dark:text-zinc-400 flex items-center justify-between bg-zinc-50 dark:bg-black/40">
@@ -391,7 +389,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
               {isBurmese
-                ? 'အကောင့် မလိုပါ။ Browser ထဲတွင်ပင် အသံကို ထုတ်ပေးသည်။'
+                ? 'အကောင့် မလိုပါ။ ဘရောက်ဇာထဲတွင်ပင် အသံကို ထုတ်ပေးသည်။'
                 : 'No setup and no account. Sound is generated in this tab.'}
             </p>
           </div>
@@ -490,7 +488,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 name: isBurmese ? 'အာရုံစိုက်' : 'Focus',
                 hz: '14.0 Hz',
                 carrier: '180 Hz',
-                desc: isBurmese ? 'တည်ငြိမ်သော ၁၄ Hz' : 'Steady 14 Hz',
+                desc: t.modes.focus.beatType,
                 tag: 'Beta',
               },
               {
@@ -498,7 +496,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 name: isBurmese ? 'အနားယူ' : 'Relax',
                 hz: '8.5 Hz',
                 carrier: '140 Hz',
-                desc: isBurmese ? 'နူးညံ့သော ၈.၅ Hz' : 'Softer 8.5 Hz',
+                desc: t.modes.relax.beatType,
                 tag: 'Alpha',
               },
               {
@@ -506,7 +504,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 name: isBurmese ? 'အိပ်စက်' : 'Sleep',
                 hz: '2.5 Hz',
                 carrier: '104 Hz',
-                desc: isBurmese ? 'နှေးကွေးသော ၂.၅ Hz' : 'Slow 2.5 Hz',
+                desc: t.modes.sleep.beatType,
                 tag: 'Delta',
               },
               {
@@ -514,7 +512,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 name: isBurmese ? 'စီးဆင်းမှု' : 'Flow',
                 hz: '18.5 Hz',
                 carrier: '196 Hz',
-                desc: isBurmese ? 'စီးဆင်းသော စည်းချက်' : 'Moving pulse',
+                desc: t.modes.flow.beatType,
                 tag: 'Beta',
               },
               {
@@ -522,7 +520,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                 name: isBurmese ? 'နက်ရှိုင်းမှု' : 'Abyss',
                 hz: '1.8 Hz',
                 carrier: '55 Hz',
-                desc: isBurmese ? 'နက်ရှိုင်းပြီး နှေးကွေးသော အသံ' : 'Very slow and deep',
+                desc: t.modes.abyss.beatType,
                 tag: 'Sub-delta',
               },
               {
@@ -684,7 +682,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
               </h2>
             </div>
             <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              {isBurmese ? 'Browser ထဲတွင်သာ လည်ပတ်သည်' : 'Runs in the browser'}
+              {isBurmese ? 'ဘရောက်ဇာထဲမှာသာ လည်ပတ်သည်' : 'Runs in the browser'}
             </p>
           </div>
 
@@ -698,7 +696,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   <Radio className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
                 </div>
                 <h3 className="text-lg font-serif italic text-black dark:text-white font-semibold">
-                  {isBurmese ? 'ဤ browser တွင် တိုက်ရိုက် ဖန်တီးသော အသံ' : 'Sound made in this browser'}
+                  {isBurmese ? 'ဤ ဘရောက်ဇာတွင် တိုက်ရိုက် ဖန်တီးသော အသံ' : 'Sound made in this browser'}
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
@@ -719,7 +717,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
                   <Activity className="w-4 h-4 text-sky-500" />
                 </div>
                 <h3 className="text-lg font-serif italic text-black dark:text-white font-semibold">
-                  {isBurmese ? 'ကြိမ်နှုန်း မြင်ကွင်း' : 'Spectrum'}
+                  {t.chrome.spectrum}
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                   {isBurmese
@@ -874,8 +872,8 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
 
                 <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-light leading-relaxed">
                   {isBurmese
-                    ? 'ဒိုဂန်း၏ Fukanzazengi မှ — ထိုင်ခြင်းသည်ပင် ကျင့်ကြံမှုဖြစ်သည်၊ အခြားတစ်နေရာသို့ ရောက်ရန် အဆင့်မဟုတ်။'
-                    : 'From Dōgen’s Fukanzazengi: sitting is the practice — not a ladder to somewhere else.'}
+                    ? 'ဒိုဂန်း၏ Fukanzazengi (ထိုင်ခြင်းအကြောင်း ဇင် စာတို) မှ — ထိုင်ခြင်းသည်ပင် ကျင့်ကြံမှုဖြစ်သည်၊ အခြားတစ်နေရာသို့ ရောက်ရန် အဆင့်မဟုတ်။'
+                    : 'From Dōgen’s Fukanzazengi (a short Zen text on sitting): sitting is the practice — not a ladder to somewhere else.'}
                 </p>
 
                 <div className="space-y-2 pt-2">
@@ -1045,8 +1043,8 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
               </div>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2">
                 {isBurmese
-                  ? 'ငြိမ်သက်သော လှိုင်းသံ၊ ဒရုန်းသံ နှင့် ဘိုင်နော်ရယ် အသံလွှာများကို တစ်ပြိုင်နက် ရောစပ်နိုင်သည်။'
-                  : 'Noise, drones, and binaural layers can run together.'}
+                  ? 'ငြိမ်သက်သော လှိုင်းသံ၊ ဒရုန်းသံ နှင့် ဘိုင်နော်ရယ် (နားတစ်ဖက်စီမှာ ပျော့တဲ့ သံနှစ်ခု) အလွှာများကို တစ်ပြိုင်နက် ရောစပ်နိုင်သည်။'
+                  : 'Noise, drones, and binaural layers (two soft tones, one in each ear) can run together.'}
               </p>
             </div>
           </div>
@@ -1061,7 +1059,7 @@ export function LandingPage({ onLaunchEngine }: LandingPageProps) {
           <div className="flex items-center gap-2">
             <span className="font-semibold text-black dark:text-white">Aura</span>
             <span className="text-zinc-500 dark:text-zinc-400">·</span>
-            <span>{isBurmese ? 'တိတ်ဆိတ်သော အသံ၊ ဤ browser တွင်' : 'Quiet sound, in the browser'}</span>
+            <span>{isBurmese ? 'တိတ်ဆိတ်သော အသံ၊ ဘရောက်ဇာထဲမှာ' : 'Quiet sound, in the browser'}</span>
           </div>
           <div className="flex items-center gap-4">
             <a href="/privacy" className="hover:text-black dark:hover:text-white underline underline-offset-4">

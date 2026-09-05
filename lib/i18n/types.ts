@@ -94,6 +94,11 @@ export interface TranslationDictionary {
     fadeTimerCancel: string;
     fadeTimerStopTracker: string;
     fadeTimerActive: string;
+    spectrum: string;
+    heroEyebrow: string;
+    heroSub: string;
+    chipAudio: string;
+    chipPractice: string;
   };
   common: {
     play: string;
@@ -360,6 +365,7 @@ export interface TranslationDictionary {
     ultradian50_10: string;
     sprint45_15: string;
     micro20_5: string;
+    workRest: string;
   };
   tracker: {
     title: string;

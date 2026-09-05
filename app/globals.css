@@ -50,6 +50,22 @@
     line-height: 1.7;
   }
 
+  html[lang="my"] :where(.font-mono, .font-mono-code),
+  .font-burmese :where(.font-mono, .font-mono-code),
+  html[lang="my"].font-mono,
+  .font-burmese.font-mono {
+    font-family: var(--font-burmese), var(--font-mono), ui-monospace, monospace;
+  }
+
+  html[lang="my"] :where(.font-display, .font-serif),
+  .font-burmese :where(.font-display, .font-serif),
+  html[lang="my"].font-display,
+  .font-burmese.font-display,
+  html[lang="my"].font-serif,
+  .font-burmese.font-serif {
+    font-family: var(--font-burmese), var(--font-display), Georgia, serif;
+  }
+
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
