@@ -1,5 +1,8 @@
 import { MeditationModule } from './types';
 
+// Note: StudySection (studyData) deep essays remain English-only by design.
+// Module titles, subtitles, practice steps, and comparative summaries are localized via lib/i18n/dictionaries.ts.
+
 export const MEDITATION_MODULES: MeditationModule[] = [
   {
     id: 'module-breath',

@@ -171,7 +171,7 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                     {isBurmese ? 'လေ့ကျင့်မှု မှတ်တမ်း' : 'Practice history'}
                   </h2>
                   <p className="text-[11px] text-zinc-500">
-                    {isBurmese ? 'နေ့စဉ် တရားမှတ်ယူမှု မှတ်တမ်းနှင့် တိုးတက်မှု အကဲဖြတ်စနစ်' : 'Practice consistency, tradition breakdown, and 35-day entrainment heatmap'}
+                    {isBurmese ? 'နေ့စဉ် ထိုင်ရှုမှတ်မှု မှတ်တမ်းနှင့် ရက် ၃၅ ရက် ပြကွက်' : 'Practice log, tradition breakdown, and 35-day activity calendar'}
                   </p>
                 </div>
               </div>
@@ -211,7 +211,7 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                   </div>
                   <div className="mt-2">
                     <div className="text-xl font-bold tracking-tight">{analyticsStats.totalMins} <span className="text-xs font-normal text-zinc-500">mins</span></div>
-                    <div className="text-[10px] text-zinc-500 mt-0.5">{totalSessions} logged sessions</div>
+                    <div className="text-[10px] text-zinc-500 mt-0.5">{totalSessions} sessions</div>
                   </div>
                 </div>
 
@@ -222,7 +222,7 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                   </div>
                   <div className="mt-2">
                     <div className="text-xl font-bold tracking-tight text-amber-600 dark:text-amber-400">{analyticsStats.streak} <span className="text-xs font-normal text-zinc-500">days</span></div>
-                    <div className="text-[10px] text-zinc-500 mt-0.5">Consecutive habit</div>
+                    <div className="text-[10px] text-zinc-500 mt-0.5">Consecutive days</div>
                   </div>
                 </div>
 
@@ -233,7 +233,7 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                   </div>
                   <div className="mt-2">
                     <div className="text-xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400">Stage {currentStage}</div>
-                    <div className="text-[10px] text-zinc-500 mt-0.5">{leavesCount} Bodhi leaves grown</div>
+                    <div className="text-[10px] text-zinc-500 mt-0.5">{leavesCount} Bodhi leaves</div>
                   </div>
                 </div>
 
@@ -255,7 +255,7 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                   <div className="flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-emerald-500" />
                     <span className="text-xs uppercase font-semibold tracking-wider">
-                      35-DAY PRACTICE CONSISTENCY HEATMAP
+                      35-DAY PRACTICE CALENDAR
                     </span>
                   </div>
                   <div className="flex items-center gap-2 text-[10px] font-mono text-zinc-500">
@@ -311,7 +311,7 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                   <div className="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
                     <span className="text-xs uppercase font-semibold tracking-wider flex items-center gap-1.5">
                       <Layers className="w-3.5 h-3.5 text-zinc-500" />
-                      TRADITION DISTRIBUTION
+                      TRADITIONS
                     </span>
                     <span className="text-[10px] font-mono text-zinc-500">{journalEntries.length} SESSIONS</span>
                   </div>
@@ -345,7 +345,7 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
 
                     <div>
                       <div className="flex justify-between text-[11px] mb-1">
-                        <span className="font-semibold">Secular Acoustic & Neuro-Entrainment</span>
+                        <span className="font-semibold">Open Acoustic & Soundscape</span>
                         <span className="text-zinc-500 font-mono">{analyticsStats.secularCount} sessions</span>
                       </div>
                       <div className="w-full h-2 bg-zinc-200 dark:bg-zinc-800">
@@ -363,13 +363,13 @@ export function SessionAnalyticsModal({ isOpen, onClose }: SessionAnalyticsModal
                   <div className="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
                     <span className="text-xs uppercase font-semibold tracking-wider flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                      NEURO-ACOUSTIC INSIGHTS
+                      SESSION RHYTHM
                     </span>
-                    <span className="text-[10px] font-mono text-emerald-500 uppercase">OPTIMAL CALIBRATION</span>
+                    <span className="text-[10px] font-mono text-emerald-500 uppercase">STEADY</span>
                   </div>
 
                   <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">
-                    Your session habits demonstrate high parasympathetic entrainment efficiency during early morning and late evening circadian windows.
+                    Sessions are spaced across early morning and evening hours, matching a natural daily rhythm.
                   </p>
 
                   <div className="grid grid-cols-2 gap-2 pt-1 text-xs font-mono">

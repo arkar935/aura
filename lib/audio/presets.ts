@@ -5,7 +5,7 @@ export const MODE_PRESETS: Record<SoundscapeMode, ModeConfig> = {
     id: 'focus',
     name: 'Focus',
     subtitle: 'Beta · 14.0 Hz',
-    tagline: 'Gamma and Beta entrainment for cognitive clarity.',
+    tagline: 'Steady 14 Hz tone with low brown noise for focus.',
     beatType: 'Beta / Gamma',
     carrierFreq: 180,
     beatFreq: 14.0,
@@ -28,7 +28,7 @@ export const MODE_PRESETS: Record<SoundscapeMode, ModeConfig> = {
     id: 'relax',
     name: 'Relax',
     subtitle: 'Alpha · 8.5 Hz',
-    tagline: 'Alpha harmonics and filtered pink noise to relieve tension.',
+    tagline: 'Alpha harmonics and filtered pink noise for unwinding.',
     beatType: 'Alpha Wave',
     carrierFreq: 140,
     beatFreq: 8.5,
@@ -51,7 +51,7 @@ export const MODE_PRESETS: Record<SoundscapeMode, ModeConfig> = {
     id: 'sleep',
     name: 'Sleep',
     subtitle: 'Delta · 2.5 Hz',
-    tagline: 'Low-frequency delta waves for restorative rest.',
+    tagline: 'Low-frequency delta waves for quiet rest.',
     beatType: 'Delta Wave',
     carrierFreq: 104,
     beatFreq: 2.5,
@@ -74,7 +74,7 @@ export const MODE_PRESETS: Record<SoundscapeMode, ModeConfig> = {
     id: 'flow',
     name: 'Flow',
     subtitle: 'Theta · 6.0 Hz',
-    tagline: 'Theta pulses and resonant filters for creative immersion.',
+    tagline: 'Theta pulses and resonant filters for creative work.',
     beatType: 'High Beta / Theta',
     carrierFreq: 196,
     beatFreq: 18.5,
@@ -97,7 +97,7 @@ export const MODE_PRESETS: Record<SoundscapeMode, ModeConfig> = {
     id: 'abyss',
     name: 'Abyss',
     subtitle: 'Sub-Delta · 1.8 Hz',
-    tagline: 'Sub-bass drone and granular noise for deep concentration.',
+    tagline: 'Sub-bass drone and granular noise for quiet work.',
     beatType: 'Sub-Delta / Epsilon (1.8 Hz)',
     carrierFreq: 55,
     beatFreq: 1.8,
@@ -119,10 +119,10 @@ export const MODE_PRESETS: Record<SoundscapeMode, ModeConfig> = {
 };
 
 export const TIMER_PRESETS = [
-  { label: '15m', minutes: 15, tag: 'Quick Rest' },
+  { label: '15m', minutes: 15, tag: 'Rest' },
   { label: '25m', minutes: 25, tag: 'Pomodoro' },
-  { label: '45m', minutes: 45, tag: 'Deep Session' },
-  { label: '90m', minutes: 90, tag: 'Ultradian Cycle' },
+  { label: '45m', minutes: 45, tag: 'Long session' },
+  { label: '90m', minutes: 90, tag: 'Extended' },
   { label: '∞', minutes: 0, tag: 'Continuous' },
 ];
 
@@ -130,7 +130,7 @@ export const CURATED_ACOUSTIC_PRESETS = [
   {
     id: 'solfeggio_432',
     name: 'Zen Monastic 432 Hz',
-    tagline: 'Golden ratio harmonic tuning with gentle pink noise',
+    tagline: 'Harmonic tuning with gentle pink noise',
     mode: 'relax' as SoundscapeMode,
     binauralVolume: 0.38,
     binauralCarrierFreq: 216,
@@ -144,7 +144,7 @@ export const CURATED_ACOUSTIC_PRESETS = [
   {
     id: 'burmese_forest',
     name: 'Myanmar Forest Vihara',
-    tagline: 'Stochastic rain canopy with warm root drones',
+    tagline: 'Rain texture with warm root drones',
     mode: 'flow' as SoundscapeMode,
     binauralVolume: 0.30,
     binauralCarrierFreq: 140,
@@ -158,7 +158,7 @@ export const CURATED_ACOUSTIC_PRESETS = [
   {
     id: 'gamma_clarity_40',
     name: 'Cognitive Gamma 40 Hz',
-    tagline: '40Hz neuro-entrainment for intense problem solving',
+    tagline: '40 Hz tone and soft noise for attentive tasks',
     mode: 'focus' as SoundscapeMode,
     binauralVolume: 0.40,
     binauralCarrierFreq: 240,
@@ -172,7 +172,7 @@ export const CURATED_ACOUSTIC_PRESETS = [
   {
     id: 'epsilon_monolith',
     name: 'Deep Abyss Epsilon 0.5 Hz',
-    tagline: 'Sub-bass sub-delta immersion with granular cloud',
+    tagline: 'Sub-bass drone with a sparse grain cloud',
     mode: 'abyss' as SoundscapeMode,
     binauralVolume: 0.35,
     binauralCarrierFreq: 43.6,

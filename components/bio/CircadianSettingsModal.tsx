@@ -19,25 +19,25 @@ const PRESET_SCHEDULES = [
     name: 'EARLY LARK',
     wake: '06:00',
     bed: '22:00',
-    desc: 'Morning alertness, peak early deep work, early wind down.',
+    desc: 'Early waking and an early evening wind down.',
   },
   {
     name: 'BALANCED (STANDARD)',
     wake: '07:00',
     bed: '23:00',
-    desc: 'Standard physiological rhythm with 8h sleep window.',
+    desc: 'Standard schedule with an 8-hour rest window.',
   },
   {
     name: 'NIGHT OWL',
     wake: '09:00',
     bed: '01:00',
-    desc: 'Shifted evening circadian peak for night creatives.',
+    desc: 'Later wake time and a later evening rhythm.',
   },
   {
     name: 'DAWN ASCENT',
     wake: '05:30',
     bed: '21:30',
-    desc: 'Dawn-aligned circadian ascent for early starters.',
+    desc: 'Early dawn wake time and quiet morning start.',
   },
 ];
 
@@ -109,7 +109,7 @@ export function CircadianSettingsModal({
           {/* Schedule Presets Grid */}
           <div className="mt-5">
             <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block mb-2">
-              [PHYSIOLOGICAL SCHEDULE PRESETS]
+              [SCHEDULE PRESETS]
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-zinc-200 dark:bg-white/10 border border-zinc-200 dark:border-white/10">
               {PRESET_SCHEDULES.map(preset => {
@@ -173,11 +173,11 @@ export function CircadianSettingsModal({
           {/* Real-time Telemetry Summary */}
           <div className="mt-4 p-3 bg-zinc-50 dark:bg-black border border-black/5 dark:border-white/5 flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
             <div>
-              <span className="text-[10px] text-zinc-500 uppercase tracking-widest block">CHRONOTYPE</span>
+              <span className="text-[10px] text-zinc-500 uppercase tracking-widest block">RHYTHM</span>
               <span className="text-black dark:text-white font-medium">{chronotype}</span>
             </div>
             <div className="text-right">
-              <span className="text-[10px] text-zinc-500 uppercase tracking-widest block">REST QUOTA</span>
+              <span className="text-[10px] text-zinc-500 uppercase tracking-widest block">SLEEP WINDOW</span>
               <span className="text-black dark:text-white font-medium">{sleepDurationHours}h window</span>
             </div>
           </div>

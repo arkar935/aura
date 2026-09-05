@@ -223,10 +223,10 @@ export function FocusIntervalModal({
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-500">
-                  {isBurmese ? '၂။ အာရုံစိုက်ချိန် အသံလှိုင်းရွေးချယ်မှု' : '2. Binaural Focus Preset (Work Phase)'}
+                  {isBurmese ? '၂။ အာရုံစိုက်ချိန် အသံရွေးချယ်မှု' : '2. Focus Sound (Work Phase)'}
                 </label>
                 <span className="text-[10px] font-mono text-zinc-400">
-                  NEURO-ENTRAINMENT
+                  BINAURAL BEATS
                 </span>
               </div>
 
@@ -279,10 +279,10 @@ export function FocusIntervalModal({
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-500">
-                  {isBurmese ? '၃။ အနားယူချိန် သာယာနာပျော်ဖွယ် အသံ' : '3. Ambient Relaxation Preset (Rest Phase)'}
+                  {isBurmese ? '၃။ အနားယူချိန် အသံ' : '3. Rest Sound (Rest Phase)'}
                 </label>
                 <span className="text-[10px] font-mono text-zinc-400">
-                  HARMONIC ACOUSTICS
+                  AMBIENT REST
                 </span>
               </div>
 

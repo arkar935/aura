@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Aura',
     short_name: 'Aura',
-    description: 'Soundscapes and quiet practice in the browser — binaural beats, drones, and guided sessions.',
+    description: 'Quiet soundscapes and sitting practice in the browser.',
     start_url: '/',
     scope: '/',
     display: 'standalone',
