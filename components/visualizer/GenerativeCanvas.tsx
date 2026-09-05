@@ -826,7 +826,7 @@ export function GenerativeCanvas({
       ref={containerRef}
       className="relative w-full h-full min-h-[380px] flex items-center justify-center select-none overflow-hidden bg-[#fafafa] dark:bg-[#050505] transition-colors duration-300"
     >
-      <canvas ref={canvasRef} className="block w-full h-full pointer-events-none" />
+      <canvas ref={canvasRef} role="img" aria-label="Aura soundscape visualizer" className="block w-full h-full pointer-events-none" />
 
       {isSpectrumOpen ? (
         <div className="absolute bottom-3 right-4 sm:right-8 z-20 pointer-events-auto w-72 sm:w-96 md:w-[440px] max-w-[calc(100vw-2rem)]">

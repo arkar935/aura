@@ -228,7 +228,7 @@ export function InteractiveHeroCanvas({
       onPointerLeave={handlePointerLeave}
       className={`relative w-full h-full min-h-[300px] select-none cursor-crosshair ${className}`}
     >
-      <canvas ref={canvasRef} className="block w-full h-full" />
+      <canvas ref={canvasRef} role="img" aria-label="Aura harmonic orbit preview" className="block w-full h-full" />
     </div>
   );
 }

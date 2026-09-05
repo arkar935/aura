@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Aura — Quiet studio',
   description: 'Quiet soundscapes and sitting practice in the browser.',
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
@@ -40,6 +47,31 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'Aura',
+      url: 'https://auraon.vercel.app/',
+      description: 'Quiet soundscapes and sitting practice in the browser.',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Aura',
+      url: 'https://auraon.vercel.app/',
+      applicationCategory: 'MultimediaApplication',
+      operatingSystem: 'Web',
+      description: 'Quiet soundscapes and sitting practice in the browser.',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    },
+  ],
+};
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -63,6 +95,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: LANG_BOOTSTRAP }} />
       </head>
       <body className="min-h-screen min-h-[100dvh] overflow-x-clip overflow-y-auto bg-[#fafafa] text-[#0a0a0a] dark:bg-[#050505] dark:text-[#ededed]" suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <MotionProvider>
           <ThemeProvider>
             <LanguageProvider>
