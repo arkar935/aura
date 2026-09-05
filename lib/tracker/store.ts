@@ -8,7 +8,7 @@ export type TrackerLane = 'working' | 'personal';
 
 export const TRACKER_STORAGE_KEY = 'aura_time_tracker';
 export const TRACKER_VERSION = 1 as const;
-export const TRACKER_HISTORY_CAP = 40;
+export const TRACKER_HISTORY_CAP = 80;
 
 export const GOAL_PRESETS_MS = [
   25 * 60 * 1000,
@@ -38,6 +38,8 @@ export interface TrackerHistoryEntry {
   endedAt: number;
   durationMs: number;
   goalMs: number | null;
+  /** Optional quiet note from the session (local only) */
+  note?: string;
 }
 
 export interface TrackerPersisted {
@@ -121,6 +123,7 @@ function healHistory(raw: unknown): TrackerHistoryEntry[] {
       o.goalMs === null || o.goalMs === undefined
         ? null
         : finiteNum(o.goalMs);
+    const noteRaw = typeof o.note === 'string' ? o.note.trim().slice(0, 160) : '';
     out.push({
       id: o.id,
       lane: o.lane,
@@ -128,6 +131,7 @@ function healHistory(raw: unknown): TrackerHistoryEntry[] {
       endedAt,
       durationMs,
       goalMs,
+      ...(noteRaw ? { note: noteRaw } : {}),
     });
     if (out.length >= TRACKER_HISTORY_CAP) break;
   }
@@ -257,4 +261,176 @@ export function computeInsights(
 
 export function newSessionId(): string {
   return `t_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+
+/**
+ * Track Record streak rule (any-lane, local calendar days):
+ * A day counts if ≥1 completed session exists that day (any Working or Personal).
+ * Current streak walks backward from today if today has a session, else from yesterday
+ * (grace for an unfinished day). Gaps reset to 0. Best streak is the longest run in history.
+ * Totals and milestones are derived from healed history — no separate streak store.
+ */
+
+export type TrackerMilestoneId =
+  | 'first_session'
+  | 'streak_3'
+  | 'streak_7'
+  | 'sessions_10'
+  | 'sessions_25'
+  | 'total_1h'
+  | 'total_10h'
+  | 'both_lanes';
+
+export const TRACKER_MILESTONES: readonly {
+  id: TrackerMilestoneId;
+  /** Sort order for quiet chips */
+  order: number;
+}[] = [
+  { id: 'first_session', order: 1 },
+  { id: 'streak_3', order: 2 },
+  { id: 'streak_7', order: 3 },
+  { id: 'sessions_10', order: 4 },
+  { id: 'sessions_25', order: 5 },
+  { id: 'total_1h', order: 6 },
+  { id: 'total_10h', order: 7 },
+  { id: 'both_lanes', order: 8 },
+] as const;
+
+export interface TrackerLaneStats {
+  sessions: number;
+  ms: number;
+}
+
+export interface TrackerRecord {
+  currentStreak: number;
+  bestStreak: number;
+  totalSessions: number;
+  totalMs: number;
+  byLane: { working: TrackerLaneStats; personal: TrackerLaneStats };
+  /** Unlocked soft milestones (quiet chips) */
+  milestones: TrackerMilestoneId[];
+}
+
+function localDayKey(ts: number): string {
+  const d = new Date(ts);
+  const y = d.getFullYear();
+  const m = (d.getMonth() + 1).toString().padStart(2, '0');
+  const day = d.getDate().toString().padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function addLocalDays(dayKey: string, delta: number): string {
+  const [y, m, d] = dayKey.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  dt.setDate(dt.getDate() + delta);
+  return localDayKey(dt.getTime());
+}
+
+/** Build the set of local days that have ≥1 completed session. */
+export function activeDayKeys(history: TrackerHistoryEntry[]): Set<string> {
+  const days = new Set<string>();
+  for (const entry of history) {
+    if (entry.durationMs < 1000) continue;
+    days.add(localDayKey(entry.endedAt));
+  }
+  return days;
+}
+
+function streakEndingOn(days: Set<string>, endKey: string): number {
+  let streak = 0;
+  let cursor = endKey;
+  while (days.has(cursor)) {
+    streak += 1;
+    cursor = addLocalDays(cursor, -1);
+  }
+  return streak;
+}
+
+function bestStreakFromDays(days: Set<string>): number {
+  if (days.size === 0) return 0;
+  const sorted = Array.from(days).sort();
+  let best = 1;
+  let run = 1;
+  for (let i = 1; i < sorted.length; i++) {
+    const prev = sorted[i - 1];
+    const cur = sorted[i];
+    if (addLocalDays(prev, 1) === cur) {
+      run += 1;
+      if (run > best) best = run;
+    } else {
+      run = 1;
+    }
+  }
+  return best;
+}
+
+export function computeTrackRecord(
+  history: TrackerHistoryEntry[],
+  now = Date.now()
+): TrackerRecord {
+  const byLane: TrackerRecord['byLane'] = {
+    working: { sessions: 0, ms: 0 },
+    personal: { sessions: 0, ms: 0 },
+  };
+  let totalSessions = 0;
+  let totalMs = 0;
+
+  for (const entry of history) {
+    if (entry.durationMs < 0) continue;
+    totalSessions += 1;
+    totalMs += entry.durationMs;
+    byLane[entry.lane].sessions += 1;
+    byLane[entry.lane].ms += entry.durationMs;
+  }
+
+  const days = activeDayKeys(history);
+  const todayKey = localDayKey(now);
+  const yesterdayKey = addLocalDays(todayKey, -1);
+  const currentStreak = days.has(todayKey)
+    ? streakEndingOn(days, todayKey)
+    : days.has(yesterdayKey)
+      ? streakEndingOn(days, yesterdayKey)
+      : 0;
+  const bestStreak = Math.max(bestStreakFromDays(days), currentStreak);
+
+  const unlocked = new Set<TrackerMilestoneId>();
+  if (totalSessions >= 1) unlocked.add('first_session');
+  if (currentStreak >= 3 || bestStreak >= 3) unlocked.add('streak_3');
+  if (currentStreak >= 7 || bestStreak >= 7) unlocked.add('streak_7');
+  if (totalSessions >= 10) unlocked.add('sessions_10');
+  if (totalSessions >= 25) unlocked.add('sessions_25');
+  if (totalMs >= 60 * 60 * 1000) unlocked.add('total_1h');
+  if (totalMs >= 10 * 60 * 60 * 1000) unlocked.add('total_10h');
+  if (byLane.working.sessions >= 1 && byLane.personal.sessions >= 1) {
+    unlocked.add('both_lanes');
+  }
+
+  const milestones = TRACKER_MILESTONES.filter(m => unlocked.has(m.id)).map(m => m.id);
+
+  return {
+    currentStreak,
+    bestStreak,
+    totalSessions,
+    totalMs,
+    byLane,
+    milestones,
+  };
+}
+
+export function formatLogDate(ts: number, locale?: string): string {
+  try {
+    return new Intl.DateTimeFormat(locale || undefined, {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(new Date(ts));
+  } catch {
+    const d = new Date(ts);
+    return `${d.getMonth() + 1}/${d.getDate()} ${d.getHours().toString().padStart(2, '0')}:${d
+      .getMinutes()
+      .toString()
+      .padStart(2, '0')}`;
+  }
 }

@@ -6,8 +6,10 @@ import {
   TrackerHistoryEntry,
   TrackerLane,
   TrackerPersisted,
+  TRACKER_HISTORY_CAP,
   computeElapsedMs,
   computeInsights,
+  computeTrackRecord,
   loadTrackerStore,
   newSessionId,
   saveTrackerStore,
@@ -19,11 +21,15 @@ export interface UseTimeTrackerOptions {
   goalCompleteBody: (lane: TrackerLane, minutes: number) => string;
 }
 
+export type LogFilter = 'all' | TrackerLane;
+
 export function useTimeTracker(opts: UseTimeTrackerOptions) {
   const [store, setStore] = useState<TrackerPersisted>(() => loadTrackerStore());
   const [now, setNow] = useState(() =>
     typeof Date !== 'undefined' ? Date.now() : 0
   );
+  /** Quiet optional note attached on next Stop & save */
+  const [sessionNote, setSessionNote] = useState('');
 
   const notifyApi = useLocalNotify(store.notifyEnabled);
   const isRunning = store.active?.runningSince != null;
@@ -135,6 +141,7 @@ export function useTimeTracker(opts: UseTimeTrackerOptions) {
   );
 
   const start = useCallback(() => {
+    setSessionNote('');
     patch(prev => {
       if (prev.active) return prev;
       const nowTs = Date.now();
@@ -183,6 +190,7 @@ export function useTimeTracker(opts: UseTimeTrackerOptions) {
   }, [patch]);
 
   const stopAndSave = useCallback(() => {
+    const note = sessionNote.trim().slice(0, 160);
     patch(prev => {
       if (!prev.active) return prev;
       const endedAt = Date.now();
@@ -197,9 +205,10 @@ export function useTimeTracker(opts: UseTimeTrackerOptions) {
                 endedAt,
                 durationMs,
                 goalMs: prev.active.goalMs,
+                ...(note ? { note } : {}),
               },
               ...prev.history,
-            ].slice(0, 40)
+            ].slice(0, TRACKER_HISTORY_CAP)
           : prev.history;
       return {
         ...prev,
@@ -209,8 +218,32 @@ export function useTimeTracker(opts: UseTimeTrackerOptions) {
         preferredGoalMs: prev.active.goalMs,
       };
     });
+    setSessionNote('');
     setNow(Date.now());
+  }, [patch, sessionNote]);
+
+  const clearHistory = useCallback(() => {
+    patch(prev => ({ ...prev, history: [] }));
   }, [patch]);
+
+  const exportHistoryJson = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      v: store.v,
+      history: store.history,
+      record: computeTrackRecord(store.history, Date.now()),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `aura-tracker-logs-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [store.history, store.v]);
 
   const enableNotifications = useCallback(async () => {
     const result = await notifyApi.requestPermission();
@@ -228,7 +261,12 @@ export function useTimeTracker(opts: UseTimeTrackerOptions) {
     [store.history, store.active, now]
   );
 
-  const recent = useMemo(() => store.history.slice(0, 6), [store.history]);
+  const record = useMemo(
+    () => computeTrackRecord(store.history, now),
+    [store.history, now]
+  );
+
+  const history = store.history;
 
   const progress =
     store.active?.goalMs && store.active.goalMs > 0
@@ -246,7 +284,10 @@ export function useTimeTracker(opts: UseTimeTrackerOptions) {
     elapsedMs,
     progress,
     insights,
-    recent,
+    record,
+    history,
+    sessionNote,
+    setSessionNote,
     notifyEnabled: store.notifyEnabled,
     notifyPermission: notifyApi.permission,
     notifySupported: notifyApi.supported,
@@ -256,6 +297,8 @@ export function useTimeTracker(opts: UseTimeTrackerOptions) {
     pause,
     resume,
     stopAndSave,
+    clearHistory,
+    exportHistoryJson,
     enableNotifications,
     disableNotifications,
   };

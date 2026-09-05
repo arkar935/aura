@@ -63,7 +63,7 @@ Each mode sets a carrier pitch and a beat frequency (the difference between left
 
 ### Time tracker
 
-Menu → Session → Time (or `T`): Working / Personal timer with soft goals, local insights, and optional browser notifications. Data stays on-device.
+Menu → Session → Time (or `T`): Working / Personal timer with soft goals, Track Record (streaks / quiet marks), session Logs, and optional browser notifications. Data stays on-device.
 
 ### Circadian
 
@@ -111,6 +111,8 @@ What we ship is best-effort: Media Session + silent keep-alive + MediaElement st
 ## Time tracker
 
 Working and Personal lanes with Start / Pause / Resume / Stop & save. Soft goals (25 / 50 / 90 minutes or open). Active session and history stay in `localStorage` and self-heal from wall clock after refresh, kill, or background — no account.
+
+Panel tabs: **Timer** · **Record** · **Logs**. Track Record derives streaks and soft milestones from healed history (any-lane: a local day counts with ≥1 saved session; current streak ends today if you already saved, else yesterday keeps it warm). Logs show scrollable session history with lane filter, optional note/goal, JSON export, and clear.
 
 Local notifications (optional): enable from the tracker panel (user gesture). When a soft goal completes — or a work/rest interval phase ends — Aura may show a browser Notification if permission was granted.
 

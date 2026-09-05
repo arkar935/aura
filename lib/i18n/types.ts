@@ -338,6 +338,36 @@ export interface TranslationDictionary {
     soundHint: string;
     laneLabel: string;
     timeLabel: string;
+    tabTimer: string;
+    tabRecord: string;
+    tabLogs: string;
+    recordTitle: string;
+    recordHint: string;
+    currentStreak: string;
+    bestStreak: string;
+    totalSessions: string;
+    totalTime: string;
+    daysSuffix: string;
+    byLane: string;
+    milestones: string;
+    milestonesEmpty: string;
+    milestoneFirst: string;
+    milestoneStreak3: string;
+    milestoneStreak7: string;
+    milestoneSessions10: string;
+    milestoneSessions25: string;
+    milestoneTotal1h: string;
+    milestoneTotal10h: string;
+    milestoneBothLanes: string;
+    logsTitle: string;
+    logsHint: string;
+    filterLabel: string;
+    filterAll: string;
+    exportJson: string;
+    clearLogs: string;
+    clearConfirm: string;
+    noteLabel: string;
+    notePlaceholder: string;
   };
 
   meditation: {
